@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { cpuClass, fromHeurekaParams, similarCpu } from '@/lib/catalog/prebuilt';
+import { chipName } from '@/lib/catalog/gpuChip';
+import { comparePrebuilt } from '@/lib/prebuilt/compare';
+import type { Build, Part } from '@/lib/compatibility';
+import type { PrebuiltRow } from '@/types/catalog';
+
+describe('prebuilt PC parsing', () => {
+  it('reads Heureka parameters (Smarty)', () => {
+    const p = fromHeurekaParams(
+      {
+        procesor: 'AMD Ryzen 7',
+        'označenie modelu procesora': '9800X3D',
+        'typ grafickej karty': 'Dedikovaná',
+        'grafická karta': 'NVIDIA GeForce RTX 5070',
+        'veľkosť pamäte ram': '32 GB',
+        'veľkosť úložiska': '1000 GB',
+        'operačný systém': 'Windows 11 Home',
+      },
+      'ASUS ROG G700',
+    );
+    expect(p).toMatchObject({ cpu: 'AMD Ryzen 7 9800X3D', gpu: 'GeForce RTX 5070', ramGb: 32, storageGb: 1000, windows: true, aio: false });
+  });
+  it('integrated graphics and no OS', () => {
+    const p = fromHeurekaParams({ procesor: 'Intel Core Ultra 5', 'označenie modelu procesora': '245K', 'typ grafickej karty': 'Integrovaná', 'grafická karta': 'Intel Graphics', 'veľkosť pamäte ram': '16 GB', 'operačný systém': 'Bez operačního systému' }, 'PC');
+    expect(p.gpu).toBeNull();
+    expect(p.windows).toBe(false);
+  });
+  it('flags all-in-one PCs', () => expect(fromHeurekaParams({ procesor: 'Intel Core 5', 'veľkosť displeja': '23,8"' }, 'Lenovo IdeaCentre AIO').aio).toBe(true));
+  it('canonical chip names', () => {
+    expect(chipName('NVIDIA GeForce RTX 5070 Ti')).toBe('GeForce RTX 5070 Ti');
+    expect(chipName('NVIDIA GeForce RTX 5070')).toBe('GeForce RTX 5070');
+  });
+});
+
+describe('processor class', () => {
+  it('parses common names', () => {
+    expect(cpuClass('AMD Ryzen 5 7500F')).toMatchObject({ brand: 'amd', tier: 5, gen: 7, mobile: false });
+    expect(cpuClass('Intel Core i5-14400')).toMatchObject({ brand: 'intel', tier: 5, gen: 14 });
+    expect(cpuClass('Intel Core Ultra 7 265K')).toMatchObject({ brand: 'intel', tier: 7, gen: 2 });
+    expect(cpuClass('Intel Core i7-13700T')?.mobile).toBe(true);
+    expect(cpuClass('Ukázkový procesor X6')).toBeNull();
+  });
+  it('similar = same or higher tier (7 suffices for 9), never a low-power part', () => {
+    expect(similarCpu(cpuClass('Ryzen 5 7600'), cpuClass('Ryzen 7 9700X'))).toBe(true);
+    expect(similarCpu(cpuClass('Intel Core i9-12900KF'), cpuClass('Intel Core Ultra 7 265K'))).toBe(true);
+    expect(similarCpu(cpuClass('Intel Core i9-12900KF'), cpuClass('AMD Ryzen 5 9600X'))).toBe(false);
+    expect(similarCpu(cpuClass('Ryzen 7 7700'), cpuClass('Ryzen 5 7600'))).toBe(false);
+    expect(similarCpu(cpuClass('Core i5-14400'), cpuClass('Core i7-13700T'))).toBe(false);
+  });
+});
+
+describe('comparePrebuilt', () => {
+  const part = (slot: string, name: string, specs: Part['specs']): Part => ({ id: slot, cat: slot as Part['cat'], name, specs, qty: 1 });
+  const build: Build = {
+    cpu: [part('cpu', 'AMD Ryzen 5 7600', {})],
+    gpu: [part('gpu', 'Karta', { gpuChip: 'GeForce RTX 5070', vramGb: 12 })],
+    ram: [part('ram', 'RAM', { ramTotalGb: 32 })],
+    ssd: [part('ssd', 'SSD', { capacityGb: 1000 })],
+  };
+  const row = (n: string, p: number, cpu: string, gpu: string | null, ram = 32): PrebuiltRow => ({ s: 'smarty', n, p, u: 'https://example.invalid', img: null, cpu, gpu, ram, disk: 1000, win: true });
+  const rows = [row('A', 4_500_000, 'AMD Ryzen 7 9700X', 'GeForce RTX 5070'), row('B', 3_000_000, 'Intel Core i3-14100', 'GeForce RTX 5070'), row('C', 4_000_000, 'AMD Ryzen 5 9600X', 'GeForce RTX 5060'), row('D', 5_000_000, 'AMD Ryzen 5 9600X', 'GeForce RTX 5070', 8)];
+  it('same chip, similar processor, comparable memory; cheapest first', () => {
+    const c = comparePrebuilt(build, 4_000_000, rows);
+    expect(c.matches.map((m) => m.n)).toEqual(['A']);
+    expect(c.saving).toBe(500_000);
+    expect(c.ours).toMatchObject({ gpu: 'GeForce RTX 5070', ram: 32, disk: 1000, win: false });
+  });
+  it('no comparison when the card is unknown', () => {
+    const b = { ...build, gpu: [part('gpu', 'Neznámá karta', {})] };
+    expect(comparePrebuilt(b, 4_000_000, rows).matches).toEqual([]);
+  });
+});

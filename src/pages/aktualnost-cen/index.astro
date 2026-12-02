@@ -1,0 +1,11 @@
+---
+import Page from '@/layouts/Page.astro';
+import { catalog } from '@/lib/data';
+import { czDate } from '@/lib/site';
+---
+
+<Page title="Aktuálnosť cien" h1="Aktuálnosť cien" description="Ako často aktualizujeme ceny a dostupnosť a čo robiť, keď sa cena v obchode líši." updated="28. 11. 2026">
+  <p>Ceny aktualizujeme raz denne v noci. Posledná aktualizácia prebehla <strong>{czDate(catalog().lastImport)}</strong>.</p>
+  <p>Ponuky z trhoviska Allegro obnovujeme postupne (každý produkt zhruba raz za niekoľko dní) a ponuku staršiu ako 7 dní nezobrazujeme.</p>
+  <p>Keď aktualizácia zlyhá, necháme posledné funkčné dáta a dátum overenia pri každej ponuke ukáže, aké sú staré. Rozhodujúca je vždy cena a dostupnosť v obchode v okamihu nákupu.</p>
+</Page>

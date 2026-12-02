@@ -1,0 +1,535 @@
+---
+import { asset } from '@/lib/asset';
+// One route for product detail pages and the selected facet landing pages of a category (both live under /komponenty/<cat>/).
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import ProductList from '@/components/products/ProductList.astro';
+import PriceChart from '@/components/charts/PriceChart.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ShopLogo from '@/components/ui/ShopLogo.astro';
+import { notWorse, sameKind, specDiff } from '@/lib/recommendation/alternatives';
+import ProductActions from '@/islands/ProductActions';
+import CategoryBrowser from '@/islands/CategoryBrowser';
+import ChipHub from '@/components/products/ChipHub.astro';
+import CpuHub from '@/components/products/CpuHub.astro';
+import { cpuHub, type CpuHub as CpuHubData } from '@/lib/catalog/cpuHub';
+import { presetResults } from '@/lib/recommendation/fromCatalog';
+import { CAT } from '@/lib/catalog/categories';
+import type { Facet } from '@/lib/catalog/facets';
+import { NA, specRows } from '@/lib/catalog/specLabels';
+import { describe } from '@/lib/catalog/describe';
+import { imgAt } from '@/lib/catalog/images';
+import { alternatives, compatibleWith } from '@/lib/catalog/related';
+import { allFacets, facetsByCat, catalog, facetsOf, historyOf, productUrl, products, shopCount } from '@/lib/data';
+import { formatCzk } from '@/lib/pricing';
+import { MERCHANT, merchantName } from '@/lib/merchants';
+import { AFFILIATE_NOTE, SITE, clip, czDate } from '@/lib/site';
+import type { Product } from '@/types/catalog';
+
+export function getStaticPaths() {
+  const all = products();
+  const productPaths = all.map((p) => ({ params: { cat: CAT[p.cat].slug, slug: p.slug }, props: { kind: 'product' as const, product: p } }));
+  const facetPaths = allFacets().map((f) => ({ params: { cat: CAT[f.cat].slug, slug: f.slug }, props: { kind: 'facet' as const, facet: f } }));
+  return [...productPaths, ...facetPaths];
+}
+
+type Props = { kind: 'product'; product: Product } | { kind: 'facet'; facet: Facet & { products: Product[]; index: boolean } };
+const props = Astro.props as Props;
+const today = catalog().lastImport ?? new Date().toISOString().slice(0, 10);
+
+// ---------------------------------------------------------------- product
+let product: Product | null = null;
+let jsonld: Record<string, unknown>[] = [];
+let title = '';
+let description = '';
+let rows: Array<[string, string]> = [];
+let about: string[] = [];
+let hist = historyOf('');
+let compat: ReturnType<typeof compatibleWith> = [];
+let alts: Product[] = [];
+let altDown: { p: Product; delta: number; diffs: string[] } | null = null;
+let altUp: { p: Product; delta: number; diffs: string[] } | null = null;
+let hub: CpuHubData | null = null;
+let hubBuilds: { name: string; slug: string }[] = [];
+let boardHref = '';
+let ramHref = '';
+if (props.kind === 'product') {
+  const p = (product = props.product);
+  const low = p.offers[0]?.price;
+  rows = specRows(p.cat, p.specs);
+  about = describe(p, { all: products() });
+  hist = historyOf(p.id);
+  compat = compatibleWith(p, products());
+  alts = alternatives(p, products());
+  const low0 = p.offers[0]?.price ?? 0;
+  const asC = (x: Product) => ({ id: x.id, cat: x.cat, n: x.name, b: x.brand, p: x.offers[0]?.price ?? 0, sp: x.specs });
+  const me = asC(p);
+  const near = products()
+    .filter((x) => x.cat === p.cat && x.id !== p.id && x.offers.length && sameKind(me, asC(x)))
+    .map((x) => ({ p: x, up: notWorse(me, asC(x)), delta: x.offers[0]!.price - low0, diffs: specDiff(p.cat, p.specs, x.specs) }))
+    .filter((x) => x.diffs.length > 0 && Math.abs(x.delta) >= Math.max(400, low0 * 0.03) && Math.abs(x.delta) <= low0 * 0.6);
+  altDown = near.filter((x) => x.delta < 0).sort((a, b) => b.delta - a.delta)[0] ?? null;
+  altUp = near.filter((x) => x.delta > 0 && x.up).sort((a, b) => a.delta - b.delta)[0] ?? null;
+  const base = `${p.name}${low ? `: cena od ${formatCzk(low)}` : ''}`;
+  title = base.length <= 46 ? `${base}, parametre` : base;
+  if (p.cat === 'cpu') {
+    const builds = presetResults()
+      .filter((x) => x.result.ok)
+      .map((x) => ({ name: x.preset.name, slug: x.preset.slug, cpuId: x.result.picks.find((k) => k.slot === 'cpu')?.cand.id }));
+    hub = cpuHub(p, products(), builds);
+    hubBuilds = builds.filter((b) => b.cpuId === p.id);
+    const fac = allFacets();
+    const sock = fac.find((f) => f.cat === 'motherboard' && f.key === 'socket' && f.value === p.specs.socket && f.index);
+    boardHref = sock ? `/komponenty/zakladni-desky/${sock.slug}/` : `/komponenty/zakladni-desky/${p.specs.socket ? `#f.socket=${encodeURIComponent(p.specs.socket)}` : ''}`;
+    const mem = p.specs.memoryTypes?.at(-1);
+    const memF = mem ? fac.find((f) => f.cat === 'ram' && f.key === 'memoryType' && f.value === mem && f.index) : undefined;
+    ramHref = memF ? `/komponenty/operacni-pameti/${memF.slug}/` : '/komponenty/operacni-pameti/';
+    // "ryzen 7 9800x3d" is searched without the brand: keep it in the title, add what the page answers
+    const t = `${p.name}${low ? `: cena od ${formatCzk(low)}` : ''}, parametre a doska`;
+    if (t.length <= 70) title = t;
+  }
+  const lead = about[0]?.split(/(?<=\.)\s/)[0];
+  description = lead
+    ? clip(`${lead} ${low ? `Od ${formatCzk(low)}, ${shopCount(p) > 1 ? `ceny v ${shopCount(p)} obchodoch` : merchantName(p.offers[0]!.shop)}.` : ''} Kontrola kompatibility a história cien.`)
+    : clip(
+    `${p.name}: ${rows
+      .filter(([, v]) => v !== NA)
+      .slice(0, 4)
+      .map(([l, v]) => `${l.toLowerCase()} ${v}`)
+      .join(', ')}. ${low ? `Najnižšia cena ${formatCzk(low)} v ${shopCount(p) > 1 ? `${shopCount(p)} obchodoch` : merchantName(p.offers[0]!.shop)}.` : ''} Kontrola kompatibility a história cien.`,
+  );
+  const mpn = p.params.find(([k]) => /^(kód výrobce|part number|mpn|označení výrobce)$/i.test(k))?.[1];
+  const offers = p.offers.map((o) => ({
+    '@type': 'Offer',
+    itemCondition: 'https://schema.org/NewCondition',
+    price: (o.price / 100).toFixed(2),
+    priceCurrency: 'EUR',
+    url: new URL(productUrl(p), SITE.url).href,
+    seller: { '@type': 'Organization', name: merchantName(o.shop) },
+    ...(o.dispatchDays === 0 ? { availability: 'https://schema.org/InStock' } : {}),
+  }));
+  jsonld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      sku: p.id,
+      ...(mpn ? { mpn } : {}),
+      ...(about.length ? { description: about.join(' ') } : {}),
+      ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
+      ...(p.img ? { image: [p.img] } : {}),
+      ...(p.eans[0] ? { gtin13: p.eans[0] } : {}),
+      category: CAT[p.cat].one,
+      ...(offers.length === 1
+        ? { offers: offers[0] }
+        : offers.length > 1
+          ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: (p.offers[0]!.price / 100).toFixed(2), highPrice: (p.offers[p.offers.length - 1]!.price / 100).toFixed(2), offerCount: offers.length, offers } }
+          : {}),
+    },
+  ];
+  if (hub?.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: hub.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+}
+// ---------------------------------------------------------------- facet
+const facet = props.kind === 'facet' ? props.facet : null;
+if (facet) {
+  const low = Math.min(...facet.products.map((p) => p.offers[0]?.price ?? Infinity));
+  const shortChip = facet.value.replace(/^(GeForce|Radeon) /, '');
+  title =
+    facet.key === 'gpuChip'
+      ? `${shortChip}: cena od ${formatCzk(low)}, ${facet.products.length} kariet a FPS`
+      : `${facet.title}${Number.isFinite(low) ? ` od ${formatCzk(low)}` : ''}`;
+  description = facet.key === 'gpuChip'
+    ? clip(`${facet.value}: ${facet.products.length} grafických kariet${Number.isFinite(low) ? ` od ${formatCzk(low)}` : ''} v slovenských obchodoch. Príkon, odporúčaný zdroj, dĺžka kariet, namerané FPS v hrách a kontrola kompatibility.`)
+    : clip(`${facet.lead} ${facet.products.length} produktov s aktuálnou cenou v slovenských obchodoch${Number.isFinite(low) ? `, najlacnejšie od ${formatCzk(low)}` : ''}. Filtrovanie podľa parametrov a kontrola kompatibility.`);
+  jsonld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: facet.h1,
+      numberOfItems: facet.products.length,
+      itemListElement: facet.products.slice(0, 30).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(productUrl(p), SITE.url).href, name: p.name })),
+    },
+  ];
+}
+const cat = CAT[product?.cat ?? facet!.cat];
+const histLow = hist.length ? Math.min(...hist.map((h) => h[1])) : null;
+const histHigh = hist.length ? Math.max(...hist.map((h) => h[1])) : null;
+const daysTracked = hist.length ? Math.round((Date.parse(today) - Date.parse(hist[0]![0])) / 86_400_000) : 0;
+const chipOthers =
+  facet?.key === 'gpuChip'
+    ? allFacets()
+        .filter((f) => f.key === 'gpuChip' && f.index && f.slug !== facet.slug)
+        .map((f) => ({ href: `/komponenty/${CAT[f.cat].slug}/${f.slug}/`, name: f.value, low: Math.min(...f.products.map((p) => p.offers[0]?.price ?? Infinity)) }))
+        .filter((o) => Number.isFinite(o.low))
+        .sort((a, b) => a.low - b.low)
+    : [];
+const siblingFacets = facet ? facetsByCat(facet.cat).filter((f) => f.slug !== facet.slug && !(facet.key === 'gpuChip' && f.key === 'gpuChip')).slice(0, 30) : [];
+const ownFacets = product ? allFacets().filter((f) => f.cat === product!.cat && f.products.some((x) => x.id === product!.id) && f.index) : [];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonld={jsonld}
+  noindex={facet ? !facet.index : !product?.offers.length}
+  ogType={product ? 'product' : 'website'}
+  preloadImage={product?.img ? { src: imgAt(product.img, 600)!, srcset: `${imgAt(product.img, 300)} 300w, ${imgAt(product.img, 600)} 600w`, sizes: '(min-width: 1024px) 400px, 92vw' } : undefined}
+>
+  <div class="wrap pt-5">
+    <Breadcrumbs items={[{ name: 'Komponenty', href: '/komponenty/' }, { name: cat.name, href: `/komponenty/${cat.slug}/` }, { name: product?.name ?? facet!.h1, href: Astro.url.pathname }]} />
+  </div>
+
+  {
+    product && (
+      <article class="wrap mt-3">
+        <div class="grid gap-3 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)_320px]">
+          <div class="panel grid aspect-square place-items-center overflow-hidden !bg-white p-6">
+            {product.img ? (
+              <img
+                src={imgAt(product.img, 600)}
+                srcset={`${imgAt(product.img, 300)} 300w, ${imgAt(product.img, 600)} 600w`}
+                sizes="(min-width: 1024px) 400px, 92vw"
+                alt={product.name}
+                width="600"
+                height="600"
+                fetchpriority="high"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-contain"
+              />
+            ) : (
+              <img src={asset(`/images/categories/${product.cat}.webp`)} alt="" width="240" height="240" class="h-40 w-40 opacity-70" />
+            )}
+          </div>
+          <div class="panel min-w-0 p-5">
+            <a href={`/komponenty/${cat.slug}/`} class="sticker sticker-ok !rotate-[-2deg] no-underline">
+              {cat.one}
+            </a>
+            <h1 class="mt-2 text-[24px] leading-tight sm:text-[30px]">{product.name}</h1>
+            <p class="mt-1 text-[13px] text-muted">
+              {product.brand ?? ''}
+              {product.eans[0] && <span class="num"> · EAN {product.eans[0]}</span>}
+            </p>
+            <p class="eyebrow mt-4">Kľúčové vlastnosti</p>
+            <dl class="mt-2 grid gap-x-6 gap-y-1.5 text-[14px] sm:grid-cols-2">
+              {rows
+                .filter(([, v]) => v !== NA)
+                .slice(0, 8)
+                .map(([l, v]) => (
+                  <div class="flex justify-between gap-3 border-b border-dashed border-line pb-1">
+                    <dt class="text-muted">{l}</dt>
+                    <dd class="text-right font-bold">{v}</dd>
+                  </div>
+                ))}
+            </dl>
+            <a href="#parametry" class="link mt-3 inline-block text-[13.5px]">
+              Všetky parametre
+            </a>
+            {ownFacets.length > 0 && (
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                {ownFacets.slice(0, 6).map((f) => (
+                  <li>
+                    <a class="chip" href={`/komponenty/${cat.slug}/${f.slug}/`}>
+                      {f.h1}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <aside class="card relative p-5 lg:col-span-2 xl:col-span-1 xl:sticky xl:top-[140px] xl:self-start" aria-label="Cena">
+            {product.offers.length ? (
+              <>
+                <p class="text-[13px] font-semibold text-muted">{shopCount(product) > 1 ? 'Najnižšia cena' : 'Cena'}</p>
+                <p class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="price text-[36px] leading-none">{formatCzk(product.offers[0]!.price)}</span>
+                  {product.offers.length > 1 && <span class="num text-[14px] text-muted">až {formatCzk(product.offers[product.offers.length - 1]!.price)}</span>}
+                </p>
+                <p class="mt-1.5 text-[13.5px]">
+                  {product.offers.some((o) => o.dispatchDays === 0) ? <span class="dot-ok font-bold text-ok">Skladom</span> : <span class="text-muted">Dostupnosť podľa obchodu</span>}
+                  <span class="text-muted"> · v {shopCount(product)} {shopCount(product) === 1 ? 'obchode' : 'obchodoch'}</span>
+                </p>
+                <a href={product.offers[0]!.go ?? product.offers[0]!.url} rel="sponsored nofollow noopener" target="_blank" class="btn btn-primary mt-4 h-12 w-full text-[15.5px]">
+                  Do obchodu za {formatCzk(product.offers[0]!.price)}
+                  <Icon name="external-link" size={16} />
+                </a>
+                <p class="mt-1.5 flex items-center justify-center gap-2 text-[12.5px] text-muted">
+                  najlacnejšie v <ShopLogo id={product.offers[0]!.shop} size="sm" />
+                </p>
+                {product.offers.length > 1 && (
+                  <a href="#nabidky" class="btn mt-3 w-full">
+                    Porovnať všetky ceny ({product.offers.length})
+                    <Icon name="chevron-down" size={15} />
+                  </a>
+                )}
+              </>
+            ) : (
+              <p class="text-[15px]">Produkt momentálne žiadny zapojený obchod neponúka.</p>
+            )}
+            <div class="mt-4 border-t-2 border-dashed border-line pt-4">
+              <ProductActions client:visible id={product.id} cat={product.cat} />
+            </div>
+            <p class="mt-3 text-[12px] text-muted">Overené {czDate(product.offers[0]?.seen ?? today)}. <a href="#historie" class="link">Vývoj ceny</a></p>
+          </aside>
+        </div>
+
+        <nav class="sticky top-[126px] z-30 mt-4 hidden bg-page md:block" aria-label="Časti stránky">
+          <ul class="flex gap-1 overflow-x-auto py-1.5 text-[14px] font-bold">
+            {[
+              ['#nabidky', `Ponuky (${product.offers.length})`],
+              ...(about.length ? [['#popis', 'Popis']] : []),
+              ['#parametry', 'Parametry'],
+              ['#historie', 'História cien'],
+              ...(compat.length ? [['#kompatibilni', 'Kompatibilné diely']] : []),
+              ...(alts.length ? [['#podobne', 'Podobné']] : []),
+            ].map(([h, l]) => (
+              <li>
+                <a href={h} class="block whitespace-nowrap rounded-full border-2 border-transparent px-3.5 py-1.5 text-ink-2 no-underline hover:border-frame hover:bg-bg hover:text-ink">
+                  {l}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <section id="nabidky" class="panel mt-3 scroll-mt-40 overflow-hidden" aria-labelledby="offers-h">
+          <h2 id="offers-h" class="panel-h border-b border-line px-5 py-3">
+            Porovnanie cien <span class="text-muted">({product.offers.length})</span>
+          </h2>
+          <div class="hidden grid-cols-[140px_minmax(0,1fr)_150px_130px_150px] gap-4 border-b border-line bg-bg-2 px-5 py-2 text-[12px] font-bold uppercase tracking-wide text-muted md:grid">
+            <span>Obchod</span>
+            <span>Ponuka</span>
+            <span>Doprava</span>
+            <span class="text-right">Cena</span>
+            <span />
+          </div>
+          <ul>
+            {product.offers.map((o, i) => (
+              <li class:list={['grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-line px-5 py-3 last:border-b-0 md:grid-cols-[140px_minmax(0,1fr)_150px_130px_150px]', i === 0 && product.offers.length > 1 && 'bg-accent-soft']}>
+                <ShopLogo id={o.shop} size="md" />
+                <div class="min-w-0">
+                  <p class="flex flex-wrap items-center gap-2 text-[14.5px] font-bold">
+                    {merchantName(o.shop)}
+                    {i === 0 && product.offers.length > 1 && <span class="badge badge-ok">Najlacnejšie</span>}
+                  </p>
+                  <p class="line-clamp-1 text-[12.5px] text-muted">{o.title}</p>
+                  <p class="mt-0.5 text-[12.5px]">
+                    <span class:list={[o.dispatchDays === 0 ? 'dot-ok font-bold text-ok' : o.dispatchDays == null ? 'text-muted' : 'dot-warn text-ink-2']}>{o.dispatchDays == null ? 'Dostupnosť neuvedená' : o.dispatchDays === 0 ? 'Skladom' : `Do ${o.dispatchDays} dní`}</span>
+                    {MERCHANT[o.shop]?.marketplace && <span class="text-muted"> · trhovisko, predáva tretia strana</span>}
+                  </p>
+                </div>
+                <p class="text-[13px] text-ink-2">
+                  <span class="md:hidden text-muted">Doprava: </span>
+                  {o.shipping == null ? 'neuvedená' : o.shipping === 0 ? 'zadarmo' : `od ${formatCzk(o.shipping)}`}
+                </p>
+                <p class="price text-[21px] md:text-right">{formatCzk(o.price)}</p>
+                <a href={o.go ?? o.url} rel="sponsored nofollow noopener" target="_blank" class:list={['btn col-span-2 md:col-span-1', i === 0 ? 'btn-primary' : '']}>
+                  Do obchodu
+                  <Icon name="external-link" size={15} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="border-t border-line bg-bg-2 px-5 py-2.5 text-[12px] text-muted">
+            Radené podľa ceny. {AFFILIATE_NOTE} Cena a dostupnosť platia v obchode v okamihu nákupu. <a class="link" href="/metodika-cen/">Ako porovnávame ceny</a>
+          </p>
+        </section>
+
+        {(altDown || altUp) && (
+          <section class="panel mt-3 p-5" aria-labelledby="alt2-h">
+            <h2 id="alt2-h" class="panel-h">
+              Lacnejší a lepší variant
+            </h2>
+            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {[altDown, altUp].map((x, i) =>
+                x ? (
+                  <a href={productUrl(x.p)} class="flex gap-4 rounded-lg border border-line p-4 no-underline transition-colors hover:border-cta">
+                    {x.p.img && <img src={imgAt(x.p.img, 100)} alt="" width="80" height="80" loading="lazy" referrerpolicy="no-referrer" class="h-20 w-20 shrink-0 rounded-xl bg-white object-contain" />}
+                    <div class="min-w-0">
+                      <p class:list={['text-[13px] font-extrabold', i === 0 ? 'text-ok' : 'text-accent-ink']}>
+                        {i === 0 ? `Ušetríš ${formatCzk(-x.delta)}` : `Za +${formatCzk(x.delta)}`}
+                      </p>
+                      <p class="line-clamp-2 font-bold leading-snug">{x.p.name}</p>
+                      <ul class="mt-2 flex flex-wrap gap-1">
+                        {x.diffs.map((d) => (
+                          <li class="chip !whitespace-normal !text-[11.5px]">{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </a>
+                ) : null,
+              )}
+            </div>
+          </section>
+        )}
+
+        {about.length > 0 && (
+          <section id="popis" class="panel mt-3 scroll-mt-40 p-5" aria-labelledby="about-h">
+            <h2 id="about-h" class="panel-h">Popis</h2>
+            <div class="mt-2 grid max-w-[78ch] gap-2 text-[15px] leading-relaxed text-ink-2">
+              {about.map((t) => <p>{t}</p>)}
+            </div>
+            {facetsOf(product.id).length > 0 && (
+              <p class="mt-3 flex flex-wrap items-center gap-1.5 text-[13.5px]">
+                <span class="text-muted">Zaradené do:</span>
+                {facetsOf(product.id).map((f) => (
+                  <a class="chip !py-0.5 !text-[13px]" href={`/komponenty/${CAT[f.cat].slug}/${f.slug}/`}>{f.key === 'gpuChip' ? `Všetky karty ${f.value}` : f.h1}</a>
+                ))}
+              </p>
+            )}
+            <p class="mt-2 text-[12.5px] text-muted">Text vychádza z technických parametrov v tabuľke nižšie. Pred nákupom ich over u obchodu alebo výrobcu.</p>
+          </section>
+        )}
+
+        {hub && <CpuHub hub={hub} boardHref={boardHref} ramHref={ramHref} builds={hubBuilds} />}
+
+        <div class="mt-3 grid gap-3 lg:grid-cols-2">
+          <section id="parametry" class="panel scroll-mt-40 p-5" aria-labelledby="spec-h">
+            <h2 id="spec-h" class="panel-h">
+              Technické parametre
+            </h2>
+            {rows.length > 0 && (
+              <table class="tbl mt-3">
+                <tbody>
+                  {rows.map(([l, v]) => (
+                    <tr>
+                      <th scope="row" class="w-[45%] !text-[14px] !font-normal">
+                        {l}
+                      </th>
+                      <td class:list={['text-[14.5px] font-semibold', v === NA && 'font-normal text-muted']}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {product.params.length > 0 && (
+              <details class="mt-3 text-[14px]">
+                <summary class="cursor-pointer font-bold text-accent-ink">Všetky parametre od obchodu ({product.params.length})</summary>
+                <table class="tbl mt-2">
+                  <tbody>
+                    {product.params.map(([k, v]) => (
+                      <tr>
+                        <th scope="row" class="w-[45%] !text-[13px] !font-normal first-letter:uppercase">
+                          {k}
+                        </th>
+                        <td class="text-[13px]">{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
+            )}
+            <p class="mt-2 text-[12.5px] text-muted">
+              Zdroj: parametre z produktového feedu obchodu {merchantName(product.offers.find((o) => MERCHANT[o.shop]?.role === 'specs')?.shop ?? product.offers[0]?.shop ?? '')}
+              {product.specSrc.boardPowerW && (
+                <>
+                  ; príkon čipu podľa{' '}
+                  <a class="link" href={product.specSrc.boardPowerW} rel="noopener" target="_blank">
+                    špecifikácie výrobcu
+                  </a>
+                </>
+              )}
+              . Pred nákupom over údaje na webe výrobcu{product.brand ? ` ${product.brand}` : ''}. <a class="link" href="/nahlasit-chybu/">Nahlásiť chybu</a>
+            </p>
+          </section>
+
+          <section id="historie" class="panel scroll-mt-40 p-5" aria-labelledby="hist-h">
+            <h2 id="hist-h" class="panel-h">
+              História ceny
+            </h2>
+            {hist.length ? (
+              <>
+                <dl class="mt-3 grid grid-cols-3 gap-3 text-[13px]">
+                  <div class="card p-3">
+                    <dt class="text-muted">Aktuálne</dt>
+                    <dd class="num text-[17px] font-extrabold">{formatCzk(product.offers[0]?.price)}</dd>
+                  </div>
+                  <div class="card p-3">
+                    <dt class="text-muted">Najnižšia</dt>
+                    <dd class="num text-[17px] font-extrabold">{formatCzk(histLow)}</dd>
+                  </div>
+                  <div class="card p-3">
+                    <dt class="text-muted">Najvyššia</dt>
+                    <dd class="num text-[17px] font-extrabold">{formatCzk(histHigh)}</dd>
+                  </div>
+                </dl>
+                {daysTracked >= 2 ? (
+                  <div class="card mt-3 p-3">
+                    <PriceChart points={hist} days={daysTracked >= 90 ? 90 : 30} today={today} />
+                  </div>
+                ) : null}
+                <p class="mt-2 text-[12.5px] text-muted">Najnižšia cena zo zapojených obchodov raz denne. Sledujeme od {czDate(hist[0]![0])}.</p>
+              </>
+            ) : (
+              <p class="mt-3 text-[14px] text-muted">Cenu začíname sledovať. Graf sa objaví, keď budú k dispozícii skutočné dáta z viacerých dní.</p>
+            )}
+          </section>
+        </div>
+
+        {compat.length > 0 && (
+          <section id="kompatibilni" class="panel mt-3 scroll-mt-40 p-5" aria-labelledby="compat-h">
+            <h2 id="compat-h" class="panel-h">
+              Kompatibilné komponenty
+            </h2>
+            <p class="mt-1 text-[14px] text-muted">Najlacnejšie diely, pri ktorých kontrola podľa parametrov nenašla konflikt ani chýbajúci údaj.</p>
+            {compat.map((g) => (
+              <div class="mt-5">
+                <h3 class="mb-3 text-[17px]">{CAT[g.cat].name}</h3>
+                <ProductList items={g.items.slice(0, 4)} />
+              </div>
+            ))}
+          </section>
+        )}
+
+        {alts.length > 0 && (
+          <section id="podobne" class="panel mt-3 scroll-mt-40 p-5" aria-labelledby="alt-h">
+            <h2 id="alt-h" class="panel-h">
+              Podobné v podobnej cene
+            </h2>
+            <div class="mt-4">
+              <ProductList items={alts} />
+            </div>
+          </section>
+        )}
+        {ownFacets.length > 0 && (
+          <p class="mt-8 flex flex-wrap gap-2 text-[13px]">
+            {ownFacets.map((f) => (
+              <a class="btn btn-sm" href={`/komponenty/${cat.slug}/${f.slug}/`}>
+                {f.h1}
+              </a>
+            ))}
+          </p>
+        )}
+      </article>
+    )
+  }
+
+  {
+    facet && (
+      <div class="wrap mt-4">
+        <h1 class="text-[28px] font-semibold">{facet.h1}</h1>
+        <p class="mt-2 max-w-[70ch] text-ink-2">
+          {facet.lead} {facet.products.length} produktov s aktuálnou ponukou. <a class="link" href={`/komponenty/${cat.slug}/`}>Všetky {cat.name.toLowerCase()}</a>
+        </p>
+        <div class="mt-6">
+          <CategoryBrowser client:idle cat={facet.cat} preset={facet.preset ?? { [facet.key]: facet.value }} />
+          <ProductList id="ssr-list" rows items={facet.products.slice(0, 30)} />
+        </div>
+        {facet.key === 'gpuChip' && <ChipHub chip={facet.value} products={facet.products} date={catalog().lastImport ?? null} others={chipOthers} />}
+        {siblingFacets.length > 0 && (
+          <nav class="mt-10" aria-label="Ďalšie výbery">
+            <h2 class="text-[16px] font-semibold">Ďalšie výbery: {cat.name.toLowerCase()}</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {siblingFacets.map((f) => (
+                <li>
+                  <a class="btn btn-sm" href={`/komponenty/${cat.slug}/${f.slug}/`}>
+                    {f.h1}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    )
+  }
+</Base>

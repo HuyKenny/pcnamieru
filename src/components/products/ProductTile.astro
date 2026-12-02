@@ -1,0 +1,48 @@
+---
+// E-shop style product card (homepage carousels, SSR lists): image with badges, name, key specs, "od X € v N obchodoch".
+import ShopLogo from '@/components/ui/ShopLogo.astro';
+import { specRows, NA } from '@/lib/catalog/specLabels';
+import { imgAt } from '@/lib/catalog/images';
+import { formatCzk } from '@/lib/pricing';
+import { productUrl } from '@/lib/data';
+import { inStock, perShop, spread } from '@/lib/catalog/priceFacts';
+import type { Product } from '@/types/catalog';
+interface Props {
+  p: Product;
+  /** Highlight shown above the name (e.g. "Najlacnejšia RTX 5070"). */
+  label?: string;
+}
+const { p, label } = Astro.props;
+const shops = perShop(p.offers);
+const diff = spread(p.offers);
+const stock = inStock(p.offers);
+const chips = specRows(p.cat, p.specs)
+  .filter(([, v]) => v !== NA)
+  .slice(0, 3)
+  .map(([, v]) => v);
+const plural = (n: number) => (n === 1 ? 'obchod' : n < 5 ? 'obchody' : 'obchodov');
+---
+
+<div class="card card-hover group relative flex h-full flex-col p-3">
+  <div class="pt-img relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-white p-2">
+    {p.img ? <img src={imgAt(p.img, 300)} srcset={imgAt(p.img, 200) !== imgAt(p.img, 300) ? `${imgAt(p.img, 200)} 200w, ${imgAt(p.img, 300)} 300w` : undefined} sizes="(min-width: 1024px) 190px, (min-width: 640px) 30vw, 45vw" alt={p.name} width="300" height="225" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-contain transition-transform group-hover:-rotate-2 group-hover:scale-[1.05]" /> : <span class="text-[12px] text-muted">bez fotky</span>}
+    </div>
+  {diff && <span class="sticker shine absolute -right-2 -top-2 z-[1] rotate-[5deg] !text-[11.5px]">Rozdiel až {formatCzk(diff)}</span>}
+  {label && <p class="pt-label eyebrow mt-2 !text-[11px]">{label}</p>}
+  <a href={productUrl(p)} class="pt-name mt-1.5 line-clamp-2 min-h-[2.6em] text-[14px] font-bold leading-snug text-ink no-underline after:absolute after:inset-0 hover:underline">{p.name}</a>
+  <p class="pt-spec mt-1 line-clamp-1 text-[12px] text-muted">{chips.join(' · ')}</p>
+  <div class="pt-buy mt-auto pt-2">
+    <p class="flex items-baseline gap-1">
+      {shops.length > 1 && <span class="text-[12.5px] font-semibold text-muted">od</span>}
+      <span class="price text-[21px] leading-tight">{formatCzk(shops[0]?.price)}</span>
+    </p>
+    <p class="text-[12px]">
+      {stock ? <span class="dot-ok font-bold text-ok">Skladom</span> : <span class="text-muted">dostupnosť podľa obchodu</span>}
+      <span class="text-muted"> · {shops.length} {plural(shops.length)}</span>
+    </p>
+    <div class="mt-2 flex min-w-0 flex-wrap items-center gap-1">
+      {shops.slice(0, 2).map((s) => <ShopLogo id={s.shop} size="sm" />)}
+      {shops.length > 2 && <span class="chip !px-2">+{shops.length - 2}</span>}
+    </div>
+  </div>
+</div>

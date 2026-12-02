@@ -1,0 +1,22 @@
+---
+import Page from '@/layouts/Page.astro';
+import { OPERATOR, SITE } from '@/lib/site';
+---
+
+<Page title="Podmienky používania" description="Podmienky používania webu PCnamieru." updated="28. 11. 2026">
+  <p>Web {SITE.domain} prevádzkuje {OPERATOR.name}, IČO {OPERATOR.ico} (ďalej „prevádzkovateľ“). Používanie webu je zadarmo a nevyžaduje registráciu.</p>
+  <h2>Povaha služby</h2>
+  <p>PCnamieru je nezávislý konfigurátor a porovnávač ponúk. Tovar nepredáva ani nesprostredkúva jeho predaj. Kúpnu zmluvu uzatvárate priamo s obchodom.</p>
+  <h2>Údaje a ich presnosť</h2>
+  <p>
+    Ceny, dostupnosť a parametre preberáme od obchodov a výrobcov a aktualizujeme raz denne. Napriek tomu môžu byť neaktuálne alebo chybné. Výsledky kontroly kompatibility a odhady spotreby sú informatívne a nenahrádzajú overenie v špecifikáciách výrobcu. Prevádzkovateľ nezodpovedá za škodu vzniknutú použitím týchto údajov v rozsahu, v akom to umožňujú všeobecne záväzné právne predpisy, najmä Občiansky zákonník a zákon o ochrane spotrebiteľa.
+  </p>
+  <h2>Zostavy</h2>
+  <p>Vaše zostavy sa ukladajú len vo vašom prehliadači. Zdieľaný odkaz obsahuje iba kódy produktov.</p>
+  <h2>Zakázané použitie</h2>
+  <p>Nesmiete web automaticky sťahovať vo veľkom rozsahu, obchádzať jeho ochranu ani narúšať jeho prevádzku.</p>
+  <h2>Spotrebiteľské spory</h2>
+  <p>Prevádzkovateľ tovar nepredáva, a preto reklamácie a spory z kúpnej zmluvy riešite s obchodom. Spotrebiteľ sa môže obrátiť na Slovenskú obchodnú inšpekciu (SOI, soi.sk).</p>
+  <h2>Kontakt</h2>
+  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</Page>

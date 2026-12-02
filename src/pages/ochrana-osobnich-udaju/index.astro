@@ -1,0 +1,26 @@
+---
+import Page from '@/layouts/Page.astro';
+import { OPERATOR, SITE } from '@/lib/site';
+---
+
+<Page title="Ochrana osobných údajov" description="Aké údaje PCnamieru spracúva: žiadne účty, zostavy len vo vašom prehliadači, meranie návštevnosti Google Analytics len s vaším súhlasom." updated="29. 11. 2026">
+  <h2>Prevádzkovateľ</h2>
+  <p>{OPERATOR.name}, {OPERATOR.address}, IČO {OPERATOR.ico}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Čo spracúvame</h2>
+  <ul>
+    <li><strong>Žiadne účty ani formuláre.</strong> Web nevyžaduje registráciu.</li>
+    <li><strong>Zostavy a porovnania</strong> sa ukladajú len do úložiska vášho prehliadača (localStorage). Na server ich neposielame.</li>
+    <li>
+      <strong>Meranie návštevnosti:</strong> Google Tag Manager a Google Analytics (Google Ireland Ltd.) v režime súhlasu. Bez vášho súhlasu sa neukladajú cookies ani identifikátory a Google dostane len anonymný
+      signál bez cookies. So súhlasom (právny základ: súhlas) spracúvame pseudonymné údaje o návšteve: navštívené stránky, prekliky do obchodov, typ zariadenia a približnú polohu podľa IP adresy. Dáta sa môžu
+      prenášať do USA podľa rámca EÚ–USA pre ochranu osobných údajov. Súhlas odvoláte odkazom „Nastavenie cookies“ v pätičke. Podrobnosti na stránke <a href="/cookies/">Cookies</a>.
+    </li>
+    <li><strong>Štatistika Cloudflare:</strong> ak je zapnutá, používame aj Cloudflare Web Analytics, ktorá nepoužíva cookies a nesleduje návštevníkov naprieč webmi.</li>
+    <li><strong>Prevádzkové záznamy:</strong> poskytovateľ hostingu Cloudflare spracúva technické údaje (IP adresa, prehliadač) na doručenie stránky a ochranu pred útokmi.</li>
+    <li><strong>E-mail:</strong> ak nám napíšete, použijeme vašu adresu len na odpoveď.</li>
+  </ul>
+  <h2>Odkazy do obchodov</h2>
+  <p>Po kliknutí na odkaz do obchodu spracúva vaše údaje daný obchod a partnerská sieť podľa svojich zásad.</p>
+  <h2>Vaše práva</h2>
+  <p>Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania a vznesenie námietky. Sťažnosť môžete podať na Úrade na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk), prípadne na dozornom úrade v mieste sídla prevádzkovateľa.</p>
+</Page>

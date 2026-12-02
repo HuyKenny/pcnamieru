@@ -1,0 +1,51 @@
+---
+import Base from '@/layouts/Base.astro';
+import Logo from '@/components/layout/Logo.astro';
+---
+
+<Base title="Stránka sa nenašla" description="Táto stránka neexistuje." noindex>
+  <div class="wrap py-16 text-center">
+    <div class="unplugged mx-auto mb-6 w-fit"><Logo size={112} wordmark={false} /></div>
+    <p class="eyebrow">Chyba 404</p>
+    <h1 class="mt-2 text-[30px] font-semibold">Túto stránku sme nenašli. Zmizla ako skrutka pod stolom.</h1>
+    <p class="mt-2 text-ink-2">Produkt možno z ponuky obchodov zmizol, alebo je v adrese preklep. Skús vyhľadávanie hore, alebo skoč rovno do konfigurátora.</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a class="btn btn-primary" href="/konfigurator/">Zostaviť PC</a>
+      <a class="btn" href="/komponenty/">Prezerať komponenty</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* a processor that lost contact: wobbles, pins flicker (small element, transform/opacity only) */
+  @media (prefers-reduced-motion: no-preference) {
+    .unplugged :global(.logo-mark) {
+      animation: wobble 2.4s ease-in-out infinite;
+    }
+    .unplugged :global(.logo-mark > g > rect:nth-child(-n + 12)) {
+      animation: flicker 1.8s steps(1) infinite;
+      animation-delay: calc(var(--i, 0) * 0.13s);
+    }
+  }
+  @keyframes wobble {
+    0%,
+    100% {
+      transform: rotate(-6deg);
+    }
+    50% {
+      transform: rotate(6deg) translateY(-4px);
+    }
+  }
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.2;
+    }
+    55% {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,961 @@
+@import 'tailwindcss' source(none);
+@source '../';
+
+/* Design v4 „Dílna“ (28. 11. 2026, Kenny: hravé, moderní, ne jako AI, ne obdélníkové — rodina alkoholicky/sporteka/auty/koupimnic).
+   Shapes: 2px ink frames + hard offset shadows (no blur), pill buttons/chips/search, rounded cards (r 18), tilted stickers,
+   a price tag shaped like a RAM module, faint circuit-board traces (--pcb). Palette: PCB green (actions), electric yellow
+   (prices, highlights), sale red, mint tint. Fonts: Bricolage (display, prices) + Figtree (text), self-hosted Czech subsets.
+   No emoji, no gradients, no blurred blobs. Green text #0b7a53 on white = 5.3:1 (AA). */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage-1.woff2') format('woff2');
+  font-weight: 650 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* metric-compatible fallbacks keep the layout still while the fonts load (CLS) */
+@font-face {
+  font-family: 'Bricolage-fb';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: 'Figtree-fb';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 97%;
+  ascent-override: 98%;
+  descent-override: 26%;
+}
+:root {
+  color-scheme: light;
+  --page: #f7f6f1;
+  --bg: #ffffff;
+  --bg-2: #f3f6f1;
+  --bg-3: #e7f5ee;
+  --line: #e3e6df;
+  --line-2: #cdd4cb;
+  --ink: #14181f;
+  --ink-2: #39414a;
+  --muted: #5d6670;
+  --accent: #0b7a53;
+  --accent-ink: #086a47;
+  --accent-soft: #e7f5ee;
+  --brand: #0e8a5f;
+  --sun: #ffd23f;
+  --sun-soft: #fff4cc;
+  --sale: #e5484d;
+  --sale-soft: #fde8e8;
+  --ok: #067647;
+  --ok-soft: #e3f6ec;
+  --warn: #9a4a07;
+  --warn-soft: #fff1d6;
+  --bad: #b42318;
+  --bad-soft: #fdeeec;
+  --unk: #4f5864;
+  --unk-soft: #f1f2f4;
+  --focus: #1d6fe0;
+  /* frames + hard offset shadows (no blur): the "Dílna" look */
+  --frame: #14181f;
+  --sh-c: #14181f;
+  --sh: 3px 3px 0 var(--sh-c);
+  --sh-h: 5px 5px 0 var(--sh-c);
+  --sh-s: 2px 2px 0 var(--sh-c);
+  --shadow: var(--sh);
+  --shadow-hover: var(--sh-h);
+  --cta: #0e8a5f;
+  --on-cta: #ffffff;
+  --cta-hover: #0a6e4b;
+  --price: #14181f;
+  --on-sun: #14181f;
+  --pcb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' fill='none' stroke='%230e8a5f' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 20h40l14 14h40M94 34h30l12-12h24M20 120V86l16-16h40l12 12h30M118 82V60M60 0v14M140 120v-20l10-10h10'/%3E%3Ccircle cx='94' cy='34' r='4'/%3E%3Ccircle cx='118' cy='56' r='4'/%3E%3Ccircle cx='60' cy='18' r='4'/%3E%3Ccircle cx='150' cy='90' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --page: #0b0f0d;
+    --bg: #141b17;
+    --bg-2: #18211c;
+    --bg-3: #13271e;
+    --line: #27332c;
+    --line-2: #3a4a41;
+    --ink: #edf2ee;
+    --ink-2: #c8d2cb;
+    --muted: #9aa59f;
+    --accent: #3ddc97;
+    --accent-ink: #7fe8b9;
+    --accent-soft: #12271d;
+    --brand: #3ddc97;
+    --sun: #ffd23f;
+    --sun-soft: #2b2510;
+    --sale: #ff6b6f;
+    --sale-soft: #2c1415;
+    --ok: #4ade80;
+    --ok-soft: #10261a;
+    --warn: #fbbf24;
+    --warn-soft: #2a2010;
+    --bad: #f87171;
+    --bad-soft: #2c1313;
+    --unk: #a3b1c4;
+    --unk-soft: #1a2333;
+    --focus: #6ea2ff;
+    --frame: #5d7266;
+    --sh-c: #000000;
+    --cta: #3ddc97;
+    --on-cta: #0b0f0d;
+    --cta-hover: #7fe8b9;
+    --price: #f4f8f5;
+}
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0f0d;
+  --bg: #141b17;
+  --bg-2: #18211c;
+  --bg-3: #13271e;
+  --line: #27332c;
+  --line-2: #3a4a41;
+  --ink: #edf2ee;
+  --ink-2: #c8d2cb;
+  --muted: #9aa59f;
+  --accent: #3ddc97;
+  --accent-ink: #7fe8b9;
+  --accent-soft: #12271d;
+  --brand: #3ddc97;
+  --sun: #ffd23f;
+  --sun-soft: #2b2510;
+  --sale: #ff6b6f;
+  --sale-soft: #2c1415;
+  --ok: #4ade80;
+  --ok-soft: #10261a;
+  --warn: #fbbf24;
+  --warn-soft: #2a2010;
+  --bad: #f87171;
+  --bad-soft: #2c1313;
+  --unk: #a3b1c4;
+  --unk-soft: #1a2333;
+  --focus: #6ea2ff;
+  --frame: #5d7266;
+  --sh-c: #000000;
+  --cta: #3ddc97;
+  --on-cta: #0b0f0d;
+  --cta-hover: #7fe8b9;
+  --price: #f4f8f5;
+}
+
+@theme {
+  --font-sans: 'Figtree', 'Figtree-fb', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage', 'Bricolage-fb', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-page: var(--page);
+  --color-price: var(--price);
+  --color-cta: var(--cta);
+  --color-on-cta: var(--on-cta);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-brand: var(--brand);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-unk: var(--unk);
+  --color-unk-soft: var(--unk-soft);
+  --color-sale: var(--sale);
+  --color-sale-soft: var(--sale-soft);
+  --color-frame: var(--frame);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    background: var(--page);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  a {
+    color: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  input,
+  select,
+  button,
+  textarea {
+    font: inherit;
+  }
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px; /* no iOS zoom on focus */
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 24px;
+    }
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .link {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* ---- buttons: pills with an ink frame and a hard shadow; lift on hover, press on click */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 2px solid var(--frame);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--sh-s);
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--sh);
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--sh-c);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--sh-s);
+  }
+  .btn-primary {
+    background: var(--cta);
+    color: var(--on-cta);
+  }
+  .btn-primary:hover {
+    background: var(--cta-hover);
+  }
+  .btn-sun {
+    background: var(--sun);
+    color: var(--on-sun);
+  }
+  .btn-sun:hover {
+    background: #ffdc66;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .btn-pill {
+    border-radius: 999px;
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  .btn-ghost:hover {
+    background: var(--bg-3);
+    box-shadow: none;
+    transform: none;
+  }
+  .btn-ghost:active {
+    transform: none;
+  }
+
+  /* ---- surfaces: content panels have a soft frame; interactive cards an ink frame + hard shadow */
+  .panel {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .panel-h {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card {
+    background: var(--bg);
+    border: 2px solid var(--frame);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--sh);
+  }
+  .card-hover {
+    transition: box-shadow 0.12s, transform 0.12s, border-color 0.12s;
+  }
+  /* selected choice tile (guide): filled CTA green, pressed in */
+  .purpose-on {
+    background: var(--cta);
+    color: var(--on-cta);
+    box-shadow: none;
+    transform: translate(3px, 3px);
+    transition: box-shadow 0.12s, transform 0.12s;
+  }
+  .purpose-on .text-accent-ink {
+    color: inherit;
+  }
+  .card-hover:hover {
+    border-color: var(--frame);
+    box-shadow: var(--sh-h);
+    transform: translate(-2px, -2px);
+  }
+  .card-hover:hover .wiggle,
+  a:hover > .wiggle,
+  button:hover > .wiggle {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+  .wiggle {
+    transition: transform 0.18s;
+  }
+  .pcb-bg {
+    background-image: var(--pcb);
+    background-size: 160px 120px;
+  }
+  .tilt-l {
+    transform: rotate(-2deg);
+  }
+  .tilt-r {
+    transform: rotate(2deg);
+  }
+  /* key word in a heading: yellow marker bar under it */
+  .hl {
+    position: relative;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .hl::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    bottom: 0.04em;
+    height: 0.3em;
+    background: var(--sun);
+    border-radius: 4px;
+    z-index: -1;
+    transform: rotate(-1deg);
+  }
+
+  /* ---- price */
+  .price {
+    color: var(--price);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  /* price tag shaped like a RAM module: yellow label, ink frame, a key notch and gold pins along the bottom edge */
+  .tag-price {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 14px 9px;
+    border: 2px solid var(--frame);
+    border-radius: 8px 8px 4px 4px;
+    background: var(--sun);
+    color: var(--on-sun);
+    font-family: var(--font-display);
+    font-weight: 800;
+    box-shadow: var(--sh-s);
+    white-space: nowrap;
+  }
+  .tag-price::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 2px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--on-sun) 0 3px, transparent 3px 6px);
+    opacity: 0.55;
+    -webkit-mask: linear-gradient(90deg, #000 0 60%, transparent 60% 66%, #000 66%);
+    mask: linear-gradient(90deg, #000 0 60%, transparent 60% 66%, #000 66%);
+  }
+  .tag-price small {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ---- stickers, badges, chips */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 11px;
+    border: 2px solid var(--frame);
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--on-sun);
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: var(--sh-s);
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+  .sticker-sale {
+    background: var(--sale);
+    color: #fff;
+  }
+  .sticker-ok {
+    background: var(--brand);
+    color: var(--on-cta);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .badge-ok {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+  .badge-sun {
+    background: var(--sun);
+    color: var(--on-sun);
+    border: 1.5px solid var(--frame);
+  }
+  .badge-ink {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .badge-sale {
+    background: var(--sale);
+    color: #fff;
+  }
+  .dot-ok::before,
+  .dot-warn::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--ok);
+    border: 1.5px solid var(--frame);
+    margin-right: 6px;
+    vertical-align: 0;
+  }
+  .dot-warn::before {
+    background: var(--sun);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--bg-3);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  button.chip,
+  a.chip {
+    border: 1.5px solid var(--line-2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  button.chip:hover,
+  a.chip:hover {
+    border-color: var(--frame);
+    background: var(--bg);
+  }
+  .tag-sun {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--frame);
+    background: var(--sun);
+    color: var(--on-sun);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .hscroll {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(210px, 1fr);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 12px 10px 12px 4px;
+    margin: -12px -10px -12px -4px;
+  }
+  .hscroll > * {
+    scroll-snap-align: start;
+  }
+
+  /* ---- forms */
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--line-2);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--ink);
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .field:hover {
+    border-color: var(--frame);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--frame);
+    box-shadow: var(--sh-s);
+  }
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .tbl th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--line);
+    white-space: nowrap;
+  }
+  .tbl td {
+    padding: 10px;
+    border-bottom: 1px dashed var(--line-2);
+    vertical-align: middle;
+  }
+  .prose-sp {
+    max-width: 72ch;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .prose-sp h2 {
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 2.2rem 0 0.75rem;
+  }
+  .prose-sp h3 {
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin: 1.6rem 0 0.5rem;
+  }
+  .prose-sp p,
+  .prose-sp ul,
+  .prose-sp ol {
+    margin: 0 0 1rem;
+  }
+  .prose-sp ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-sp ul li::marker {
+    color: var(--brand);
+  }
+  .prose-sp ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-sp ol li::marker {
+    font-weight: 800;
+    color: var(--accent-ink);
+  }
+  .prose-sp li {
+    margin: 0.25rem 0;
+  }
+  .prose-sp a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+  .prose-sp a:hover {
+    text-decoration-color: var(--accent);
+  }
+  .prose-sp table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1rem;
+    font-size: 14px;
+  }
+  .prose-sp th,
+  .prose-sp td {
+    border-bottom: 1px dashed var(--line-2);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .prose-sp th {
+    border-bottom: 2px solid var(--line);
+  }
+  .prose-sp strong {
+    color: var(--ink);
+  }
+
+  /* ---- compatibility status: small stickers */
+  .st {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px 2px 7px;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    white-space: nowrap;
+  }
+  .st-COMPATIBLE {
+    color: var(--ok);
+    background: var(--ok-soft);
+  }
+  .st-WARNING {
+    color: var(--warn);
+    background: var(--warn-soft);
+  }
+  .st-INCOMPATIBLE {
+    color: var(--bad);
+    background: var(--bad-soft);
+  }
+  .st-UNKNOWN {
+    color: var(--unk);
+    background: var(--unk-soft);
+  }
+  .pop {
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  /* ---- motion (v1.1): CSS only, transform/opacity only, never on the LCP element; prefers-reduced-motion turns it all off
+     (base layer + the media guards below). Scroll reveal uses scroll-driven animations: browsers without them show content as is. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* marker bar under a heading word gets "drawn" like a highlighter */
+    .hl::after {
+      transform-origin: left center;
+      animation: hl-draw 0.5s 0.15s cubic-bezier(0.6, 0, 0.3, 1) both;
+    }
+    /* staggered pop-in of a short row of tiles (first screen only, max ~8 items) */
+    .stagger > * {
+      animation: rise-in 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+    .stagger > :nth-child(2) { animation-delay: 0.04s; }
+    .stagger > :nth-child(3) { animation-delay: 0.08s; }
+    .stagger > :nth-child(4) { animation-delay: 0.12s; }
+    .stagger > :nth-child(5) { animation-delay: 0.16s; }
+    .stagger > :nth-child(6) { animation-delay: 0.2s; }
+    .stagger > :nth-child(n + 7) { animation-delay: 0.24s; }
+    /* small decorative bob (price tag on the hero) */
+    .bob {
+      animation: bob 5s ease-in-out infinite;
+    }
+    /* chips lean a little, like the tilted stickers */
+    a.chip:hover,
+    button.chip:hover {
+      transform: rotate(-2deg);
+    }
+    a.chip,
+    button.chip {
+      transition: border-color 0.12s, background-color 0.12s, transform 0.15s;
+    }
+    /* arrow in a text CTA nudges toward the target */
+    a:hover .nudge,
+    .card-hover:hover .nudge {
+      transform: translateX(3px);
+    }
+    .nudge {
+      transition: transform 0.15s;
+    }
+    /* light sweep over a price/deal badge when its card is hovered */
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .card-hover:hover .shine::before,
+    a:hover > .shine::before {
+      transition: transform 0.6s ease-out;
+      transform: translateX(120%);
+    }
+    /* guide: the picked purpose's illustration hops once */
+    .purpose-on img {
+      animation: hop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+    /* a freshly added part "drops" into its slot (configurator rows mount with this) */
+    .slot-in {
+      animation: slot-in 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal,
+      .reveal-grid > * {
+        animation: rise-in linear both;
+      }
+      /* separate rule with higher specificity: the minifier would otherwise fold the timeline into the `animation`
+         shorthand, which Chromium rejects (computed animation-name: none) */
+      .reveal:nth-child(n),
+      .reveal-grid > :nth-child(n) {
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+  @keyframes hl-draw {
+    from {
+      transform: rotate(-1deg) scaleX(0);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+  /* translate/rotate only on top of the element's own Tailwind `rotate-*` (separate CSS property) */
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px) rotate(2deg);
+    }
+  }
+  @keyframes hop {
+    40% {
+      transform: translateY(-8px) rotate(-6deg);
+    }
+  }
+  @keyframes slot-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: 16px;
+    top: 8px;
+    z-index: 100;
+    background: var(--bg);
+    padding: 8px 12px;
+    border: 2px solid var(--frame);
+    border-radius: 999px;
+  }
+}
+
+/* Cross-document view transitions (same-origin navigations, Chrome/Edge/Safari 18.2+; others just navigate).
+   The sticky header stays put, the content swaps with a quick fade + lift. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  header[data-site] {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(root) {
+    animation: 0.14s ease-in both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.2s cubic-bezier(0.2, 0.8, 0.3, 1) both vt-in;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Server-rendered first page of a category: from 1024 px the tiles become rows, the same layout the CategoryBrowser
+   list view uses there by default, so swapping the static list for the island does not jump from grid to rows. */
+@media (min-width: 1024px) {
+  .ssr-rows {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+  .ssr-rows .card {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 230px;
+    grid-template-areas: 'img label buy' 'img name buy' 'img spec buy';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .ssr-rows .pt-img { grid-area: img; aspect-ratio: 1 / 1; }
+  .ssr-rows .pt-label { grid-area: label; }
+  .ssr-rows .pt-name { grid-area: name; margin-top: 0; min-height: 0; font-size: 15.5px; }
+  .ssr-rows .pt-spec { grid-area: spec; }
+  .ssr-rows .pt-buy { grid-area: buy; margin-top: 0; padding-top: 0; text-align: right; }
+  .ssr-rows .pt-buy > p:first-child { justify-content: flex-end; }
+  .ssr-rows .pt-buy > div { justify-content: flex-end; }
+}
+
+@media print {
+  header[data-site],
+  footer[data-site],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    font-size: 12px;
+    background: #fff;
+    color: #000;
+  }
+  a[href^='http']::after {
+    content: '';
+  }
+}
+
+/* Dual range slider (filters): two overlapping range inputs, only the thumbs take pointer events. */
+.range-thumb::-webkit-slider-runnable-track { background: transparent; }
+.range-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--sun);
+  border: 2px solid var(--frame);
+  box-shadow: var(--sh-s);
+  cursor: grab;
+}
+.range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--sun);
+  border: 2px solid var(--frame);
+  cursor: grab;
+}
+.range-thumb:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }

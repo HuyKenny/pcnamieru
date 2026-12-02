@@ -1,0 +1,11 @@
+---
+import Page from '@/layouts/Page.astro';
+import { OPERATOR, SITE } from '@/lib/site';
+---
+
+<Page title="Kontakt" description="Kontakt na prevádzkovateľa PCnamieru." updated="28. 11. 2026">
+  <p>E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <p>Prevádzkovateľ: {OPERATOR.name}, {OPERATOR.address}<br />IČO {OPERATOR.ico}, {OPERATOR.vat}, dátová schránka {OPERATOR.ds}</p>
+  <p>Otázky k objednávke, doprave alebo reklamácii rieši obchod, v ktorom ste nakúpili — PCnamieru tovar nepredáva.</p>
+  <p>Chybu v cene alebo parametroch produktu nám pošlite cez stránku <a href="/nahlasit-chybu/">Nahlásiť chybu v dátach</a>.</p>
+</Page>

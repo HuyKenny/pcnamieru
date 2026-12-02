@@ -1,0 +1,70 @@
+---
+import Page from '@/layouts/Page.astro';
+import { FPS, RES } from '@/lib/games/fps';
+const czRes = (i: number) => RES[i];
+const cards = [...FPS.gpus].sort((a, b) => a.chip.localeCompare(b.chip, 'sk') || a.vramGb - b.vramGb);
+---
+
+<Page
+  title="Ako ukazujeme FPS v hrách"
+  h1="FPS v hrách: len namerané hodnoty"
+  description="Odkiaľ berieme FPS pri herných zostavách, za akých podmienok boli namerané a prečo ich nikdy neodhadujeme ani nedopočítavame."
+  updated="28. 11. 2026"
+>
+  <p>
+    Pri zostave s grafickou kartou ukážeme, koľko snímok za sekundu (FPS) karta dosiahla vo vybraných hrách v nezávislom teste. Čísla preberáme bez zmeny z publikovaného testu. Neodhadujeme ich, neprepočítavame medzi kartami a nekombinujeme
+    rôzne testy.
+  </p>
+  <h2>Odkiaľ čísla sú</h2>
+  <ul>
+    {
+      FPS.tests.map((t) => (
+        <li>
+          <a href={t.url} rel="noopener" target="_blank">
+            {t.source}: {t.title}
+          </a>{' '}
+          ({t.date.split('-').reverse().join('/')}), procesor {t.cpu}. {t.settings}
+        </li>
+      ))
+    }
+  </ul>
+  <p>Každá karta má čísla len z jedného testu, v ktorom všetky karty bežali na rovnakom počítači. Preto sú medzi sebou porovnateľné len karty z rovnakého testu.</p>
+  <h2>Ako čísla čítať</h2>
+  <ul>
+    <li><strong>Priemerné FPS</strong> v scéne, ktorú redakcia testuje. Vo vašej hre sa môžu líšiť podľa miesta, mapy a verzie hry aj ovládačov.</li>
+    <li><strong>Upscaling je zapnutý</strong> (DLSS alebo FSR v režime Quality), generovanie snímok vypnuté. Bez upscalingu by FPS boli nižšie.</li>
+    <li><strong>Procesor:</strong> testy bežali s jedným z najrýchlejších herných procesorov. So slabším procesorom môžu byť FPS nižšie, najviac v 1080p.</li>
+    <li>
+      <strong>Farby</strong> sú len pevné hranice čísla: pod 30 FPS, 30–59 hrateľné, 60–119 plynulé, 120 a viac kompetitívne.
+    </li>
+  </ul>
+  <h2>Hry v testoch</h2>
+  <ul class="not-prose mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4" style="list-style:none;padding:0">
+    {
+      FPS.games.map((g) => (
+        <li class="overflow-hidden rounded-2xl border-2 border-frame bg-bg" style="margin:0">
+          {g.img && <img src={g.img} alt="" width="300" height="140" loading="lazy" class="aspect-[300/140] w-full object-cover" />}
+          <span class="block px-2 py-1.5 text-[13px] font-bold leading-tight text-ink">{g.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p>Obrázky hier pochádzajú zo Steamu, © príslušní vydavatelia.</p>
+  <h2>Karty, pre ktoré meranie máme</h2>
+  <ul>
+    {
+      cards.map((g) => {
+        const res = [0, 1, 2].filter((i) => Object.values(g.fps).some((v) => v[i] != null));
+        return (
+          <li>
+            {g.chip} {g.vramGb} GB — {res.map(czRes).join(', ')}
+          </li>
+        );
+      })
+    }
+  </ul>
+  <p>
+    Kartu s rovnakým čipom, ale inou veľkosťou pamäte (napr. 8 GB namiesto 16 GB) nepovažujeme za rovnakú: meranie by pre ňu nemuselo platiť. Pre karty bez merania FPS neukazujeme.
+  </p>
+  <p>Našli ste chybu? <a href="/nahlasit-chybu/">Napíšte nám</a>.</p>
+</Page>

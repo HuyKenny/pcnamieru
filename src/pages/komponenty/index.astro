@@ -1,0 +1,42 @@
+---
+import { asset } from '@/lib/asset';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import { CATEGORIES } from '@/lib/catalog/categories';
+import { byCat } from '@/lib/data';
+import { formatCzk } from '@/lib/pricing';
+const cats = CATEGORIES.map((c) => {
+  const items = byCat(c.key).filter((p) => p.offers.length);
+  return { c, n: items.length, low: items.length ? Math.min(...items.map((p) => p.offers[0]!.price)) : null };
+});
+---
+
+<Base title="Počítačové komponenty – porovnanie cien" description="Procesory, grafické karty, základné dosky, pamäte, disky, zdroje, skrine, chladenie a periférie s parametrami a cenami zo slovenských obchodov.">
+  <div class="wrap pt-5">
+    <Breadcrumbs items={[{ name: 'Komponenty', href: '/komponenty/' }]} />
+    <h1 class="mt-4 text-[28px] font-semibold">Komponenty</h1>
+    <p class="mt-1 max-w-[70ch] text-ink-2">Diely na stavbu počítača aj periférie. Pri každom produkte vidíš parametre dôležité pre kompatibilitu a najnižšiu cenu v zapojených obchodoch.</p>
+    {
+      [true, false].map((core) => (
+        <section class="mt-8">
+          <h2 class="eyebrow mb-3">{core ? 'Diely počítača' : 'Periférie a softvér'}</h2>
+          <ul class="reveal-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {cats
+              .filter((x) => x.c.core === core)
+              .map(({ c, n, low }) => (
+                <li>
+                  <a href={`/komponenty/${c.slug}/`} class="card card-hover flex h-full items-center gap-3 p-4 no-underline">
+                    <img src={asset(`/images/categories/${c.key}.webp`)} alt="" width="52" height="52" loading="lazy" class="h-14 w-14 shrink-0 rounded-xl bg-bg-3" />
+                    <span class="min-w-0">
+                      <span class="block font-medium">{c.name}</span>
+                      <span class="block text-[13px] text-muted">{n ? `${n} produktov · od ${formatCzk(low)}` : 'zatiaľ bez ponúk'}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

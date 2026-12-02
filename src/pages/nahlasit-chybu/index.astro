@@ -1,0 +1,12 @@
+---
+import Page from '@/layouts/Page.astro';
+import { SITE } from '@/lib/site';
+const subject = encodeURIComponent('Chyba v dátach PCnamieru');
+const body = encodeURIComponent('Odkaz na produkt:\n\nČo je zle (cena, parameter, fotografia, kompatibilita):\n\nSprávny údaj a zdroj (napr. odkaz na web výrobcu):\n');
+---
+
+<Page title="Nahlásiť chybu v dátach" description="Našli ste zlú cenu, parameter alebo výsledok kontroly kompatibility? Dajte nám vedieť." updated="28. 11. 2026">
+  <p>Parametre preberáme od obchodov a aj tie sa môžu mýliť. Ak nájdete chybu, pošlite nám odkaz na produkt a správny údaj ideálne so zdrojom (web výrobcu).</p>
+  <p><a class="btn btn-primary !text-white !no-underline" href={`mailto:${SITE.email}?subject=${subject}&body=${body}`}>Napísať e-mail</a></p>
+  <p>Opravené údaje majú prednosť pred dátami z feedu. Ceny a dostupnosť opraviť nemôžeme — tie určuje obchod.</p>
+</Page>

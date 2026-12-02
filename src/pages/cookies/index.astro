@@ -1,0 +1,22 @@
+---
+import Page from '@/layouts/Page.astro';
+---
+
+<Page title="Informácie o cookies" h1="Cookies" description="Aké cookies a dáta v prehliadači PCnamieru používa: meranie návštevnosti Google Analytics len s vaším súhlasom, žiadne reklamné cookies." updated="29. 11. 2026">
+  <h2>Meranie návštevnosti (len so súhlasom)</h2>
+  <p>
+    Používame Google Tag Manager a Google Analytics (Google Ireland Ltd.) v režime súhlasu (Google Consent Mode). Kým v lište nedáte súhlas, neukladajú sa žiadne analytické cookies ani identifikátory a do Googlu
+    odchádza len anonymný signál bez cookies. Po súhlase Google Analytics uloží cookies <code>_ga</code> a <code>_ga_*</code> (platnosť až 2 roky), aby sme videli, ktoré stránky ľudia čítajú a do ktorých obchodov
+    odchádzajú. Súhlas môžete kedykoľvek zmeniť odkazom <button type="button" data-consent-open class="cursor-pointer font-semibold text-accent-ink underline">Nastavenie cookies</button> (nájdete ho aj v pätičke).
+  </p>
+  <p><strong>Reklamné cookies nepoužívame.</strong></p>
+  <h2>Dáta v prehliadači nutné pre funkcie webu</h2>
+  <p>Do úložiska prehliadača (localStorage) ukladáme len to, čo je nutné pre funkcie, ktoré sami používate:</p>
+  <ul>
+    <li><code>pcnamieru:builds:v1</code> — vaše zostavy v konfigurátore,</li>
+    <li><code>pcnamieru:compare:v1</code> — produkty v porovnaní,</li>
+    <li><code>pcnamieru:theme</code> — zvolený svetlý alebo tmavý režim,</li>
+    <li><code>pcnamieru:consent</code> — vaša voľba v lište súhlasu.</li>
+  </ul>
+  <p>Dáta zmažete vymazaním dát webu v nastaveniach prehliadača. Obchody a partnerské siete, na ktoré vedú odkazy, môžu cookies používať na svojich weboch.</p>
+</Page>

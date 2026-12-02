@@ -1,0 +1,153 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES } from '@/lib/catalog/categories';
+import { IS_PROD, OPERATOR, SITE } from '@/lib/site';
+import ShopLogo from '@/components/ui/ShopLogo.astro';
+import { MERCHANTS } from '@/lib/merchants';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/lib/icons';
+import { allFacets, isFixture } from '@/lib/data';
+import { presetResults } from '@/lib/recommendation/fromCatalog';
+import { prebuiltRows } from '@/lib/recommendation/budget';
+import { MIN_PREBUILT_INDEX, PREBUILT_PAGES } from '@/lib/prebuilt/pages';
+const CHIP_ORDER = ['GeForce RTX 5070', 'GeForce RTX 5060 Ti', 'GeForce RTX 5060', 'GeForce RTX 5080', 'GeForce RTX 5090', 'Radeon RX 9070 XT', 'Radeon RX 9060 XT', 'GeForce RTX 5070 Ti'];
+const chipLinks = allFacets()
+  .filter((f) => f.key === 'gpuChip' && f.index)
+  .sort((a, b) => (CHIP_ORDER.indexOf(a.value) + 99) % 99 - (CHIP_ORDER.indexOf(b.value) + 99) % 99)
+  .slice(0, 8)
+  .map((f) => ({ href: `/komponenty/graficke-karty/${f.slug}/`, label: f.value.replace(/^(GeForce|Radeon) /, '') }));
+// budget pages as compact chips ("do 15 tis.") instead of eleven two-line links
+const budgetLinks = presetResults()
+  .filter((x) => x.preset.slug.startsWith('herni-pc-do-'))
+  .map((x) => ({ href: `/sestavy/${x.preset.slug}/`, label: `do ${Math.round(Number(x.preset.slug.replace(/\D/g, '')) / 1000)} tis.`, name: x.preset.name }));
+const year = new Date().getFullYear();
+// prebuilt PC pages only when the build has them (fixtures have no prebuilt feed)
+const pre = prebuiltRows();
+const preLinks = PREBUILT_PAGES.filter((p) => (p.slug === '' || p.slug === 'mini-pc') && pre.filter(p.match).length >= MIN_PREBUILT_INDEX).map((p) => ({ href: `/hotove-pc/${p.slug ? `${p.slug}/` : ''}`, label: p.slug ? 'Mini PC' : 'Hotové PC' }));
+// Footer kept short (Kenny 29. 11.: „aby nebyl tak dlouhý“): five link columns, nothing that the main nav already has
+// twice, legal/about links in the bottom bar.
+const cols = [
+  { title: 'Komponenty', links: CATEGORIES.filter((c) => c.core).slice(0, 8).map((c) => ({ href: `/komponenty/${c.slug}/`, label: c.name })) },
+  ...(chipLinks.length ? [{ title: 'Grafické karty', links: [{ href: '/nejlepsi-graficke-karty/', label: 'Najlepšie grafiky' }, ...chipLinks.slice(0, 5)] }] : []),
+  { title: 'Herné PC', links: [{ href: '/herni-pc/', label: 'Herné PC podľa rozpočtu' }, { href: '/sestavy/', label: 'Všetky PC zostavy' }, ...preLinks], chips: budgetLinks },
+  {
+    title: 'Nástroje',
+    links: [
+      { href: '/konfigurator/', label: 'PC konfigurátor' },
+      { href: '/konfigurator/volny/', label: 'Voľný konfigurátor' },
+      { href: '/konfigurator/expert/', label: 'Konfigurátor (expert)' },
+      { href: '/porovnani/', label: 'Porovnanie komponentov' },
+      { href: '/historie-cen/', label: 'Historie cen' },
+      { href: '/nastroje/kalkulacka-zdroje/', label: 'Kalkulačka zdroje' },
+      { href: '/nastroje/kalkulacka-spotreby/', label: 'Kalkulačka spotreby' },
+    ],
+  },
+  {
+    title: 'Ako to funguje',
+    links: [
+      { href: '/metodika-kompatibility/', label: 'Kontrola kompatibility' },
+      { href: '/metodika-cen/', label: 'Ako porovnávame ceny' },
+      { href: '/metodika-fps/', label: 'FPS v hrách' },
+      { href: '/zdroje-dat/', label: 'Zdroje dat' },
+      { href: '/obchody/', label: 'Zapojené obchody' },
+      { href: '/slovnik/', label: 'Slovník pojmov' },
+    ],
+  },
+] as { title: string; links: { href: string; label: string }[]; chips?: { href: string; label: string; name?: string }[] }[];
+const gtm = IS_PROD && !isFixture();
+const legal = [
+  { href: '/o-nas/', label: 'O nás' },
+  { href: '/kontakt/', label: 'Kontakt' },
+  { href: '/nahlasit-chybu/', label: 'Nahlásiť chybu' },
+  { href: '/affiliate/', label: 'Affiliate spolupráca' },
+  { href: '/aktualnost-cen/', label: 'Aktuálnosť cien' },
+  { href: '/podminky/', label: 'Podmienky' },
+  { href: '/ochrana-osobnich-udaju/', label: 'Ochrana osobných údajov' },
+  { href: '/cookies/', label: 'Cookies' },
+];
+---
+
+<footer data-site class="mt-16 text-[#c9d3cc]">
+  <div class="border-t-2 border-frame bg-bg-3">
+    <ul class="wrap grid grid-cols-2 gap-3 py-4 sm:gap-4 sm:py-6 lg:grid-cols-4">
+      {
+        [
+          ['circle-check', 'Kontrola kompatibility', 'Žiadne „ono sa to tam zmestí“', '/metodika-kompatibility/'],
+          ['store', `Ceny zo slovenských obchodov`, 'Radíme podľa ceny, nie podľa provízie', '/metodika-cen/'],
+          ['refresh-cw', 'Aktualizácia každý deň', 'Ceny a dostupnosť z obchodov každé ráno', '/aktualnost-cen/'],
+          ['wrench', 'Návod na zloženie', '12 krokov, žiadna skrutka navyše', '/navod/jak-slozit-pc/'],
+        ].map(([ic, t, d, href]) => (
+          <li>
+            <a href={href} class="flex items-center gap-2.5 no-underline sm:gap-3">
+              <span class="wiggle grid h-10 w-10 shrink-0 sm:h-12 sm:w-12 place-items-center rounded-2xl border-2 border-frame bg-bg text-accent-ink shadow-[2px_2px_0_var(--sh-c)]"><Icon name={ic as IconName} size={22} /></span>
+              <span><span class="block text-[13px] font-extrabold leading-tight text-ink sm:text-[14.5px]">{t}</span><span class="hidden text-[13px] text-muted sm:block">{d}</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="pcb-bg border-t-2 border-frame bg-[#101511]">
+    <div class="wrap flex flex-wrap items-center gap-2 border-b border-white/10 py-4 sm:gap-3">
+      <span class="mr-2 w-full text-[13.5px] font-bold text-white sm:w-auto">Porovnávame ponuky obchodov</span>
+      {MERCHANTS.map((m) => <ShopLogo id={m.id} size="sm" />)}
+    </div>
+    <div class="wrap grid grid-cols-2 gap-x-4 gap-y-7 py-8 md:grid-cols-3 lg:grid-cols-[1.3fr_repeat(5,1fr)] lg:gap-x-6">
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
+        <span class="inline-block rounded-full border-2 border-[#000] bg-[#f7f6f1] px-4 py-2 shadow-[3px_3px_0_var(--sun)] [--bg:#f7f6f1] [--ink:#14181f] [--brand:#0e8a5f]"><Logo /></span>
+        <p class="mt-3 max-w-[34ch] text-[14px]">{SITE.claim}</p>
+        <p class="mt-2 max-w-[44ch] text-[13px] text-[#9fb0a5]">Nezávislý konfigurátor a porovnávač ponúk. Tovar nepredávame, nákup prebehne v obchode, na ktorý odkážeme.</p>
+      </div>
+      {
+        cols.map((c) => (
+          <nav aria-label={c.title}>
+            <h2 class="mb-2.5 text-[15px] font-extrabold text-sun">{c.title}</h2>
+            <ul class="grid gap-1 text-[14px]">
+              {c.links.map((l) => (
+                <li>
+                  <a href={l.href} class="text-[#c9d3cc] no-underline hover:text-white hover:underline">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {c.chips && c.chips.length > 0 && (
+              <ul class="mt-2.5 flex flex-wrap gap-1.5" aria-label="Herné PC podľa rozpočtu">
+                {c.chips.map((l) => (
+                  <li>
+                    <a href={l.href} class="inline-block rounded-full border border-white/20 px-2 py-0.5 text-[12.5px] text-[#c9d3cc] no-underline hover:border-sun hover:text-white" aria-label={l.name} title={l.name}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </nav>
+        ))
+      }
+    </div>
+    <div class="border-t border-white/10">
+      <div class="wrap grid gap-2 py-4 text-[12px] text-[#9fb0a5]">
+        <nav aria-label="O webe">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1">
+            {legal.map((l) => (
+              <li>
+                <a href={l.href} class="text-[#c9d3cc] no-underline hover:text-white hover:underline">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            {gtm && (
+              <li>
+                <button type="button" data-consent-open class="cursor-pointer text-[#c9d3cc] hover:text-white hover:underline">
+                  Nastavenie cookies
+                </button>
+              </li>
+            )}
+          </ul>
+        </nav>
+        <p>© {year} {SITE.name} · Prevádzkovateľ: {OPERATOR.name}, IČO {OPERATOR.ico} · Ceny a dostupnosť preberáme od obchodov; platia údaje v obchode v okamihu nákupu.</p>
+      </div>
+    </div>
+  </div>
+</footer>

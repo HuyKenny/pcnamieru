@@ -1,0 +1,1768 @@
+{
+ "_doc": "MEASURED average FPS copied verbatim from published reviews (one review per card, same test system). Never estimated, interpolated or averaged across sources. fps[game] = [1080p, 1440p, 4K], null = not measured in that review. chip = canonical name from data/specs/gpu-chips.json; a build's card matches only with the same chip AND the same vramGb. Collected 2026-11-28 (RTX 5060 Ti 8 GB: Indiana Jones left out, the review ran it with medium textures) by reading the review pages (TechPowerUp refused automated access). Validate with scripts/check-fps-data.ts. Images: Steam store header of the game (steamAppId), resized; © publishers.",
+ "tests": [
+  {
+   "id": "cb-gpu-2026",
+   "source": "ComputerBase",
+   "title": "Gaming-Grafikkarten 2026 im Test: GeForce-, Radeon- & Arc-Benchmarks im neuen Testparcours",
+   "url": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/",
+   "date": "2026-05",
+   "cpu": "AMD Ryzen 7 9800X3D",
+   "settings": "Maximálne detaily, upscaling DLSS/FSR v režime Quality (v niektorých hrách natívne), bez generovania snímok. Merané v 1440p a 4K.",
+   "settingsDetail": "Per-game max/ultra presets per the review settings table, upscaling ON as stated per chart (DLSS 4.0 Preset K / FSR 4.1 / XeSS; FSR 3.1 where FSR 4.1 unsupported, flagged in charts), no frame generation; rasterizer run used where both raster and RT runs exist (Doom and Indiana Jones: RT-only runs). No 1080p in this review. Charts used: Cyberpunk 2077: QHD \"DLSS/FSR Quality – Rasterizer\", UHD \"DLSS/FSR Quality – Rasterizer\"; Call of Duty: Black Ops 7: QHD \"DLSS/FSR Quality – Rasterizer\", UHD \"DLSS/FSR Quality – Rasterizer\"; Battlefield 6: QHD \"DLSS/FSR Native\", UHD \"DLSS/FSR Native\"; Hogwarts Legacy: QHD \"DLSS/FSR Quality – Rasterizer\", UHD \"DLSS/FSR Quality – Rasterizer\"; Kingdom Come: Deliverance 2: QHD \"DLSS/FSR Native\", UHD \"DLSS/FSR Native\"; ARC Raiders: QHD \"DLSS/FSR Native – Rasterizer\", UHD \"DLSS/FSR Native – Rasterizer\"; Doom: The Dark Ages: QHD \"DLSS/FSR Native – Raytracing\", UHD \"DLSS/FSR Native – Raytracing\"; Indiana Jones and the Great Circle: QHD \"DLSS/FSR Native – Raytracing\", UHD \"DLSS/FSR Native – Raytracing\"; F1 25: QHD \"DLSS/FSR Quality – Rasterizer\", UHD \"DLSS/FSR Quality – Rasterizer\"; Resident Evil Requiem: QHD \"DLSS/FSR Quality – Rasterizer\", UHD \"DLSS/FSR Quality – Rasterizer\"; The Last of Us Part II: QHD \"DLSS/FSR Native\", UHD \"DLSS/FSR Native\"; Warhammer 40k: Space Marine 2: QHD \"DLSS/FSR Native\", UHD \"DLSS/FSR Native\""
+  },
+  {
+   "id": "cb-low-end-2026",
+   "source": "ComputerBase",
+   "title": "Grafikkarten bis 300 Euro im Test: RTX 3060 vs. 4060, 5050, 5060, RX 7600, 9060 XT und B580",
+   "url": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/",
+   "date": "2026-05",
+   "cpu": "AMD Ryzen 7 9800X3D",
+   "settings": "Rozlíšenie 1080p, upscaling DLSS/FSR Quality, vysoké až maximálne detaily (v niektorých hrách znížené), bez generovania snímok.",
+   "settingsDetail": "1920x1080 only, DLSS/FSR Quality upscaling in all games, presets reduced where needed for RTX 4060 playability (textures kept max; Indiana Jones textures Medium for 8 GB); per-game presets per the review table; no frame generation. Charts used: Cyberpunk 2077: FHD \"DLSS/FSR Quality – Rasterizer\"; Call of Duty: Black Ops 7: FHD \"DLSS/FSR Quality – Rasterizer\"; Battlefield 6: FHD \"DLSS/FSR Quality\"; Hogwarts Legacy: FHD \"DLSS/FSR Quality – Rasterizer\"; Kingdom Come: Deliverance 2: FHD \"DLSS/FSR Quality\"; ARC Raiders: FHD \"DLSS/FSR Quality – Rasterizer\"; Doom: The Dark Ages: FHD \"DLSS/FSR Quality – Raytracing\"; Indiana Jones and the Great Circle: FHD \"DLSS/FSR Quality – Raytracing\"; F1 25: FHD \"DLSS/FSR Quality – Rasterizer\"; Resident Evil Requiem: FHD \"DLSS/FSR Quality – Rasterizer\"; The Last of Us Part II: FHD \"DLSS/FSR Quality\"; Warhammer 40k: Space Marine 2: FHD \"DLSS/FSR Quality\""
+  },
+  {
+   "id": "cb-rx9060xt",
+   "source": "ComputerBase",
+   "title": "AMD Radeon RX 9060 XT im Test",
+   "url": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/",
+   "date": "2025-06",
+   "cpu": "AMD Ryzen 7 9800X3D",
+   "settings": "Vysoké až maximálne detaily podľa redakcie, bez generovania snímok. V 1080p väčšinou s DLSS/FSR Quality, v 1440p v rade hier natívne (bez upscalingu), preto sú čísla v 1440p nižšie.",
+   "settingsDetail": "Charts \"FPS, Durchschnitt\", 1.920 × 1.080 and 2.560 × 1.440 only (no 3.840 × 2.160 charts in this article). Per-game presets per ComputerBase table (Grafikdetails), Full HD often with DLSS/FSR Quality while WQHD uses Native. Variants used: Black Myth: Wukong FHD+QHD \"DLSS/FSR Quality\"; COD: Black Ops 6 FHD \"DLSS/FSR Quality\", QHD \"DLSS/FSR Native\"; F1 24 FHD+QHD \"Rasterizer, TAA Native\"; Final Fantasy XVI FHD+QHD \"DLSS/FSR Quality\"; Ghost of Tsushima FHD \"DLSS/FSR Quality\", QHD \"DLSS/FSR Native\"; God of War: Ragnarök FHD \"DLSS/FSR Quality\", QHD \"DLSS/FSR Native\"; Horizon Forbidden West FHD \"DLSS/FSR Quality\", QHD \"DLSS/FSR Native\"; Indiana Jones und der große Kreis FHD+QHD \"TAA Native – Raytracing\" (only RT chart exists; table: FHD Hyper-Preset with Texturpool Ultra, QHD Hyper-Preset; the GeForce RTX 5060 Ti (8 GB) row in both charts carries the chart comment \"Texturstufe Mittel\", i.e. measured with medium textures, not comparable to other cards); Kingdom Come: Deliverance 2 FHD+QHD \"DLSS/FSR Quality\"; Silent Hill 2 FHD+QHD \"DLSS/FSR Quality – Rasterizer\"; Stalker 2 FHD \"DLSS/FSR Quality\", QHD \"DLSS/FSR Native\"; Warhammer 40k: Space Marine 2 FHD \"DLSS/FSR Quality\", QHD \"TAA Native\". RTX 5060 Ti tested with GeForce 575.94. Same 5060 Ti 8 GB values also appear in the RTX 5060 test (92811, 2025-06-02) and FHD values in the RTX 5050 test (93679)."
+  },
+  {
+   "id": "cb-rtx3050",
+   "source": "ComputerBase",
+   "title": "Nvidia GeForce RTX 3050 8 GB vs. 6 GB im Test",
+   "url": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/",
+   "date": "2024-02",
+   "cpu": "AMD Ryzen 9 7900",
+   "settings": "Natívne rozlíšenie 1080p bez upscalingu a ray tracingu, starší menší test (7 hier).",
+   "settingsDetail": "Full HD only, charts \"<Spiel> – FPS & Frametimes\", group \"FPS, Durchschnitt\" (Cyberpunk group labelled \"FSP, Durchschnitt\" on page). Counter-Strike 2: Full HD nativ ohne FSR, Hoch-Preset, Reflex aus; Cyberpunk 2077 Phantom Liberty (Patch 2.11): Full HD nativ ohne FSR, Hoch-Preset, Reflex aus; Diablo IV: Full HD nativ ohne FSR, Mittel-Preset; Dota 2: Full HD, maximale Details, Reflex aus; F1 23: Full HD nativ ohne FSR/DLSS, Hoch-Preset; Baldur's Gate 3: nativ ohne FSR/DLSS, Ultra-Preset (FHD); Ratchet & Clank: Hoch-Preset (resolution not stated in its paragraph; section is Performance-Rating Full HD). No raytracing. Driver for RTX 3050 8 GB: GeForce 551.32. Not the ComputerBase standard test parcours."
+  }
+ ],
+ "games": [
+  {
+   "slug": "cyberpunk-2077",
+   "name": "Cyberpunk 2077",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-5#abschnitt_cyberpunk_2077",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-5#abschnitt_cyberpunk_2077",
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_cyberpunk_2077"
+   },
+   "steamAppId": 1091500,
+   "img": "/images/games/cyberpunk-2077.webp"
+  },
+  {
+   "slug": "call-of-duty-black-ops-7",
+   "name": "Call of Duty: Black Ops 7",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-4#abschnitt_call_of_duty_black_ops_7",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-4#abschnitt_call_of_duty_black_ops_7"
+   },
+   "steamAppId": 3606480,
+   "img": "/images/games/call-of-duty-black-ops-7.webp"
+  },
+  {
+   "slug": "battlefield-6",
+   "name": "Battlefield 6",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-4#abschnitt_battlefield_6",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-4#abschnitt_battlefield_6"
+   },
+   "steamAppId": 2807960,
+   "img": "/images/games/battlefield-6.webp"
+  },
+  {
+   "slug": "hogwarts-legacy",
+   "name": "Hogwarts Legacy",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-6#abschnitt_hogwarts_legacy",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-6#abschnitt_hogwarts_legacy"
+   },
+   "steamAppId": 990080,
+   "img": "/images/games/hogwarts-legacy.webp"
+  },
+  {
+   "slug": "kingdom-come-deliverance-2",
+   "name": "Kingdom Come: Deliverance 2",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-6#abschnitt_kingdom_come_deliverance_2",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-6#abschnitt_kingdom_come_deliverance_2",
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-4#abschnitt_kingdom_come_deliverance_2"
+   },
+   "steamAppId": 1771300,
+   "img": "/images/games/kingdom-come-deliverance-2.webp"
+  },
+  {
+   "slug": "arc-raiders",
+   "name": "ARC Raiders",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-3#abschnitt_arc_raiders",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-3#abschnitt_arc_raiders"
+   },
+   "steamAppId": 1808500,
+   "img": "/images/games/arc-raiders.webp"
+  },
+  {
+   "slug": "doom-the-dark-ages",
+   "name": "Doom: The Dark Ages",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-5#abschnitt_doom_the_dark_ages",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-5#abschnitt_doom_the_dark_ages"
+   },
+   "steamAppId": 3017860,
+   "img": "/images/games/doom-the-dark-ages.webp"
+  },
+  {
+   "slug": "indiana-jones-great-circle",
+   "name": "Indiana Jones and the Great Circle",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-6#abschnitt_indiana_jones_und_der_grosse_kreis",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-6#abschnitt_indiana_jones_und_der_grosse_kreis",
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-4#abschnitt_indiana_jones_und_der_grosse_kreis"
+   },
+   "steamAppId": 2677660,
+   "img": "/images/games/indiana-jones-great-circle.webp"
+  },
+  {
+   "slug": "f1-25",
+   "name": "F1 25",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-5#abschnitt_f1_25",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-5#abschnitt_f1_25"
+   },
+   "steamAppId": 3059520,
+   "img": "/images/games/f1-25.webp"
+  },
+  {
+   "slug": "resident-evil-requiem",
+   "name": "Resident Evil Requiem",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-7#abschnitt_resident_evil_requiem",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-7#abschnitt_resident_evil_requiem"
+   },
+   "steamAppId": 3764200,
+   "img": "/images/games/resident-evil-requiem.webp"
+  },
+  {
+   "slug": "the-last-of-us-part-ii",
+   "name": "The Last of Us Part II",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-8#abschnitt_the_last_of_us_part_ii",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-8#abschnitt_the_last_of_us_part_ii"
+   },
+   "steamAppId": 2531310,
+   "img": "/images/games/the-last-of-us-part-ii.webp"
+  },
+  {
+   "slug": "warhammer-40k-space-marine-2",
+   "name": "Warhammer 40k: Space Marine 2",
+   "urls": {
+    "cb-gpu-2026": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-8#abschnitt_warhammer_40k_space_marine_2",
+    "cb-low-end-2026": "https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-8#abschnitt_warhammer_40k_space_marine_2",
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-5#abschnitt_warhammer_40k_space_marine_2"
+   },
+   "steamAppId": 2183900,
+   "img": "/images/games/warhammer-40k-space-marine-2.webp"
+  },
+  {
+   "slug": "black-myth-wukong",
+   "name": "Black Myth: Wukong",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-3#abschnitt_black_myth_wukong"
+   },
+   "steamAppId": 2358720,
+   "img": "/images/games/black-myth-wukong.webp"
+  },
+  {
+   "slug": "call-of-duty-black-ops-6",
+   "name": "Call of Duty: Black Ops 6",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-3#abschnitt_cod_black_ops_6"
+   },
+   "steamAppId": 4384550,
+   "img": "/images/games/call-of-duty-black-ops-6.webp"
+  },
+  {
+   "slug": "f1-24",
+   "name": "F1 24",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-3#abschnitt_f1_24"
+   },
+   "steamAppId": 2488620,
+   "img": "/images/games/f1-24.webp"
+  },
+  {
+   "slug": "final-fantasy-xvi",
+   "name": "Final Fantasy XVI",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-3#abschnitt_final_fantasy_xvi"
+   },
+   "steamAppId": 2515020,
+   "img": "/images/games/final-fantasy-xvi.webp"
+  },
+  {
+   "slug": "ghost-of-tsushima",
+   "name": "Ghost of Tsushima",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-4#abschnitt_ghost_of_tsushima"
+   },
+   "steamAppId": 2215430,
+   "img": "/images/games/ghost-of-tsushima.webp"
+  },
+  {
+   "slug": "god-of-war-ragnarok",
+   "name": "God of War: Ragnarök",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-4#abschnitt_god_of_war_ragnaroek"
+   },
+   "steamAppId": 2322010,
+   "img": "/images/games/god-of-war-ragnarok.webp"
+  },
+  {
+   "slug": "horizon-forbidden-west",
+   "name": "Horizon Forbidden West",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-4#abschnitt_horizon_forbidden_west"
+   },
+   "steamAppId": 2420110,
+   "img": "/images/games/horizon-forbidden-west.webp"
+  },
+  {
+   "slug": "silent-hill-2",
+   "name": "Silent Hill 2",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-5#abschnitt_silent_hill_2"
+   },
+   "steamAppId": 2124490,
+   "img": "/images/games/silent-hill-2.webp"
+  },
+  {
+   "slug": "stalker-2-heart-of-chornobyl",
+   "name": "Stalker 2: Heart of Chornobyl",
+   "urls": {
+    "cb-rx9060xt": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-5#abschnitt_stalker_2_heart_of_chornobyl"
+   },
+   "steamAppId": 1643320,
+   "img": "/images/games/stalker-2-heart-of-chornobyl.webp"
+  },
+  {
+   "slug": "counter-strike-2",
+   "name": "Counter-Strike 2",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_counterstrike_2"
+   },
+   "steamAppId": 730,
+   "img": "/images/games/counter-strike-2.webp"
+  },
+  {
+   "slug": "diablo-iv",
+   "name": "Diablo IV",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_diablo_iv"
+   },
+   "steamAppId": 2344520,
+   "img": "/images/games/diablo-iv.webp"
+  },
+  {
+   "slug": "dota-2",
+   "name": "Dota 2",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_dota_2"
+   },
+   "steamAppId": 570,
+   "img": "/images/games/dota-2.webp"
+  },
+  {
+   "slug": "f1-23",
+   "name": "F1 23",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_f1_23"
+   },
+   "steamAppId": 2108330,
+   "img": "/images/games/f1-23.webp"
+  },
+  {
+   "slug": "baldurs-gate-3",
+   "name": "Baldur's Gate 3",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_baldurs_gate_3"
+   },
+   "steamAppId": 1086940,
+   "img": "/images/games/baldurs-gate-3.webp"
+  },
+  {
+   "slug": "ratchet-clank",
+   "name": "Ratchet & Clank",
+   "urls": {
+    "cb-rtx3050": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2#abschnitt_ratchet__clank"
+   },
+   "steamAppId": 1895880,
+   "img": "/images/games/ratchet-clank.webp"
+  }
+ ],
+ "gpus": [
+  {
+   "chip": "GeForce RTX 5060 Ti",
+   "vramGb": 16,
+   "label": "GeForce RTX 5060 Ti (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     77.0,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     98.5,
+     null
+    ],
+    "battlefield-6": [
+     null,
+     51.5,
+     null
+    ],
+    "hogwarts-legacy": [
+     null,
+     75.5,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     47.8,
+     null
+    ],
+    "arc-raiders": [
+     null,
+     75.7,
+     null
+    ],
+    "doom-the-dark-ages": [
+     null,
+     42.8,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     58.5,
+     null
+    ],
+    "f1-25": [
+     null,
+     107.8,
+     null
+    ],
+    "resident-evil-requiem": [
+     null,
+     101.8,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     55.8,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     53.2,
+     null
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 5070",
+   "vramGb": 12,
+   "label": "GeForce RTX 5070 (12 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     108.5,
+     53.3
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     128.6,
+     72.4
+    ],
+    "battlefield-6": [
+     null,
+     72.4,
+     41.0
+    ],
+    "hogwarts-legacy": [
+     null,
+     103.6,
+     69.3
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     68.9,
+     39.3
+    ],
+    "arc-raiders": [
+     null,
+     107.3,
+     57.3
+    ],
+    "doom-the-dark-ages": [
+     null,
+     56.8,
+     11.7
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     86.0,
+     1.0
+    ],
+    "f1-25": [
+     null,
+     148.8,
+     96.9
+    ],
+    "resident-evil-requiem": [
+     null,
+     135.7,
+     83.2
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     77.4,
+     48.1
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     73.6,
+     36.2
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "v 4K test nameral 1 FPS: s 12 GB grafickej pamäte hra v tomto nastavení prakticky nebeží"
+   }
+  },
+  {
+   "chip": "GeForce RTX 5070 Ti",
+   "vramGb": 16,
+   "label": "GeForce RTX 5070 Ti (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     124.6,
+     63.3
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     156.0,
+     92.6
+    ],
+    "battlefield-6": [
+     null,
+     89.7,
+     52.8
+    ],
+    "hogwarts-legacy": [
+     null,
+     113.7,
+     80.8
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     82.4,
+     47.7
+    ],
+    "arc-raiders": [
+     null,
+     125.6,
+     73.1
+    ],
+    "doom-the-dark-ages": [
+     null,
+     71.2,
+     40.5
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     94.5,
+     63.5
+    ],
+    "f1-25": [
+     null,
+     176.6,
+     122.2
+    ],
+    "resident-evil-requiem": [
+     null,
+     167.2,
+     105.2
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     98.1,
+     64.6
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     95.5,
+     50.8
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 5080",
+   "vramGb": 16,
+   "label": "GeForce RTX 5080 (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     143.1,
+     76.4
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     170.3,
+     107.4
+    ],
+    "battlefield-6": [
+     null,
+     100.2,
+     60.9
+    ],
+    "hogwarts-legacy": [
+     null,
+     127.1,
+     91.0
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     95.7,
+     56.7
+    ],
+    "arc-raiders": [
+     null,
+     145.4,
+     84.9
+    ],
+    "doom-the-dark-ages": [
+     null,
+     88.5,
+     52.4
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     111.5,
+     77.3
+    ],
+    "f1-25": [
+     null,
+     198.1,
+     138.7
+    ],
+    "resident-evil-requiem": [
+     null,
+     181.0,
+     122.7
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     109.2,
+     73.1
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     108.4,
+     58.3
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 5090",
+   "vramGb": 32,
+   "label": "GeForce RTX 5090 (32 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     202.6,
+     113.3
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     233.7,
+     159.7
+    ],
+    "battlefield-6": [
+     null,
+     145.6,
+     93.4
+    ],
+    "hogwarts-legacy": [
+     null,
+     160.5,
+     129.2
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     134.9,
+     88.0
+    ],
+    "arc-raiders": [
+     null,
+     194.8,
+     126.7
+    ],
+    "doom-the-dark-ages": [
+     null,
+     118.3,
+     74.8
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     140.2,
+     102.1
+    ],
+    "f1-25": [
+     null,
+     253.1,
+     198.5
+    ],
+    "resident-evil-requiem": [
+     null,
+     243.7,
+     179.1
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     180.5,
+     117.7
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     170.6,
+     97.5
+    ]
+   }
+  },
+  {
+   "chip": "Radeon RX 9060 XT",
+   "vramGb": 16,
+   "label": "Radeon RX 9060 XT (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     72.3,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     116.2,
+     null
+    ],
+    "battlefield-6": [
+     null,
+     47.4,
+     null
+    ],
+    "hogwarts-legacy": [
+     null,
+     73.6,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     42.1,
+     null
+    ],
+    "arc-raiders": [
+     null,
+     62.5,
+     null
+    ],
+    "doom-the-dark-ages": [
+     null,
+     45.6,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     54.5,
+     null
+    ],
+    "f1-25": [
+     null,
+     123.6,
+     null
+    ],
+    "resident-evil-requiem": [
+     null,
+     94.8,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     50.2,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     47.2,
+     null
+    ]
+   },
+   "notes": {
+    "doom-the-dark-ages": "FSR 3.1 (starší upscaling, horší obraz)",
+    "indiana-jones-great-circle": "FSR 3.1 (starší upscaling, horší obraz)"
+   }
+  },
+  {
+   "chip": "Radeon RX 9070",
+   "vramGb": 16,
+   "label": "Radeon RX 9070 (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     109.4,
+     57.5
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     173.8,
+     94.5
+    ],
+    "battlefield-6": [
+     null,
+     79.1,
+     46.8
+    ],
+    "hogwarts-legacy": [
+     null,
+     104.0,
+     74.1
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     63.8,
+     38.7
+    ],
+    "arc-raiders": [
+     null,
+     100.1,
+     55.7
+    ],
+    "doom-the-dark-ages": [
+     null,
+     70.5,
+     38.5
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     83.0,
+     53.9
+    ],
+    "f1-25": [
+     null,
+     182.4,
+     115.8
+    ],
+    "resident-evil-requiem": [
+     null,
+     152.9,
+     95.1
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     83.5,
+     52.5
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     73.6,
+     39.7
+    ]
+   }
+  },
+  {
+   "chip": "Radeon RX 9070 GRE",
+   "vramGb": 12,
+   "label": "Radeon RX 9070 GRE (12 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     94.3,
+     46.6
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     153.6,
+     78.4
+    ],
+    "battlefield-6": [
+     null,
+     63.2,
+     35.6
+    ],
+    "hogwarts-legacy": [
+     null,
+     90.5,
+     58.7
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     55.0,
+     31.3
+    ],
+    "arc-raiders": [
+     null,
+     82.7,
+     45.6
+    ],
+    "doom-the-dark-ages": [
+     null,
+     59.5,
+     30.1
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     51.0,
+     1.0
+    ],
+    "f1-25": [
+     null,
+     155.9,
+     94.3
+    ],
+    "resident-evil-requiem": [
+     null,
+     126.6,
+     72.5
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     67.2,
+     38.8
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     62.9,
+     32.5
+    ]
+   },
+   "notes": {
+    "doom-the-dark-ages": "FSR 3.1 (starší upscaling, horší obraz)",
+    "indiana-jones-great-circle": "v 4K test nameral 1 FPS: s 12 GB grafickej pamäte hra v tomto nastavení prakticky nebeží"
+   }
+  },
+  {
+   "chip": "Radeon RX 9070 XT",
+   "vramGb": 16,
+   "label": "Radeon RX 9070 XT (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     120.4,
+     63.9
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     193.9,
+     106.5
+    ],
+    "battlefield-6": [
+     null,
+     87.7,
+     51.0
+    ],
+    "hogwarts-legacy": [
+     null,
+     113.2,
+     78.6
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     71.1,
+     42.9
+    ],
+    "arc-raiders": [
+     null,
+     107.8,
+     59.9
+    ],
+    "doom-the-dark-ages": [
+     null,
+     80.8,
+     44.3
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     90.0,
+     58.4
+    ],
+    "f1-25": [
+     null,
+     203.1,
+     130.2
+    ],
+    "resident-evil-requiem": [
+     null,
+     164.4,
+     101.6
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     96.3,
+     59.4
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     85.4,
+     46.7
+    ]
+   },
+   "notes": {
+    "doom-the-dark-ages": "FSR 3.1 (starší upscaling, horší obraz)",
+    "indiana-jones-great-circle": "FSR 3.1 (starší upscaling, horší obraz)"
+   }
+  },
+  {
+   "chip": "GeForce RTX 3060",
+   "vramGb": 12,
+   "label": "GeForce RTX 3060 (12 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     67.2,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     77.4,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     54.8,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     55.3,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     46.0,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     87.3,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     53.5,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     59.4,
+     null,
+     null
+    ],
+    "f1-25": [
+     82.3,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     76.4,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     47.2,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     61.3,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 5050",
+   "vramGb": 8,
+   "label": "GeForce RTX 5050 (8 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     83.2,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     102.4,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     65.2,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     65.9,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     57.2,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     109.4,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     40.1,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     43.2,
+     null,
+     null
+    ],
+    "f1-25": [
+     97.0,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     95.4,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     54.9,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     79.3,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "textúry Medium (8 GB pamäte)"
+   }
+  },
+  {
+   "chip": "GeForce RTX 5060",
+   "vramGb": 8,
+   "label": "GeForce RTX 5060 (8 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     108.3,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     126.2,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     86.6,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     85.6,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     76.6,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     134.1,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     49.7,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     55.7,
+     null,
+     null
+    ],
+    "f1-25": [
+     124.8,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     123.4,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     73.3,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     104.6,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "textúry Medium (8 GB pamäte)"
+   }
+  },
+  {
+   "chip": "Radeon RX 9060 XT",
+   "vramGb": 8,
+   "label": "Radeon RX 9060 XT (8 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     103.3,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     168.0,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     81.2,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     84.5,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     67.5,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     120.7,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     86.1,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     54.5,
+     null,
+     null
+    ],
+    "f1-25": [
+     129.9,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     122.3,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     71.1,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     99.7,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "textúry Medium (8 GB pamäte)"
+   }
+  },
+  {
+   "chip": "Radeon RX 7600",
+   "vramGb": 8,
+   "label": "Radeon RX 7600 (8 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     82.0,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     119.6,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     64.8,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     62.3,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     52.5,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     98.4,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     39.9,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     26.8,
+     null,
+     null
+    ],
+    "f1-25": [
+     86.6,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     88.4,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     49.6,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     78.3,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "cyberpunk-2077": "FSR 3.1 (starší upscaling, horší obraz)",
+    "call-of-duty-black-ops-7": "FSR 3.1 (starší upscaling, horší obraz)",
+    "battlefield-6": "FSR 3.1 (starší upscaling, horší obraz)",
+    "hogwarts-legacy": "FSR 3.1 (starší upscaling, horší obraz)",
+    "kingdom-come-deliverance-2": "FSR 3.1 (starší upscaling, horší obraz)",
+    "arc-raiders": "FSR 3.1 (starší upscaling, horší obraz)",
+    "doom-the-dark-ages": "FSR 3.1 (starší upscaling, horší obraz)",
+    "indiana-jones-great-circle": "FSR 3.1, textúry Medium (8 GB pamäte)",
+    "f1-25": "FSR 3.1 (starší upscaling, horší obraz)",
+    "resident-evil-requiem": "FSR 3.1 (starší upscaling, horší obraz)",
+    "the-last-of-us-part-ii": "FSR 3.1 (starší upscaling, horší obraz)",
+    "warhammer-40k-space-marine-2": "FSR 3.1 (starší upscaling, horší obraz)"
+   }
+  },
+  {
+   "chip": "GeForce RTX 5060 Ti",
+   "vramGb": 8,
+   "label": "GeForce RTX 5060 Ti (8 GB)",
+   "test": "cb-rx9060xt",
+   "fps": {
+    "black-myth-wukong": [
+     37.2,
+     32.0,
+     null
+    ],
+    "call-of-duty-black-ops-6": [
+     125.6,
+     53.5,
+     null
+    ],
+    "f1-24": [
+     197.3,
+     151.2,
+     null
+    ],
+    "final-fantasy-xvi": [
+     57.7,
+     46.3,
+     null
+    ],
+    "ghost-of-tsushima": [
+     64.5,
+     43.9,
+     null
+    ],
+    "god-of-war-ragnarok": [
+     100.9,
+     66.1,
+     null
+    ],
+    "horizon-forbidden-west": [
+     98.0,
+     50.5,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     84.1,
+     67.9,
+     null
+    ],
+    "silent-hill-2": [
+     103.0,
+     75.9,
+     null
+    ],
+    "stalker-2-heart-of-chornobyl": [
+     97.3,
+     53.8,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     120.2,
+     56.6,
+     null
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 3050",
+   "vramGb": 8,
+   "label": "RTX 3050 8 GB, 130 W",
+   "test": "cb-rtx3050",
+   "fps": {
+    "counter-strike-2": [
+     223.2,
+     null,
+     null
+    ],
+    "cyberpunk-2077": [
+     45.5,
+     null,
+     null
+    ],
+    "diablo-iv": [
+     128.8,
+     null,
+     null
+    ],
+    "dota-2": [
+     204.4,
+     null,
+     null
+    ],
+    "f1-23": [
+     127.1,
+     null,
+     null
+    ],
+    "baldurs-gate-3": [
+     61.8,
+     null,
+     null
+    ],
+    "ratchet-clank": [
+     52.0,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "chip": "GeForce RTX 4060",
+   "vramGb": 8,
+   "label": "GeForce RTX 4060 (8 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     78.7,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     106.5,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     68.1,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     66.5,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     58.2,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     110.9,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     44.3,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     48.4,
+     null,
+     null
+    ],
+    "f1-25": [
+     93.8,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     93.7,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     54.6,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     80.2,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "textúry Medium (8 GB pamäte)"
+   }
+  },
+  {
+   "chip": "Intel Arc B580",
+   "vramGb": 12,
+   "label": "Intel Arc B580 (12 GB)",
+   "test": "cb-low-end-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     93.6,
+     null,
+     null
+    ],
+    "call-of-duty-black-ops-7": [
+     88.1,
+     null,
+     null
+    ],
+    "battlefield-6": [
+     76.4,
+     null,
+     null
+    ],
+    "hogwarts-legacy": [
+     72.6,
+     null,
+     null
+    ],
+    "kingdom-come-deliverance-2": [
+     60.8,
+     null,
+     null
+    ],
+    "arc-raiders": [
+     98.1,
+     null,
+     null
+    ],
+    "doom-the-dark-ages": [
+     67.8,
+     null,
+     null
+    ],
+    "indiana-jones-great-circle": [
+     69.8,
+     null,
+     null
+    ],
+    "f1-25": [
+     117.4,
+     null,
+     null
+    ],
+    "resident-evil-requiem": [
+     86.3,
+     null,
+     null
+    ],
+    "the-last-of-us-part-ii": [
+     76.3,
+     null,
+     null
+    ],
+    "warhammer-40k-space-marine-2": [
+     85.8,
+     null,
+     null
+    ]
+   },
+   "notes": {
+    "resident-evil-requiem": "FSR 3.1 (starší upscaling, horší obraz)",
+    "warhammer-40k-space-marine-2": "FSR 3.1 (starší upscaling, horší obraz)"
+   }
+  },
+  {
+   "chip": "GeForce RTX 4070",
+   "vramGb": 12,
+   "label": "GeForce RTX 4070 (12 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     78.0,
+     37.7
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     112.2,
+     62.5
+    ],
+    "battlefield-6": [
+     null,
+     57.2,
+     30.0
+    ],
+    "hogwarts-legacy": [
+     null,
+     82.1,
+     56.3
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     50.3,
+     28.6
+    ],
+    "arc-raiders": [
+     null,
+     84.0,
+     44.0
+    ],
+    "doom-the-dark-ages": [
+     null,
+     53.2,
+     11.6
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     68.4,
+     1.0
+    ],
+    "f1-25": [
+     null,
+     124.8,
+     80.4
+    ],
+    "resident-evil-requiem": [
+     null,
+     112.4,
+     68.1
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     64.3,
+     38.4
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     58.7,
+     29.5
+    ]
+   },
+   "notes": {
+    "indiana-jones-great-circle": "v 4K test nameral 1 FPS: hra spadla aj s nízkymi textúrami"
+   }
+  },
+  {
+   "chip": "GeForce RTX 4090",
+   "vramGb": 24,
+   "label": "GeForce RTX 4090 (24 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     149.3,
+     81.9
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     201.0,
+     129.4
+    ],
+    "battlefield-6": [
+     null,
+     122.6,
+     74.2
+    ],
+    "hogwarts-legacy": [
+     null,
+     138.6,
+     108.7
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     104.7,
+     64.2
+    ],
+    "arc-raiders": [
+     null,
+     167.6,
+     102.8
+    ],
+    "doom-the-dark-ages": [
+     null,
+     104.3,
+     62.5
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     125.2,
+     86.6
+    ],
+    "f1-25": [
+     null,
+     210.9,
+     155.3
+    ],
+    "resident-evil-requiem": [
+     null,
+     203.3,
+     140.2
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     130.9,
+     84.7
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     131.0,
+     70.8
+    ]
+   }
+  },
+  {
+   "chip": "Radeon RX 7800 XT",
+   "vramGb": 16,
+   "label": "Radeon RX 7800 XT (16 GB)",
+   "test": "cb-gpu-2026",
+   "fps": {
+    "cyberpunk-2077": [
+     null,
+     94.9,
+     46.9
+    ],
+    "call-of-duty-black-ops-7": [
+     null,
+     145.3,
+     79.4
+    ],
+    "battlefield-6": [
+     null,
+     59.2,
+     33.8
+    ],
+    "hogwarts-legacy": [
+     null,
+     86.6,
+     60.3
+    ],
+    "kingdom-come-deliverance-2": [
+     null,
+     46.2,
+     28.0
+    ],
+    "arc-raiders": [
+     null,
+     76.1,
+     41.2
+    ],
+    "doom-the-dark-ages": [
+     null,
+     49.7,
+     26.2
+    ],
+    "indiana-jones-great-circle": [
+     null,
+     63.7,
+     38.7
+    ],
+    "f1-25": [
+     null,
+     150.8,
+     96.5
+    ],
+    "resident-evil-requiem": [
+     null,
+     116.3,
+     70.1
+    ],
+    "the-last-of-us-part-ii": [
+     null,
+     58.2,
+     36.0
+    ],
+    "warhammer-40k-space-marine-2": [
+     null,
+     60.5,
+     31.1
+    ]
+   },
+   "notes": {
+    "cyberpunk-2077": "FSR 3.1 (starší upscaling, horší obraz)",
+    "call-of-duty-black-ops-7": "FSR 3.1 (starší upscaling, horší obraz)",
+    "battlefield-6": "FSR 3.1 (starší upscaling, horší obraz)",
+    "hogwarts-legacy": "FSR 3.1 (starší upscaling, horší obraz)",
+    "kingdom-come-deliverance-2": "FSR 3.1 (starší upscaling, horší obraz)",
+    "arc-raiders": "FSR 3.1 (starší upscaling, horší obraz)",
+    "doom-the-dark-ages": "FSR 3.1 (starší upscaling, horší obraz)",
+    "indiana-jones-great-circle": "FSR 3.1 (starší upscaling, horší obraz)",
+    "f1-25": "FSR 3.1 (starší upscaling, horší obraz)",
+    "resident-evil-requiem": "FSR 3.1 (starší upscaling, horší obraz)",
+    "the-last-of-us-part-ii": "FSR 3.1 (starší upscaling, horší obraz)",
+    "warhammer-40k-space-marine-2": "FSR 3.1 (starší upscaling, horší obraz)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+export const SITE = {
+  name: 'PCnamieru',
+  domain: 'pcnamieru.sk',
+  url: 'https://pcnamieru.sk',
+  claim: 'Poskladaj si lepšie PC za menej peňazí.',
+  description:
+    'Nezávislý konfigurátor počítačov: vyber komponenty, skontroluj ich kompatibilitu a porovnaj ceny v slovenských obchodoch.',
+  email: 'info@pcnamieru.sk',
+} as const;
+
+/** Operator data — the same identity as the rest of the portfolio (public in ARES). */
+export const OPERATOR = {
+  name: 'Ha Duy Huy',
+  address: 'Bartáková 36, 140 00 Praha, Česko',
+  ico: '07876823',
+  vat: 'nie je platiteľ DPH',
+  ds: 'dxmsrdt',
+} as const;
+
+/** staging (default) = everything noindex; production = the real site. Set by CI (repo variable SP_ENV). */
+export const ENV = (import.meta.env.SP_ENV ?? process.env.SP_ENV ?? 'staging') as 'staging' | 'production';
+export const IS_PROD = ENV === 'production';
+
+export const AFFILIATE_NOTE =
+  'PCnamieru môže získať províziu z nákupu uskutočneného prostredníctvom partnerského odkazu. Pre teba sa cena nákupu nezvyšuje.';
+
+/** Shortens meta text to `max` characters at a word boundary. */
+export function clip(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–-]$/, '')}…`;
+}
+
+export const czDate = (iso: string | null | undefined) => {
+  if (!iso) return '–';
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+  return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`;
+};
+
+export const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+
+/** Google Tag Manager container (public ID). Loaded on production only, under Consent Mode v2 (default denied, see Consent.astro). */
+export const GTM_ID = '';
+/** localStorage key holding the visitor's analytics choice: 'yes' | 'no'. */
+export const CONSENT_KEY = 'pcnamieru:consent';

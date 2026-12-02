@@ -1,0 +1,93 @@
+// Nightly import: budget check → feeds → CJ enrichment → state. Never deletes the last good data on failure.
+//   IMPORT_ENABLED=true DRY_RUN=false MAX_DAILY_CJ_REQUESTS=… npx tsx scripts/imports/run.ts
+import { MERCHANTS } from '../../src/lib/merchants';
+import { refreshAllegro } from './allegro';
+import { cjEnv, loadLocalEnv } from './env';
+import { Budget, acquireLock, feedShrank, readLimits } from './guard';
+import { importHeurekaFeed } from './smarty';
+import type { Prebuilt } from '../../src/lib/catalog/prebuilt';
+import { loadState, saveState, today, type ImportRun, type RawProduct } from './state';
+import { CATEGORY_KEYS } from '../../src/lib/catalog/categories';
+
+const log = (m: string) => console.log(`[import] ${m}`);
+
+async function main() {
+  loadLocalEnv();
+  const limits = readLimits();
+  log(`limits: enabled=${limits.importEnabled} dryRun=${limits.dryRun} cj/day=${limits.maxDailyCjRequests} products=${limits.maxProductsPerImport} minutes=${limits.maxImportMinutes}`);
+  if (!limits.importEnabled) {
+    log('IMPORT_ENABLED is not "true" (kill switch) — no network requests, keeping the current catalog.');
+    return;
+  }
+  const release = acquireLock();
+  try {
+    const s = loadState();
+    const budget = new Budget(s, limits);
+    const run: ImportRun = { start: new Date().toISOString(), end: '', dryRun: limits.dryRun, feeds: {}, cj: { requests: 0, matched: 0, review: 0, status: 'not run' }, products: 0, errors: [] };
+    const feeds = JSON.parse(process.env.FEEDS_JSON || '{}') as Record<string, string>;
+
+    // Specs shops (Heureka feeds with parameters) define the catalog.
+    const feedShops = MERCHANTS.filter((x) => x.feedKey);
+    for (const m of feedShops) {
+      const url = feeds[m.feedKey!];
+      if (!url) {
+        run.feeds[m.id] = { items: 0, kept: 0, status: 'skipped: feed URL missing (FEEDS_JSON)' };
+        continue;
+      }
+      const savePrebuilt = (list: Prebuilt[]) => {
+        const prev = s.prebuilt[m.id]?.length;
+        if (feedShrank(prev, list.length)) return log(`${m.id}: prebuilt PCs shrank ${prev} → ${list.length} — keeping previous snapshot`);
+        s.prebuilt[m.id] = list;
+      };
+      try {
+        // Only Heureka feeds of specs shops are supported; other roles/formats are skipped until a merchant needs them.
+        if (m.role !== 'specs' || m.feedFormat !== 'heureka') {
+          run.feeds[m.id] = { items: 0, kept: 0, status: `skipped: unsupported role/format (${m.role}/${m.feedFormat})` };
+          continue;
+        }
+        const h = await importHeurekaFeed(m, url, log);
+        if (m.prebuilt) savePrebuilt(h.prebuilt);
+        const res: { items: number; kept: RawProduct[] } = h;
+        const { items, kept } = res;
+        const prev = s.feeds[m.id]?.kept;
+        if (feedShrank(prev, kept.length)) {
+          run.feeds[m.id] = { items, kept: kept.length, status: `kept previous snapshot: shrank ${prev} → ${kept.length}` };
+          log(`${m.id}: feed shrank below 50 % — keeping previous snapshot`);
+          continue;
+        }
+        // Product cap per import: core components first, then peripherals.
+        const order = (p: RawProduct) => CATEGORY_KEYS.indexOf(p.cat);
+        const capped = kept.sort((a, b) => order(a) - order(b) || a.price - b.price).slice(0, limits.maxProductsPerImport);
+        if (capped.length < kept.length) log(`${m.id}: capped ${kept.length} → ${capped.length} products (MAX_PRODUCTS_PER_IMPORT)`);
+        s.raw[m.id] = capped;
+        s.feeds[m.id] = { items, kept: capped.length, date: today() };
+        run.feeds[m.id] = { items, kept: capped.length, status: 'ok' };
+      } catch (e) {
+        run.feeds[m.id] = { items: 0, kept: 0, status: `error: ${(e as Error).message.slice(0, 160)}` };
+        run.errors.push(`${m.id}: ${(e as Error).message.slice(0, 160)}`);
+        log(`${m.id}: ${(e as Error).message} — keeping previous snapshot`);
+      }
+    }
+
+    // Allegro (CJ) lookups only for products that come from a specs shop.
+    const specIds = new Set(MERCHANTS.filter((x) => x.role === 'specs').map((x) => x.id));
+    const all = Object.entries(s.raw).flatMap(([id, list]) => (specIds.has(id) ? list : []));
+    // Allegro (CJ) lookups run only when a CJ merchant exists and a daily CJ budget is granted.
+    run.cj = MERCHANTS.some((x) => x.network === 'cj') && limits.maxDailyCjRequests > 0 ? await refreshAllegro(s, all, budget, cjEnv(), log) : { requests: 0, matched: 0, review: 0, status: 'not run (no CJ merchant or budget 0)' };
+    log(`CJ/Allegro: ${run.cj.requests} requests, ${run.cj.matched} matched, ${run.cj.review} to review — ${run.cj.status} (budget used today ${budget.cjUsed})`);
+    run.products = all.length;
+    run.end = new Date().toISOString();
+    s.runs.push(run);
+    s.updated = run.end;
+    if (limits.dryRun) log('DRY_RUN — state not written.');
+    else saveState(s);
+    log(`done: ${all.length} catalog products, ${Object.entries(s.raw).filter(([id]) => !specIds.has(id)).reduce((a, [, l]) => a + l.length, 0)} offers from offer shops`);
+  } finally {
+    release();
+  }
+}
+
+main().catch((e: unknown) => {
+  console.error(`[import] fatal: ${(e as Error).message}`);
+  process.exit(1);
+});

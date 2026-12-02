@@ -1,0 +1,28 @@
+---
+import Base from '@/layouts/Base.astro';
+import FreeBuilder from '@/islands/free/FreeBuilder';
+import ModeSwitch from '@/components/configurator/ModeSwitch.astro';
+import { catalog } from '@/lib/data';
+import { czDate } from '@/lib/site';
+---
+
+<Base
+  title="Voľný konfigurátor: skladaj PC diel po diele"
+  description="Vyberaj komponenty v ľubovoľnom poradí. Nekompatibilné diely schováme, cenu a kontrolu kompatibility vidíš priebežne, ceny zo slovenských obchodov."
+  canonicalPath="/konfigurator/volny/"
+>
+  <div class="wrap pt-6">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-[32px] sm:text-[40px]">Voľný konfigurátor</h1>
+        <p class="mt-1 max-w-[62ch] text-[17px] text-ink-2">Začni čímkoľvek. Čo sa k tvojej zostave nehodí, schováme, a cenu aj kompatibilitu vidíš priebežne. Radšej s návodom? Skús <a class="link" href="/konfigurator/">PC konfigurátor so sprievodcom</a>.</p>
+      </div>
+      <div class="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
+        <ModeSwitch active="free" />
+        <span class="text-[12px] text-muted">Ceny k {czDate(catalog().lastImport)}</span>
+      </div>
+    </div>
+    <div class="min-h-[100svh]"><FreeBuilder client:load /></div>
+    <noscript><p class="card mt-4 p-4">Konfigurátor potrebuje zapnutý JavaScript. Komponenty môžeš prezerať aj bez neho v <a class="link" href="/komponenty/">katalógu</a>.</p></noscript>
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Page from '@/layouts/Page.astro';
+import { AFFILIATE_NOTE } from '@/lib/site';
+import { MERCHANTS } from '@/lib/merchants';
+import { NETWORK_LABEL } from '@/lib/affiliate/links';
+---
+
+<Page title="Affiliate spolupráca" h1="Informácie o affiliate spolupráci" description="Ako PCnamieru zarába: partnerské odkazy do obchodov. Provízia neovplyvňuje poradie ponúk ani výsledky kontroly kompatibility." updated="28. 11. 2026">
+  <p>{AFFILIATE_NOTE}</p>
+  <p>Odkazy „Prejsť do obchodu“ vedú cez partnerské siete, s ktorými spolupracujeme:</p>
+  <ul>
+    {MERCHANTS.map((m) => <li>{m.name} — {NETWORK_LABEL[m.network]}</li>)}
+  </ul>
+  <p>Partnerské odkazy označujeme atribútom <code>rel="sponsored"</code> a vedú cez našu presmerovaciu stránku <code>/go/</code>, ktorá vás hneď pošle do obchodu. Provízia neovplyvňuje poradie ponúk (radíme podľa ceny), odporúčané zostavy ani výsledky kontroly kompatibility.</p>
+  <p>Kliknutím na odkaz obchod zistí, že ste prišli od nás (bežne pomocou cookie obchodu alebo siete). Nákup samotný a vaše osobné údaje spracúva obchod.</p>
+</Page>

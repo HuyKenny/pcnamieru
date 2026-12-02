@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import Configurator from '@/islands/Configurator';
+import { catalog } from '@/lib/data';
+import { czDate } from '@/lib/site';
+import ModeSwitch from '@/components/configurator/ModeSwitch.astro';
+---
+
+<Base title="Expertný konfigurátor PC: celá zostava v tabuľke" description="Expertný tabuľkový konfigurátor PC: všetky komponenty na jednej obrazovke, kontrola kompatibility, odhad spotreby a ceny zo slovenských obchodov." canonicalPath="/konfigurator/expert/">
+  <div class="wrap pt-6">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="eyebrow">Expertný režim</p>
+        <h1 class="text-[30px]">Expertný konfigurátor</h1>
+        <p class="mt-1 text-ink-2">Všetky komponenty v jednej tabuľke. Zostava je rovnaká ako v <a class="link" href="/konfigurator/">PC konfigurátore so sprievodcom</a>.</p>
+      </div>
+      <div class="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
+        <ModeSwitch active="expert" />
+        <span class="text-[12px] text-muted">Ceny aktualizované {czDate(catalog().lastImport)}</span>
+      </div>
+    </div>
+    <div class="min-h-[100svh]"><Configurator client:load /></div>
+  </div>
+</Base>

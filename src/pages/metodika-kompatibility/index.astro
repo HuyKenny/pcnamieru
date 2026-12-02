@@ -1,0 +1,39 @@
+---
+import Page from '@/layouts/Page.astro';
+import { RULES } from '@/lib/compatibility';
+import { ALLOWANCE, HEADROOM } from '@/lib/compatibility/power';
+---
+
+<Page title="Ako kontrolujeme kompatibilitu komponentov" h1="Kontrola kompatibility" description="Pevné pravidlá, štyri výsledné stavy a zdroje údajov: ako PCnamieru overuje, že komponenty do seba zapadnú, a kde má kontrola hranice." updated="28. 11. 2026">
+  <p>
+    Kompatibilitu nerozhoduje umelá inteligencia, ale pevné pravidlá, ktoré porovnávajú konkrétne hodnoty z parametrov komponentov. Pri každom výsledku ukážeme porovnávané hodnoty, zdroj údajov a odporúčanie.
+  </p>
+  <h2>Štyri výsledné stavy</h2>
+  <ul>
+    <li><strong>Kompatibilné</strong> — podľa dostupných údajov diely do seba zapadnú.</li>
+    <li><strong>Upozornenie</strong> — kombinácia je možná, ale s podmienkou (napr. aktualizácia BIOSu, redukcia napájania, tesný priestor).</li>
+    <li><strong>Nekompatibilné</strong> — údaje dokladajú konflikt (napr. iná pätica, DDR4 v doske pre DDR5).</li>
+    <li><strong>Nedá sa overiť</strong> — chýba údaj, ktorý pravidlo potrebuje. Chýbajúci údaj nikdy nepovažujeme za kompatibilný.</li>
+  </ul>
+  <h2>Čo kontrolujeme ({RULES.length} pravidiel)</h2>
+  <ul>
+    {RULES.map((r) => <li>{r.title}</li>)}
+  </ul>
+  <h2>Odkiaľ sú údaje</h2>
+  <p>
+    Technické parametre preberáme z produktových feedov obchodov (štruktúrované parametre ako pätica, formát dosky, maximálna dĺžka grafiky v skrini). Príkon grafických čipov berieme z oficiálnych špecifikácií výrobcov (NVIDIA, AMD, Intel) — pri každej hodnote je odkaz na zdroj. Ak obchod parameter neuvádza, výsledok je „Nedá sa overiť“.
+  </p>
+  <h2 id="spotreba">Odhad spotreby a odporúčaný zdroj</h2>
+  <p>
+    Odhad = TDP procesora + príkon grafického čipu podľa výrobcu + paušál za ostatné diely (základná doska {ALLOWANCE.base} W, modul pamäte {ALLOWANCE.ramPerModule} W, SSD {ALLOWANCE.ssd} W, HDD {ALLOWANCE.hdd} W, ventilátor {ALLOWANCE.fan} W, čerpadlo vodného chladenia {ALLOWANCE.aioPump} W). Odporúčaný zdroj = odhad × {HEADROOM} (rezerva {Math.round((HEADROOM - 1) * 100)} %), zaokrúhlené nahor na 50 W; ak výrobca grafickej karty odporúča viac, použijeme jeho hodnotu.
+  </p>
+  <p>Je to orientačný odhad, nie meranie. Skutočná spotreba závisí od záťaže, nastavenia a konkrétnych dielov.</p>
+  <h2>Hranice kontroly</h2>
+  <ul>
+    <li>Nekontrolujeme kolízie, ktoré parametre nepopisujú: chladič a vysoké pamäte, umiestnenie konektorov, kabeláž.</li>
+    <li>Podporu konkrétneho procesora doskou uvádza výrobca dosky v zozname podporovaných procesorov; my vychádzame z generácií, ktoré uvádza obchod.</li>
+    <li>Zdieľanie liniek PCIe medzi slotmi M.2 a portmi SATA zatiaľ nekontrolujeme — údaje k tomu nemáme pre všetky dosky.</li>
+    <li>Výkon v hrách (FPS) a „bottleneck“ neodhadujeme. Pri kartách, ktoré prešli nezávislým testom, ukazujeme namerané FPS z tohto testu (<a href="/metodika-fps/">ako</a>).</li>
+  </ul>
+  <p>Našli ste chybu v údajoch? <a href="/nahlasit-chybu/">Nahláste ju</a>.</p>
+</Page>

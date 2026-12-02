@@ -1,0 +1,308 @@
+---
+import { asset } from '@/lib/asset';
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ShopLogo from '@/components/ui/ShopLogo.astro';
+import { CATEGORIES } from '@/lib/catalog/categories';
+import { allFacets, byCat, catalog, historyOf, productUrl, products } from '@/lib/data';
+import { presetResults } from '@/lib/recommendation/fromCatalog';
+import { formatCzk } from '@/lib/pricing';
+import { MERCHANTS } from '@/lib/merchants';
+import { imgAt } from '@/lib/catalog/images';
+import ProductTile from '@/components/products/ProductTile.astro';
+import BuildCollage from '@/components/builds/BuildCollage.astro';
+import { perShop, spread } from '@/lib/catalog/priceFacts';
+import { CAT } from '@/lib/catalog/categories';
+import { PURPOSE_INFO } from '@/lib/guide/steps';
+import { SITE, czDate } from '@/lib/site';
+import { getCollection } from 'astro:content';
+
+const all = products();
+const presets = presetResults().filter((x) => x.result.ok);
+const cats = CATEGORIES.filter((c) => c.key !== 'os').map((c) => ({ c, n: byCat(c.key).filter((p) => p.offers.length).length }));
+const drops = all
+  .map((p) => {
+    const h = historyOf(p.id);
+    if (h.length < 2) return null;
+    const [prev, cur] = [h[h.length - 2]!, h[h.length - 1]!];
+    const diff = prev[1] - cur[1];
+    return diff > 0 && cur[1] === p.offers[0]?.price ? { p, prev: prev[1], cur: cur[1], pct: Math.round((diff / prev[1]) * 100) } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => !!x && x.pct >= 3)
+  .sort((a, b) => b.pct - a.pct)
+  .slice(0, 6);
+const articles = (await getCollection('poradna')).sort((a, b) => b.data.updated.localeCompare(a.data.updated)).slice(0, 3);
+const heroPurposes = ['gaming', 'office', 'study', 'video', 'streaming', 'dev'];
+const presetImg = (slug: string) => (slug.startsWith('herni') || slug.includes('mini-itx') || slug.includes('tiche') ? 'gaming' : slug.includes('kancel') ? 'office' : slug.includes('student') ? 'study' : slug.includes('strih') ? 'video' : slug.includes('program') ? 'dev' : '3d');
+const minPrice = (k: (typeof cats)[number]['c']['key']) => Math.min(...byCat(k).map((p) => p.offers[0]?.price ?? Infinity));
+const priced = all.filter((p) => p.offers.length);
+const SPREAD_CATS = new Set(['cpu', 'gpu', 'motherboard', 'ram', 'ssd', 'psu', 'case', 'cooler', 'aio']);
+const bySpread = priced
+  .filter((p) => SPREAD_CATS.has(p.cat) && p.img && p.offers[0]!.price <= 160_000 && !/\b(pro|quadro|ada|a\d{3,4})\b/i.test(p.specs.gpuChip ?? ''))
+  .map((p) => ({ p, d: spread(p.offers) }))
+  .filter((x): x is { p: (typeof all)[number]; d: number } => x.d != null)
+  .sort((a, b) => b.d - a.d)
+  .slice(0, 12);
+const byShops = priced.filter((p) => p.img).sort((a, b) => perShop(b.offers).length - perShop(a.offers).length || (a.offers[0]!.price - b.offers[0]!.price)).slice(0, 6);
+const gpuCount = new Map<string, number>();
+for (const p of byCat('gpu')) if (p.specs.gpuChip && p.offers.length && !/\b(pro|quadro|ada|a\d{3,4})\b/i.test(p.specs.gpuChip)) gpuCount.set(p.specs.gpuChip, (gpuCount.get(p.specs.gpuChip) ?? 0) + 1);
+const topChips = [...gpuCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([c]) => c);
+const gpuByChip = topChips
+  .map((chip) => byCat('gpu').filter((p) => p.specs.gpuChip === chip && p.offers.length).sort((a, b) => a.offers[0]!.price - b.offers[0]!.price)[0])
+  .filter((p): p is (typeof all)[number] => !!p)
+  .sort((a, b) => a.offers[0]!.price - b.offers[0]!.price);
+const quick = [
+  ...topChips.slice(0, 4).map((c) => ({ label: c.replace(/^(GeForce|Radeon) /, ''), href: `/komponenty/${CAT.gpu.slug}/#f.gpuChip=${encodeURIComponent(c)}` })),
+  { label: 'Procesory AM5', href: `/komponenty/${CAT.cpu.slug}/#f.socket=AM5` },
+  { label: '32 GB DDR5', href: `/komponenty/${CAT.ram.slug}/#f.memoryType=DDR5&f.ramTotalGb=32` },
+  { label: 'SSD 2 TB', href: `/komponenty/${CAT.ssd.slug}/#f.capacityGb=2000` },
+  { label: 'Zdroje od 750 W', href: `/komponenty/${CAT.psu.slug}/#r.psuW=750-` },
+];
+const PICKS: Array<[string, string, string]> = [
+  ['ram', 'ddr5-32-gb', 'DDR5 32 GB'],
+  ['ssd', 'nvme', 'NVMe SSD'],
+  ['ssd', 'nvme-1-tb', 'SSD 1 TB NVMe'],
+  ['cpu', 'amd-ryzen-7', 'AMD Ryzen 7'],
+  ['cpu', 'amd-ryzen-5', 'AMD Ryzen 5'],
+  ['monitor', 'herni-144-hz', 'Herné monitory'],
+  ['monitor', 'oled', 'OLED monitory'],
+  ['monitor', '4k', '4K monitory'],
+  ['mouse', 'herni', 'Herné myši'],
+  ['keyboard', 'mechanicke', 'Mechanické klávesnice'],
+  ['headset', 'herni', 'Herné slúchadlá'],
+];
+const facetLow = (f: ReturnType<typeof allFacets>[number]) => Math.min(...f.products.map((p) => p.offers[0]?.price ?? Infinity));
+const popular = [
+  ...allFacets().filter((f) => f.key === 'gpuChip' && f.index).sort((a, b) => b.products.length - a.products.length).slice(0, 8).map((f) => ({ f, label: f.value.replace(/^(GeForce|Radeon) /, '') })),
+  // the searched class pages (SEO round 2), in this order, only when they exist in this build
+  ...PICKS.map(([cat, slug, label]) => ({ f: allFacets().find((f) => f.cat === cat && f.slug === slug && f.index), label })).filter((x): x is { f: NonNullable<typeof x.f>; label: string } => !!x.f),
+].map(({ f, label }) => ({ href: `/komponenty/${CAT[f.cat].slug}/${f.slug}/`, label, low: facetLow(f) }));
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'sk' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/icons/icon-512.png` },
+];
+---
+
+<Base title="PC konfigurátor a porovnanie cien komponentov | PCnamieru" description={SITE.description} jsonld={jsonld}>
+  <section class="pcb-bg border-b-2 border-frame bg-bg-3" aria-labelledby="hero-h">
+    <div class="wrap grid items-center gap-5 py-5 sm:py-7 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div class="min-w-0">
+        <p class="sticker sticker-ok !text-[12.5px]">Žiadne „nevojde sa“ po rozbalení krabíc</p>
+        <h1 id="hero-h" class="mt-3 text-[28px] leading-[1.08] sm:text-[38px]">Porovnanie cien komponentov a <a href="/konfigurator/" class="text-inherit no-underline"><span class="hl">konfigurátor PC</span></a></h1>
+        <p class="mt-2 max-w-[62ch] text-[15.5px] text-ink-2">Vyber diely, my strážime, že základná doska, procesor, pamäte aj zdroj spolu fungujú. A ukážeme, kde je ten istý kus lacnejší. {all.length.toLocaleString('sk-SK')} komponentov, ceny každý deň čerstvé.</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <a href="/konfigurator/" class="btn btn-primary"><Icon name="plus" size={17} />Zostaviť PC</a>
+          <a href="/konfigurator/volny/" class="btn">Voľný konfigurátor</a>
+        </div>
+        <ul class="mt-3.5 flex flex-wrap gap-1.5" aria-label="Obľúbené hľadania">
+          {quick.map((q) => <li><a href={q.href} class="chip !bg-bg !py-1 !text-[13px]">{q.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="relative mx-auto hidden w-full max-w-[340px] lg:block">
+        <img src={asset('/images/editorial/hero-720.webp')} srcset={`${asset('/images/editorial/hero-400.webp')} 400w, ${asset('/images/editorial/hero-720.webp')} 720w`} sizes="340px" alt="" width="720" height="562" fetchpriority="high" class="h-auto w-full" />
+        {presets[0] && (
+          <a href={`/sestavy/${presets.slice().sort((x, y) => x.result.total - y.result.total)[0]!.preset.slug}/`} class="tag-price bob absolute -bottom-3 left-0 rotate-[-4deg] !text-[18px] no-underline">
+            <small>zostava od</small>{formatCzk(Math.min(...presets.map((x) => x.result.total)))}
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap mt-10" aria-labelledby="build-h">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="build-h" class="text-[26px] sm:text-[30px]">Na čo bude <span class="hl">mašina</span>?</h2>
+        <p class="mt-1 text-ink-2">Povedz, na čo a za koľko. Sprievodca ti navrhne zostavu, ktorá do seba zapadne, a pri každom diele vysvetlí prečo.</p>
+      </div>
+      <a class="link text-[14.5px] font-semibold" href="/konfigurator/">Otvoriť PC konfigurátor</a>
+    </div>
+    <ul class="stagger mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {heroPurposes.map((k, i) => (
+        <li>
+          <a href={`/konfigurator/?ucel=${k}`} class:list={['card card-hover flex h-full flex-col items-center gap-2 p-4 text-center text-[15px] font-bold no-underline', ['bg-accent-soft', 'bg-sun-soft'][i % 2]]}>
+            <img src={asset(`/images/purposes/${PURPOSE_INFO[k]!.img}.webp`)} alt="" width="72" height="72" class="wiggle h-16 w-16" loading="lazy" />
+            {PURPOSE_INFO[k]!.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap mt-12" aria-labelledby="cats-h">
+    <div>
+      <div class="flex items-end justify-between gap-3">
+        <h2 id="cats-h" class="text-[26px] sm:text-[30px]">Diely do PC</h2>
+        <a class="link text-[14px]" href="/komponenty/">Všetky kategórie</a>
+      </div>
+      <ul class="reveal-grid mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
+        {cats.filter(({ n }) => n > 0).map(({ c, n }) => (
+          <li>
+            <a href={`/komponenty/${c.slug}/`} class="card card-hover flex h-full flex-col items-center p-3 text-center no-underline">
+              <img src={asset(`/images/categories/${c.key}.webp`)} alt="" width="72" height="72" loading="lazy" class="wiggle h-16 w-16" />
+              <span class="mt-1.5 text-[13.5px] font-bold leading-tight">{c.name}</span>
+              <span class="text-[11.5px] text-muted">{n} produktov</span>
+              <span class="mt-1.5 rounded-full bg-sun px-2 py-0.5 text-[12px] font-extrabold text-[#14181f]">od {formatCzk(minPrice(c.key))}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal-grid wrap mt-12 grid gap-4 md:grid-cols-3" aria-label="Nástroje">
+    {[
+      ['/konfigurator/', 'Sprievodca zostavou', 'Účel a rozpočet dnu, hotová zostava von. S vysvetlením, prečo práve tieto diely.', 'purposes/gaming', 'bg-accent-soft tilt-l', 'Spustiť sprievodcu'],
+      ['/konfigurator/volny/', 'Voľný konfigurátor', 'Skladaj ako Lego, v akomkoľvek poradí. Čo nepasuje, rovno schováme.', 'categories/motherboard', 'bg-sun-soft', 'Skladať voľne'],
+      ['/navod/jak-slozit-pc/', 'Návod na zloženie', '12 krokov od procesora po prvý štart. Skrutky navyše nebudú.', 'editorial/assembly/06-deska', 'bg-bg tilt-r', 'Čítať návod'],
+    ].map(([href, t, d, img, bg, cta]) => (
+      <a href={href} class={`card card-hover flex items-center gap-4 overflow-hidden p-4 no-underline ${bg}`}>
+        <img src={`/images/${img}.webp`} alt="" width="96" height="96" loading="lazy" class="wiggle h-20 w-20 shrink-0 rounded-2xl object-cover" />
+        <span class="min-w-0">
+          <span class="font-display block text-[19px] font-extrabold text-ink">{t}</span>
+          <span class="mt-0.5 block text-[13.5px] text-ink-2">{d}</span>
+          <span class="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-bold text-accent-ink">{cta}<Icon name="arrow-right" size={14} /></span>
+        </span>
+      </a>
+    ))}
+  </section>
+
+  {[
+    { id: 'spread', title: 'Ten istý diel, iná cena', sub: 'Tu je rozdiel medzi obchodmi najväčší. Porovnanie sa oplatí práve tu.', items: bySpread.map((x) => x.p), href: '/komponenty/' },
+    { id: 'gpu', title: 'Najlacnejšia grafika na každý čip', sub: 'Výkon robí čip, nie nálepka na krabici. Tu je najlacnejšia karta pre každý z nich.', items: gpuByChip, href: `/komponenty/${CAT.gpu.slug}/`, label: (p: (typeof all)[number]) => `Najlacnejšia ${p.specs.gpuChip}` },
+    { id: 'shops', title: 'Z čoho si môžeš vyberať', sub: 'Diely, ktoré predáva viac obchodov, takže hľadaj najlepšiu cenu a dostupnosť.', items: byShops, href: '/komponenty/' },
+  ].filter((s) => s.items.length >= 6).map((s) => ({ ...s, items: s.items.slice(0, s.items.length >= 12 ? 12 : 6) })).map((s) => (
+    <section class="wrap mt-12" aria-labelledby={`${s.id}-h`}>
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id={`${s.id}-h`} class="text-[26px] sm:text-[30px]">{s.title}</h2>
+            <p class="text-[13.5px] text-muted">{s.sub}</p>
+          </div>
+          <a class="link text-[14px]" href={s.href}>Zobraziť všetko</a>
+        </div>
+        <ul class="reveal-grid mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {s.items.map((p, i) => <li class:list={[i >= 6 && 'hidden sm:block']}><ProductTile p={p} label={s.label ? s.label(p) : undefined} /></li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  {
+    presets.length > 0 && (
+      <section class="wrap mt-12" aria-labelledby="builds-h">
+<div>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <h2 id="builds-h" class="text-[26px] sm:text-[30px]">Zostavy, ktoré dnes vychádzajú</h2>
+            <p class="mt-1 text-ink-2">Každé ráno ich skladáme znova z aktuálnych cien. Vezmi jednu za základ a prispôsob si ju.</p>
+          </div>
+          <a class="link hidden text-[15px] sm:inline" href="/sestavy/">Všetky zostavy</a>
+        </div>
+        <ul class="reveal-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {presets.slice(0, 8).map(({ preset, result }) => (
+            <li>
+              <a href={`/sestavy/${preset.slug}/`} class="card card-hover flex h-full flex-col p-4 no-underline">
+                <BuildCollage picks={result.picks} fallback={presetImg(preset.slug)} />
+                <span class="font-display mt-3 text-[19px] font-extrabold">{preset.name}</span>
+                <span class="mt-1 line-clamp-2 text-[13.5px] text-muted">
+                  {[result.picks.find((x) => x.slot === 'cpu')?.cand.n, result.picks.find((x) => x.slot === 'gpu')?.cand.sp.gpuChip].filter(Boolean).join(' · ')}
+                </span>
+                <span class="mt-auto pt-4"><span class="tag-price !text-[19px]"><small>od</small>{formatCzk(result.total)}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+</section>
+    )
+  }
+
+  {
+    drops.length > 0 && (
+      <section class="wrap mt-12" aria-labelledby="drops-h">
+<div>
+        <h2 id="drops-h" class="text-[26px] sm:text-[30px]">Od včera lacnejšie</h2>
+        <ul class="reveal-grid mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {drops.map((d) => (
+            <li class="card relative flex items-center gap-3 p-3">
+              <span class="sticker sticker-sale absolute -right-2 -top-3 rotate-[7deg]">−{d.pct} %</span>
+              {d.p.img && <img src={imgAt(d.p.img, 100)} alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" class="h-16 w-16 rounded-xl bg-white object-contain" />}
+              <div class="min-w-0">
+                <a class="line-clamp-2 text-[14px] font-bold hover:underline" href={productUrl(d.p)}>
+                  {d.p.name}
+                </a>
+                <p class="mt-0.5 text-[14px]">
+                  <span class="num font-extrabold">{formatCzk(d.cur)}</span> <s class="num text-muted">{formatCzk(d.prev)}</s>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+</section>
+    )
+  }
+
+
+  <section class="wrap mt-12" aria-labelledby="shops-h">
+<div>
+    <h2 id="shops-h" class="text-[26px] sm:text-[30px]">Kde nakupuješ</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {
+        MERCHANTS.map((m) => (
+          <li class="flex items-center gap-3 rounded-full border-2 border-line bg-bg py-1.5 pl-1.5 pr-4">
+            <ShopLogo id={m.id} />
+            <span class="text-[14px] text-muted">{m.role === 'prebuilt' ? 'hotové počítače' : `${all.filter((p) => p.offers.some((o) => o.shop === m.id)).length.toLocaleString('sk-SK')} produktov`}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-3 text-[13px] text-muted">Ceny aktualizované {czDate(catalog().lastImport)}. <a class="link" href="/obchody/">O obchodoch</a></p>
+  </div>
+</section>
+
+  {
+    articles.length > 0 && (
+      <section class="wrap mt-12" aria-labelledby="art-h">
+<div>
+        <div class="flex items-end justify-between gap-3">
+          <h2 id="art-h" class="text-[26px] sm:text-[30px]">Kým nakúpiš, <span class="hl">prečítaj si</span></h2>
+          <a class="link text-[15px]" href="/poradna/">
+            Všetky články
+          </a>
+        </div>
+        <ul class="reveal-grid mt-6 grid gap-4 md:grid-cols-3">
+          {articles.map((a) => (
+            <li>
+              <a href={`/poradna/${a.id}/`} class="card card-hover flex h-full flex-col overflow-hidden no-underline">
+                <img src={asset(a.data.image.src.replace('-1200.', '-640.'))} alt="" width="640" height="360" loading="lazy" decoding="async" class="aspect-[16/9] w-full border-b-2 border-frame object-cover" />
+                <span class="font-display px-5 pt-4 text-[19px] font-extrabold">{a.data.title}</span>
+                <span class="mt-2 px-5 pb-5 text-[14px] text-muted">{a.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+</section>
+    )
+  }
+
+  {
+    popular.length > 0 && (
+      <section class="wrap mt-12" aria-labelledby="pop-h">
+        <h2 id="pop-h" class="text-[22px] sm:text-[24px]">Obľúbené výbery</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {popular.map((x) => (
+            <li>
+              <a class="chip !bg-bg !py-1.5" href={x.href}>
+                <strong>{x.label}</strong>
+                {Number.isFinite(x.low) && <span class="text-muted">od {formatCzk(x.low)}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

@@ -1,0 +1,114 @@
+---
+// /sestavy/ — "pc sestavy" (600/měs., geekboy #1 with a static article): today's compatible builds by purpose, rebuilt
+// every day from current prices, gaming ones with measured FPS.
+import { asset } from '@/lib/asset';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import BuildCollage from '@/components/builds/BuildCollage.astro';
+import BuildFps from '@/components/builds/BuildFps.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { presetResults } from '@/lib/recommendation/fromCatalog';
+import { formatCzk } from '@/lib/pricing';
+import { catalog } from '@/lib/data';
+import { SITE, czDate } from '@/lib/site';
+
+const all = presetResults().filter((x) => x.result.ok);
+const fb = (p: string) => (['gaming', 'office', 'study', 'video', 'dev'].includes(p) ? p : '3d');
+const groups = [
+  { id: 'herni', title: 'Herné PC zostavy', sub: 'Grafika dostane najväčší kus rozpočtu. Pri každej zostave vidíš namerané FPS.', items: all.filter((x) => x.preset.req.purpose === 'gaming') },
+  { id: 'prace', title: 'Zostavy na prácu', sub: 'Strih videa, 3D a programovanie: viac jadier, viac RAM, rýchly disk.', items: all.filter((x) => ['video', '3d', 'dev', 'streaming', 'ai'].includes(x.preset.req.purpose)) },
+  { id: 'kancelar', title: 'Kancelária a štúdium', sub: 'Tichý a úsporný počítač bez hernej grafiky.', items: all.filter((x) => ['office', 'study', 'server'].includes(x.preset.req.purpose)) },
+].filter((g) => g.items.length);
+const low = all.length ? Math.min(...all.map((x) => x.result.total)) : 0;
+const date = catalog().lastImport;
+const cheapestGaming = groups.find((g) => g.id === 'herni')?.items.slice().sort((a, b) => a.result.total - b.result.total)[0];
+const faq: [string, string][] = [
+  ['Koľko stojí PC zostava?', `Najlacnejšia kompatibilná zostava dnes vychádza na ${formatCzk(low)}${cheapestGaming ? `, najlacnejšia herná na ${formatCzk(cheapestGaming.result.total)}` : ''} (ceny k ${czDate(date)}, bez dopravy).`],
+  ['Ako zostavy skladáte?', 'Rozpočet rozdelíme medzi diely podľa účelu, pri procesore a grafike vyberieme najvyšší model, ktorý sa do svojej časti zmestí, a ostatné diely berieme najlacnejšie, ktoré s nimi prejdú kontrolou kompatibility (pätica, pamäte, rozmery, zdroj). Zverejníme len zostavu bez konfliktu a bez chýbajúceho údaja.'],
+  ['Môžem si zostavu upraviť?', 'Jasné. Tlačidlom „Upraviť v konfigurátore“ si ju otvoríš a vymeníš akýkoľvek diel. Kompatibilitu strážime ďalej a cenu prepočítame.'],
+  ['Prečo sa zostavy menia?', 'Ceny dielov sa menia každý deň. Zostavy preto skladáme každé ráno znova, aby za rovnaký rozpočet dávali čo najviac.'],
+];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'PC zostavy',
+    itemListElement: all.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/sestavy/${x.preset.slug}/`, SITE.url).href, name: x.preset.name })),
+  },
+];
+---
+
+<Base title={`PC zostavy od ${formatCzk(low)}: herné, pracovné aj kancelárske`} description={`PC zostavy na každý rozpočet od ${formatCzk(low)}: herné s nameranými FPS, na strih videa, programovanie aj do kancelárie. Každý deň znova z aktuálnych cien a s kontrolou kompatibility.`} jsonld={jsonld}>
+  <div class="wrap pt-5">
+    <Breadcrumbs items={[{ name: 'PC zostavy', href: '/sestavy/' }]} />
+    <header class="panel mt-3 p-5 sm:p-7">
+      <h1 class="text-[28px] sm:text-[38px]">PC zostavy na každý rozpočet</h1>
+      <p class="mt-2 max-w-[72ch] text-[15.5px] text-ink-2">
+        Hotové recepty na počítač, ktoré ráno skladáme znova z dnešných cien. Každá prešla kontrolou kompatibility, herné majú namerané FPS a každú si jedným klikom otvoríš v konfigurátore a upravíš. Ceny k {czDate(date)}.
+      </p>
+      <nav class="mt-4 flex flex-wrap gap-2" aria-label="Typy zostáv">
+        {groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}
+        <a class="chip" href="/herni-pc/">Herné PC podľa rozpočtu</a>
+      </nav>
+    </header>
+
+    {
+      groups.map((g) => (
+        <section id={g.id} class="mt-8 scroll-mt-40" aria-labelledby={`${g.id}-h`}>
+          <h2 id={`${g.id}-h`} class="text-[24px] sm:text-[28px]">{g.title}</h2>
+          <p class="mt-1 text-ink-2">{g.sub}</p>
+          <ul class="reveal-grid mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map(({ preset, result }) => {
+              const cpu = result.picks.find((x) => x.slot === 'cpu')?.cand.n;
+              const gpu = result.picks.find((x) => x.slot === 'gpu')?.cand.sp.gpuChip;
+              const ram = result.picks.find((x) => x.slot === 'ram')?.cand.sp;
+              return (
+                <li class="card flex flex-col p-4">
+                  <a href={`/sestavy/${preset.slug}/`} class="no-underline">
+                    <BuildCollage picks={result.picks} fallback={fb(preset.req.purpose)} />
+                    <span class="font-display mt-3 block text-[19px] font-extrabold">{preset.name}</span>
+                  </a>
+                  <span class="mt-1 text-[13.5px] text-muted">{[cpu, gpu ?? 'grafika v procesore', ram?.ramTotalGb ? `${ram.ramTotalGb} GB ${ram.memoryType ?? ''}`.trim() : null].filter(Boolean).join(' · ')}</span>
+                  {preset.req.purpose === 'gaming' && (
+                    <div class="mt-3">
+                      <BuildFps picks={result.picks} resolution={preset.req.resolution} max={2} compact />
+                    </div>
+                  )}
+                  <span class="mt-auto flex items-center justify-between gap-2 pt-4">
+                    <span class="tag-price !text-[19px]"><small>od</small>{formatCzk(result.total)}</span>
+                    <a class="link text-[14px] font-bold" href={`/sestavy/${preset.slug}/`}>Detail</a>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="panel mt-8 p-5" aria-labelledby="ss-faq-h">
+      <h2 id="ss-faq-h" class="panel-h">Časté otázky k PC zostavám</h2>
+      <div class="mt-2 grid gap-2">
+        {
+          faq.map(([q, a], i) => (
+            <details class="rounded-md border-2 border-line px-4 py-2.5" open={i === 0}>
+              <summary class="cursor-pointer font-bold">{q}</summary>
+              <p class="mt-1.5 text-[14.5px] text-ink-2">{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="wiz-h">
+      <div class="card flex flex-wrap items-center gap-5 bg-accent-soft p-6">
+        <img src={asset('/images/purposes/gaming.webp')} alt="" width="96" height="96" class="h-20 w-20" />
+        <div class="min-w-0 flex-1">
+          <h2 id="wiz-h" class="text-[24px]">Žiadna nesedí? Poskladáme ti vlastnú</h2>
+          <p class="mt-1 max-w-[60ch] text-ink-2">Povedz, na čo mašinu chceš a koľko do nej pustíš. Sprievodca navrhne zostavu a pri každom diele vysvetlí prečo.</p>
+        </div>
+        <a class="btn btn-primary" href="/konfigurator/">Spustiť sprievodcu</a>
+      </div>
+    </section>
+  </div>
+</Base>

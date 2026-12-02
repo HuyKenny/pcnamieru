@@ -1,0 +1,34 @@
+---
+import Page from '@/layouts/Page.astro';
+import { MERCHANTS } from '@/lib/merchants';
+import { NETWORK_LABEL } from '@/lib/affiliate/links';
+import { catalog } from '@/lib/data';
+import { czDate } from '@/lib/site';
+const feeds = catalog().feeds;
+---
+
+<Page title="Zdroje produktových dát" h1="Zdroje dát" description="Odkiaľ PCnamieru berie ceny, parametre a fotografie produktov, ako často dáta aktualizuje a čo z nich nepreberá." updated="28. 11. 2026">
+  <h2>Obchody a siete</h2>
+  <ul>
+    {
+      MERCHANTS.map((m) => (
+        <li>
+          <strong>{m.name}</strong> — {m.network === 'cj' ? 'partnerská sieť CJ Affiliate (produktové API)' : `produktový XML feed obchodu, partnerský odkaz cez ${NETWORK_LABEL[m.network]}`}{m.role === 'specs' ? `; zdroj technických parametrov${m.prebuilt ? ' a hotových počítačov na porovnanie' : ''}` : m.role === 'prebuilt' ? '; len hotové stolové počítače skladom na porovnanie so zloženou zostavou' : '; ponuky párujeme s katalógom podľa EAN'}
+          {feeds[m.id] && `, naposledy ${czDate(feeds[m.id]!.date)}`}.
+        </li>
+      ))
+    }
+  </ul>
+  <h2>Čo preberáme</h2>
+  <ul>
+    <li>Názov, cenu, dostupnosť, odkaz a fotografiu produktu, kód EAN a technické parametre, ktoré obchod uvádza.</li>
+    <li>Popisy produktov nezverejňujeme. Pri hotových počítačoch z nich čítame len procesor, grafiku, pamäť a disk na porovnanie.</li>
+    <li>Fotografie zobrazujeme z webu obchodu (nekopírujeme ich k sebe). Neukazujeme ilustračné fotografie, ktoré by produkt nepredstavovali.</li>
+  </ul>
+  <h2>Výrobcovia</h2>
+  <p>Príkon grafických čipov a odporúčaný zdroj berieme z oficiálnych špecifikácií NVIDIA, AMD a Intel; odkaz na zdroj je pri každom produkte.</p>
+  <h2>FPS v hrách</h2>
+  <p>Namerané FPS preberáme bez zmeny z nezávislých testov grafických kariet (ComputerBase.de). Pri každom čísle uvádzame test, procesor a nastavenie. <a href="/metodika-fps/">Podrobnosti</a>.</p>
+  <h2>Čo nezverejňujeme</h2>
+  <p>Žiadne vymyslené ceny, hodnotenia, recenzie ani odhadované výsledky výkonnostných testov. Ak údaj nemáme, napíšeme „Údaj nie je k dispozícii“.</p>
+</Page>

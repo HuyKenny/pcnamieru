@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static Astro build served by Workers Static Assets. No `main` = no Worker code runs, requests are not billed
+  // and do not count towards the Free plan's 100k requests/day. No D1/KV/R2/cron on purpose (scripts/check-budget.ts).
+  "name": "pcnamieru",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Zone routes over proxied AAAA 100:: records (scripts/pcnamieru/zona-setup.py in the workspace); www → apex is a zone redirect rule.
+  "routes": [
+    { "pattern": "pcnamieru.sk/*", "zone_name": "pcnamieru.sk" },
+    { "pattern": "www.pcnamieru.sk/*", "zone_name": "pcnamieru.sk" }
+  ],
+  "env": {
+    // Staging on workers.dev: everything is noindex (SP_ENV=staging), robots.txt disallows all.
+    "staging": {
+      "name": "pcnamieru-staging",
+      "workers_dev": true,
+      "routes": []
+    }
+  }
+}

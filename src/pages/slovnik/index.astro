@@ -1,0 +1,36 @@
+---
+import Page from '@/layouts/Page.astro';
+import { getCollection } from 'astro:content';
+const pages = (await getCollection('slovnik')).sort((a, b) => a.data.term.localeCompare(b.data.term, 'sk'));
+const terms: Array<[string, string]> = [
+  ['AIO', 'Uzavreté vodné chladenie (all-in-one): čerpadlo, radiátor a hadice tvoria jeden celok.'],
+  ['ATX, Micro-ATX, Mini-ITX', 'Formáty základných dosiek od najväčšej po najmenšiu. Určujú, do akej skrine sa doska zmestí.'],
+  ['BOX / TRAY', 'Balenie procesora: BOX v krabici (často s chladičom), TRAY bez krabice a zvyčajne bez chladiča.'],
+  ['Čipová sada (chipset)', 'Radič na základnej doske, ktorý určuje jej výbavu, napr. AMD B650 alebo Intel Z890.'],
+  ['DDR4, DDR5', 'Generácie operačných pamätí. Nie sú navzájom zameniteľné.'],
+  ['DIMM, SO-DIMM', 'Pamäťové moduly pre stolové počítače (DIMM) a pre notebooky (SO-DIMM).'],
+  ['EXPO, XMP', 'Profily pretaktovania pamätí od AMD a Intelu, ktoré sa zapínajú v BIOSe.'],
+  ['M.2, NVMe', 'M.2 je formát disku zasúvaného do dosky; NVMe je rýchle rozhranie cez PCI Express.'],
+  ['Pätica (socket)', 'Konektor procesora na doske, napr. AM5 alebo LGA1851. Procesor a doska musia mať rovnakú.'],
+  ['PCIe', 'Zbernica pre grafické karty a disky NVMe. Novšie verzie sú spätne kompatibilné.'],
+  ['TDP', 'Tepelný výkon, s ktorým výrobca počíta pri chladení procesora. Slúži ako orientačný údaj o spotrebe.'],
+  ['12V-2x6 (12VHPWR)', '16-pinový napájací konektor pre výkonné grafické karty, súčasť špecifikácie ATX 3.x.'],
+  ['80 PLUS', 'Certifikácia účinnosti zdrojov: Bronze, Silver, Gold, Platinum, Titanium.'],
+];
+---
+
+<Page title="Slovník pojmov – počítačové komponenty" h1="Slovník pojmov" description="Vysvetlenie pojmov, s ktorými sa stretneš pri výbere komponentov: pätica, DDR5, M.2, TDP, 12V-2x6 a ďalšie." updated="28. 11. 2026">
+  <h2>Základné diely počítača</h2>
+  <ul>{pages.map((x) => <li><a href={`/slovnik/${x.id}/`}><strong>{x.data.term}</strong></a>: {x.data.description}</li>)}</ul>
+  <h2>Ďalšie pojmy</h2>
+  <dl>
+    {
+      terms.map(([t, d]) => (
+        <div class="mb-4">
+          <dt class="font-semibold text-ink">{t}</dt>
+          <dd>{d}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Page>

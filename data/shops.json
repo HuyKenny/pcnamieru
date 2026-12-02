@@ -1,0 +1,24 @@
+{
+  "_doc": "Merchants in the comparison. No secrets: network ids (CJ advertiser id, eHub a_bid, AffiliatePort offer id) are public — they are in every affiliate link. feedKey = key in the FEEDS_JSON secret (feed URL, kept only in credentials/ and GitHub secrets). role: specs = the feed defines catalog products and their parameters; offers = only offers matched to catalog products by EAN; prebuilt = only prebuilt desktop PCs (compared with custom builds). prebuilt: true = a specs shop whose feed also lists prebuilt PCs. Shipping: only the cheapest delivery the shop publishes in its own feed; null = not published, never guessed.",
+  "merchants": [
+    {
+      "id": "smarty",
+      "coupons": "smarty-sk",
+      "name": "Smarty.sk",
+      "domain": "smarty.sk",
+      "imgDomain": "smarty.sk",
+      "network": "ehub",
+      "networkId": "363310dd",
+      "feedKey": "eh_smarty",
+      "feedFormat": "heureka",
+      "role": "specs",
+      "marketplace": false,
+      "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub.",
+      "logo": "/images/shops/smarty.webp",
+      "lw": 360,
+      "lh": 77,
+      "logo_src": 18188,
+      "prebuilt": true
+    }
+  ]
+}
