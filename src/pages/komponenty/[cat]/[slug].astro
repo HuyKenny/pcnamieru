@@ -80,10 +80,10 @@ if (props.kind === 'product') {
     hubBuilds = builds.filter((b) => b.cpuId === p.id);
     const fac = allFacets();
     const sock = fac.find((f) => f.cat === 'motherboard' && f.key === 'socket' && f.value === p.specs.socket && f.index);
-    boardHref = sock ? `/komponenty/zakladni-desky/${sock.slug}/` : `/komponenty/zakladni-desky/${p.specs.socket ? `#f.socket=${encodeURIComponent(p.specs.socket)}` : ''}`;
+    boardHref = sock ? `/komponenty/zakladne-dosky/${sock.slug}/` : `/komponenty/zakladne-dosky/${p.specs.socket ? `#f.socket=${encodeURIComponent(p.specs.socket)}` : ''}`;
     const mem = p.specs.memoryTypes?.at(-1);
     const memF = mem ? fac.find((f) => f.cat === 'ram' && f.key === 'memoryType' && f.value === mem && f.index) : undefined;
-    ramHref = memF ? `/komponenty/operacni-pameti/${memF.slug}/` : '/komponenty/operacni-pameti/';
+    ramHref = memF ? `/komponenty/operacne-pamate/${memF.slug}/` : '/komponenty/operacne-pamate/';
     // "ryzen 7 9800x3d" is searched without the brand: keep it in the title, add what the page answers
     const t = `${p.name}${low ? `: cena od ${formatCzk(low)}` : ''}, parametre a doska`;
     if (t.length <= 70) title = t;
@@ -330,7 +330,7 @@ const ownFacets = product ? allFacets().filter((f) => f.cat === product!.cat && 
             ))}
           </ul>
           <p class="border-t border-line bg-bg-2 px-5 py-2.5 text-[12px] text-muted">
-            Radené podľa ceny. {AFFILIATE_NOTE} Cena a dostupnosť platia v obchode v okamihu nákupu. <a class="link" href="/metodika-cen/">Ako porovnávame ceny</a>
+            Radené podľa ceny. {AFFILIATE_NOTE} Cena a dostupnosť platia v obchode v okamihu nákupu. <a class="link" href="/metodika-cien/">Ako porovnávame ceny</a>
           </p>
         </section>
 

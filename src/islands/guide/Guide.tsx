@@ -91,7 +91,7 @@ export default function Guide() {
     if (shared.length) {
       newBuild(shared, 'Zdieľaná zostava');
       u.searchParams.delete('b');
-      history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + '#krok-souhrn');
+      history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + '#krok-suhrn');
       setPhase('summary');
     }
     const m = location.hash.match(/^#krok-([a-z]+)$/);
@@ -100,7 +100,7 @@ export default function Guide() {
       if (i >= 0) {
         setStepIdx(i);
         setPhase('step');
-      } else if (m[1] === 'souhrn') setPhase('summary');
+      } else if (m[1] === 'suhrn') setPhase('summary');
     }
     Promise.all(CORE.map(async (c) => [c, await loadCategory(c)] as const)).then((loaded) => {
       const map = new Map<string, { row: CatalogRow; cat: CategoryKey }>();
@@ -110,7 +110,7 @@ export default function Guide() {
   }, []);
 
   useEffect(() => {
-    const h = phase === 'start' ? '' : phase === 'summary' ? '#krok-souhrn' : `#krok-${GUIDE_STEPS[stepIdx]!.slot}`;
+    const h = phase === 'start' ? '' : phase === 'summary' ? '#krok-suhrn' : `#krok-${GUIDE_STEPS[stepIdx]!.slot}`;
     if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
     if (phase !== 'start') document.getElementById('pruvodce')?.scrollIntoView({ block: 'start' });
   }, [phase, stepIdx]);
@@ -832,7 +832,7 @@ function Summary({ build, items, rows, lines, allLines, why, flash, res, purpose
             <p class="text-[17px] font-bold">Máš diely? Poskladaj ich podľa návodu</p>
             <p class="text-[14px] text-ink-2">12 krokov od procesora po inštaláciu systému, s tipmi a najčastejšími chybami.</p>
           </div>
-          <a class="btn btn-primary" href="/navod/jak-slozit-pc/">
+          <a class="btn btn-primary" href="/navod/ako-poskladat-pc/">
             Návod na zloženie
             <I n="arrow-right" size={16} />
           </a>

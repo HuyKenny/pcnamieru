@@ -10,6 +10,7 @@ import { ALLEGRO_MAX_AGE_DAYS } from '../imports/allegro';
 import { emptyState, loadState, saveState, today, type RawProduct, type State } from '../imports/state';
 import { boardPowerRow } from '../../src/lib/catalog/gpuChip';
 import { extractSpecs } from '../../src/lib/catalog/params';
+import { hasCzechLetters, skValue } from '../../src/lib/catalog/sk-values';
 import { MERCHANTS } from '../../src/lib/merchants';
 import { plainText } from '../../src/lib/security/text';
 import { implausible } from '../../src/lib/catalog/plausible';
@@ -29,6 +30,8 @@ const trustedLink = (u: string) => {
 
 const OUT_GEN = 'src/data/gen';
 const OUT_PUB = 'public/data';
+/** Feed titles are left alone unless they contain Czech-only letters (a handful of colour words): then the word swap applies. */
+const czTitle = (t: string) => (hasCzechLetters(t) ? skValue(t) : t);
 const log = (m: string) => console.log(`[catalog] ${m}`);
 const fixtures = process.env.SP_DATA === 'fixtures';
 const updateHistory = process.argv.includes('--update-history');
@@ -98,7 +101,7 @@ function main() {
       s.ids[key] = ids;
     }
     s.firstSeen[ids.id] ??= today();
-    const offers: Offer[] = rows.map((r) => ({ shop: r.shop, price: r.price, url: r.url, dispatchDays: r.dispatchDays, shipping: r.shipping ?? null, seen: s.feeds[r.shop]?.date ?? today(), title: plainText(r.title, 300) }));
+    const offers: Offer[] = rows.map((r) => ({ shop: r.shop, price: r.price, url: r.url, dispatchDays: r.dispatchDays, shipping: r.shipping ?? null, seen: s.feeds[r.shop]?.date ?? today(), title: czTitle(plainText(r.title, 300)) }));
     const alg = primary.ean ? s.allegro[primary.ean] : undefined;
     if (alg?.offer && daysAgo(alg.offer.seen) <= ALLEGRO_MAX_AGE_DAYS) offers.push(alg.offer);
     const untrusted = offers.filter((o) => !trustedLink(o.url)).length;
@@ -126,13 +129,13 @@ function main() {
       id: ids.id,
       slug: ids.slug,
       cat: primary.cat,
-      name: plainText(primary.title, 300),
+      name: czTitle(plainText(primary.title, 300)),
       brand: primary.brand,
       eans: [...new Set(rows.flatMap((r) => (r.ean ? [r.ean] : [])))],
       img: primary.img,
       specs,
       specSrc,
-      params: primary.params,
+      params: primary.params.map(([k, v]) => [k, skValue(v)] as [string, string]),
       offers,
       firstSeen: s.firstSeen[ids.id]!,
       source,

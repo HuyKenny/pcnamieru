@@ -14,11 +14,11 @@ const svg = mark
   .replace(/<rect (?=x="[\d.]+" y="[\d.]+" width="(?:3|5\.5)")/g, () => (pin < 12 ? `<rect style="--i:${pin++}" ` : '<rect '));
 ---
 
-<span class="logo inline-flex items-center gap-2.5 text-ink">
+<span class="logo inline-flex items-center gap-2 min-[380px]:gap-2.5 text-ink">
   <Fragment set:html={svg} />
   {
     wordmark && (
-      <span class="font-display text-[24px] font-extrabold leading-none tracking-[-0.035em]">
+      <span class="font-display text-[19px] min-[380px]:text-[24px] font-extrabold leading-none tracking-[-0.035em]">
         <span class="inline-block -rotate-[4deg] text-brand">PC</span>namieru
       </span>
     )

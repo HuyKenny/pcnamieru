@@ -17,7 +17,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Graphics_processing_unit
   - title: "NVIDIA – grafické karty GeForce RTX rady 50"
     url: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/
-related: [jak-vybrat-procesor, jak-vybrat-grafickou-kartu]
+related: [ako-vybrat-procesor, ako-vybrat-graficku-kartu]
 ---
 
 Obraz na monitor môže vykresľovať grafika **integrovaná v procesore**, alebo **samostatná (dedikovaná) grafická karta**.
@@ -48,7 +48,7 @@ S takýmto procesorom počítač bez grafickej karty obraz nezobrazí. Konfigur�
 
 ## Čo vybrať
 
-- **Kancelária a štúdium:** procesor s integrovanou grafikou, karta nie je potrebná. Pozri [hotové zostavy](/sestavy/).
-- **Hry a náročná práca:** grafická karta podľa rozpočtu, pozri [Ako vybrať grafickú kartu](/poradna/jak-vybrat-grafickou-kartu/) a [Herné PC](/herni-pc/).
+- **Kancelária a štúdium:** procesor s integrovanou grafikou, karta nie je potrebná. Pozri [hotové zostavy](/zostavy/).
+- **Hry a náročná práca:** grafická karta podľa rozpočtu, pozri [Ako vybrať grafickú kartu](/poradna/ako-vybrat-graficku-kartu/) a [Herné PC](/herne-pc/).
 
-Kto má notebook a chce viac výkonu, nájde v článku [externá grafická karta (eGPU)](/poradna/externi-graficka-karta-egpu/), kedy to dáva zmysel.
+Kto má notebook a chce viac výkonu, nájde v článku [externá grafická karta (eGPU)](/poradna/externa-graficka-karta-egpu/), kedy to dáva zmysel.

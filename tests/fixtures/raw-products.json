@@ -8,10 +8,10 @@
     "title": "Ukážkový procesor X6 (AM5)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-c1",
     "img": null,
-    "price": 499000,
+    "price": 20000,
     "ean": "0730143315593",
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "cpu",
     "params": [
      [
@@ -39,10 +39,10 @@
     "title": "Ukážkový procesor Y14 (LGA1700)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-c2",
     "img": null,
-    "price": 459000,
+    "price": 18400,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "cpu",
     "params": [
      [
@@ -71,10 +71,10 @@
     "title": "Ukážková doska B650M (AM5)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-m1",
     "img": null,
-    "price": 299000,
+    "price": 12000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "motherboard",
     "params": [
      [
@@ -92,8 +92,8 @@
      "m2Slots": 2,
      "sataPorts": 4,
      "cpuGenerations": [
-      "Ryzen - řada 7000",
-      "Ryzen - řada 9000"
+      "Ryzen - séria 7000",
+      "Ryzen - séria 9000"
      ],
      "wifi": true
     },
@@ -105,10 +105,10 @@
     "title": "Ukážková doska B760 DDR4 (LGA1700)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-m2",
     "img": null,
-    "price": 279000,
+    "price": 11200,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "motherboard",
     "params": [
      [
@@ -139,10 +139,10 @@
     "title": "Ukážková pamäť DDR5 32 GB (2x16GB)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-r1",
     "img": null,
-    "price": 249000,
+    "price": 10000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "ram",
     "params": [
      [
@@ -166,10 +166,10 @@
     "title": "Ukážková pamäť DDR4 16 GB (2x8GB)",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-r2",
     "img": null,
-    "price": 99000,
+    "price": 4000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "ram",
     "params": [
      [
@@ -193,10 +193,10 @@
     "title": "Ukážková grafická karta GeForce RTX 5060 8GB",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-g1",
     "img": null,
-    "price": 849000,
+    "price": 34000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "gpu",
     "params": [
      [
@@ -220,10 +220,10 @@
     "title": "Ukážková grafická karta Radeon RX 9070 XT 16GB",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-g2",
     "img": null,
-    "price": 1799000,
+    "price": 72000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "gpu",
     "params": [
      [
@@ -247,10 +247,10 @@
     "title": "Ukážkový SSD 1 TB NVMe",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-s1",
     "img": null,
-    "price": 149000,
+    "price": 6000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "ssd",
     "params": [
      [
@@ -272,10 +272,10 @@
     "title": "Ukážkový SSD 2 TB NVMe",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-s2",
     "img": null,
-    "price": 269000,
+    "price": 10800,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "ssd",
     "params": [
      [
@@ -297,10 +297,10 @@
     "title": "Ukážkový HDD 4 TB",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-h1",
     "img": null,
-    "price": 219000,
+    "price": 8800,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "hdd",
     "params": [
      [
@@ -322,10 +322,10 @@
     "title": "Ukážkový zdroj 650 W Bronze",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-p1",
     "img": null,
-    "price": 139000,
+    "price": 5600,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "psu",
     "params": [
      [
@@ -349,10 +349,10 @@
     "title": "Ukážkový zdroj 850 W Gold ATX 3.1",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-p2",
     "img": null,
-    "price": 249000,
+    "price": 10000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "psu",
     "params": [
      [
@@ -376,10 +376,10 @@
     "title": "Ukážková skriňa Midi ATX",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-k1",
     "img": null,
-    "price": 159000,
+    "price": 6400,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "case",
     "params": [
      [
@@ -412,10 +412,10 @@
     "title": "Ukážková skriňa Mini-ITX",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-k2",
     "img": null,
-    "price": 199000,
+    "price": 8000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "case",
     "params": [
      [
@@ -444,10 +444,10 @@
     "title": "Ukážkový chladič vežový 155 mm",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-a1",
     "img": null,
-    "price": 69000,
+    "price": 2800,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "cooler",
     "params": [
      [
@@ -474,10 +474,10 @@
     "title": "Ukážkový monitor 27\" QHD 165 Hz",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-o1",
     "img": null,
-    "price": 549000,
+    "price": 22000,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "monitor",
     "params": [
      [
@@ -499,10 +499,10 @@
     "title": "Ukážková klávesnice",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-b1",
     "img": null,
-    "price": 59000,
+    "price": 2400,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "keyboard",
     "params": [
      [
@@ -521,10 +521,10 @@
     "title": "Ukážková myš",
     "url": "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=363310dd&desturl=https%3A%2F%2Fwww.smarty.sk%2Ftest-y1",
     "img": null,
-    "price": 39000,
+    "price": 1600,
     "ean": null,
     "mpn": null,
-    "brand": "Ukázka",
+    "brand": "Ukážka",
     "cat": "mouse",
     "params": [
      [
@@ -544,7 +544,7 @@
    "checked": "2099-01-01",
    "offer": {
     "shop": "allegro",
-    "price": 470000,
+    "price": 18800,
     "url": "https://www.tkqlhce.com/click-101944984-test",
     "dispatchDays": null,
     "shipping": null,
@@ -559,7 +559,7 @@
     "shop": "smarty",
     "id": "pc1",
     "name": "Ukážkový herný počítač RTX 5060",
-    "price": 2899000,
+    "price": 116000,
     "url": "https://tracking.affiliateport.eu/click?o=776&a=5453&deep_link=https%3A%2F%2Fwww.smarty.sk%2Ftest-pc1",
     "img": null,
     "cpu": "AMD Ryzen 5 7500F",
@@ -575,7 +575,7 @@
     "shop": "smarty",
     "id": "pc2",
     "name": "Ukážkový herný počítač RX 9070 XT",
-    "price": 4999000,
+    "price": 200000,
     "url": "https://tracking.affiliateport.eu/click?o=776&a=5453&deep_link=https%3A%2F%2Fwww.smarty.sk%2Ftest-pc2",
     "img": null,
     "cpu": "AMD Ryzen 7 9700X",
@@ -590,8 +590,8 @@
    {
     "shop": "smarty",
     "id": "pc3",
-    "name": "Ukážkový kancelářský počítač",
-    "price": 1299000,
+    "name": "Ukážkový kancelársky počítač",
+    "price": 52000,
     "url": "https://tracking.affiliateport.eu/click?o=776&a=5453&deep_link=https%3A%2F%2Fwww.smarty.sk%2Ftest-pc3",
     "img": null,
     "cpu": "Intel Core i5-14400",

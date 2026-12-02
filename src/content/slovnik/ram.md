@@ -3,8 +3,8 @@ term: "Operačná pamäť (RAM)"
 title: "Čo je RAM (operačná pamäť) a koľko jej potrebuješ"
 description: "Čo je operačná pamäť RAM, čím sa líši od disku, čo znamenajú DDR4, DDR5, MT/s a CL a koľko RAM potrebuješ na kanceláriu, hry a prácu."
 updated: "2026-11-29"
-category: /komponenty/operacni-pameti/
-guide: /poradna/kolik-ram-potrebuji/
+category: /komponenty/operacne-pamate/
+guide: /poradna/kolko-ram-potrebujem/
 sources:
   - title: "Wikipedia – Random-access memory"
     url: https://en.wikipedia.org/wiki/Random-access_memory

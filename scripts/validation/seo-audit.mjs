@@ -20,6 +20,7 @@ const sitemapUrls = new Set();
 for (const n of readdirSync(dist).filter((n) => /^sitemap-.*\.xml$/.test(n) && n !== 'sitemap-index.xml')) {
   for (const m of readFileSync(join(dist, n), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) sitemapUrls.add(m[1].replace(SITE, ''));
 }
+const FIXTURES = process.env.SP_DATA === 'fixtures';
 const hard = [];
 const soft = [];
 const existing = new Set(pages.map(urlOf));
@@ -39,7 +40,11 @@ for (const p of pages) {
   for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const href = m[1];
     if (/\.(svg|png|ico|webp|woff2|xml|json|txt|webmanifest|css|js)$/.test(href) || href.startsWith('/_astro/') || href.startsWith('/data/')) continue;
-    if (!existing.has(href.endsWith('/') ? href : `${href}/`)) hard.push(`${url}: broken internal link ${href}`);
+    if (existing.has(href.endsWith('/') ? href : `${href}/`)) continue;
+    // Fixture data has only a handful of products, so data-driven pages (facets, product pages) that editorial content
+    // links to legitimately do not exist there. Real builds stay strict.
+    if (FIXTURES && /^\/komponenty\/[^/]+\/[^/]+\/?$/.test(href)) soft.push(`${url}: link to data-driven page missing in fixtures ${href}`);
+    else hard.push(`${url}: broken internal link ${href}`);
   }
   if (noindex) continue;
   indexable++;

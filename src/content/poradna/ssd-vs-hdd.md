@@ -17,7 +17,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Hard_disk_drive
   - title: "Crucial – čo je SSD"
     url: https://www.crucial.com/articles/about-ssd/what-is-an-ssd
-related: [ssd-nvme-nebo-sata, jak-vybrat-stolni-pocitac]
+related: [ssd-nvme-alebo-sata, ako-vybrat-stolny-pocitac]
 ---
 
 **HDD** (pevný disk) zapisuje dáta na rotujúce magnetické platne, **SSD** do flash pamätí bez pohyblivých častí. Z toho plynie väčšina rozdielov.
@@ -40,4 +40,4 @@ HDD má stále nižšiu cenu za gigabajt a hodí sa na veľké úložiská: zál
 - **Hry:** SSD, moderné hry sa z HDD načítavajú pomaly.
 - **Archív a zálohy:** HDD je lacnejšie úložisko.
 
-Najčastejšia zostava: SSD 1–2 TB na systém a hry, k tomu prípadne HDD na dáta. Medzi typmi SSD (NVMe, SATA) vyberieš podľa článku [SSD: NVMe, alebo SATA](/poradna/ssd-nvme-nebo-sata/).
+Najčastejšia zostava: SSD 1–2 TB na systém a hry, k tomu prípadne HDD na dáta. Medzi typmi SSD (NVMe, SATA) vyberieš podľa článku [SSD: NVMe, alebo SATA](/poradna/ssd-nvme-alebo-sata/).

@@ -4,7 +4,7 @@ title: "Čo je VRAM (grafická pamäť) a koľko jej potrebuješ"
 description: "Čo je VRAM, načo slúži grafická pamäť, čo sa stane, keď nestačí, a prečo majú niektoré grafické karty dve verzie (8 GB a 16 GB) s rovnakým čipom."
 updated: "2026-11-30"
 category: /komponenty/graficke-karty/
-guide: /poradna/kolik-vram-potrebujes/
+guide: /poradna/kolko-vram-potrebujes/
 sources:
   - title: "Wikipedia – Video random-access memory"
     url: https://en.wikipedia.org/wiki/Video_random-access_memory
@@ -22,4 +22,4 @@ sources:
 
 Rovnaký čip môže existovať s rôznou pamäťou (napríklad 8 GB a 16 GB). **Výkon grafického čipu je rovnaký**, rozdiel sa prejaví hlavne v náročných hrách. Preto u nás spájame namerané FPS s kartou len vtedy, keď sedí čip aj veľkosť pamäte.
 
-Viac v článku [Koľko VRAM potrebuješ](/poradna/kolik-vram-potrebujes/) a v [katalógu grafických kariet](/komponenty/graficke-karty/).
+Viac v článku [Koľko VRAM potrebuješ](/poradna/kolko-vram-potrebujes/) a v [katalógu grafických kariet](/komponenty/graficke-karty/).

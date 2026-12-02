@@ -52,10 +52,10 @@ const RULES: Array<{ cat: CategoryKey; key: Facet['key']; gen: Gen; min?: number
   { cat: 'ram', key: 'ramTotalGb', gen: (v) => ({ slug: `${v}-gb`, h1: `Operačné pamäte ${v} GB`, title: `RAM ${v} GB – porovnanie cien`, lead: `Pamäťové sady s celkovou kapacitou ${v} GB.` }) },
   { cat: 'ssd', key: 'capacityGb', gen: (v) => ({ slug: slugify(tb(Number(v))), h1: `SSD disky ${tb(Number(v))}`, title: `SSD ${tb(Number(v))} – porovnanie cien`, lead: `Interné SSD disky s kapacitou ${tb(Number(v))}.` }) },
   { cat: 'psu', key: 'psuW', gen: (v) => ({ slug: `${v}-w`, h1: `Počítačové zdroje ${v} W`, title: `Zdroje ${v} W – porovnanie cien`, lead: `Počítačové zdroje s výkonom ${v} W.` }) },
-  { cat: 'case', key: 'caseFormFactors', gen: (v) => (v === 'ITX' || v === 'mATX' ? { slug: `pro-${slugify(FFN[v]!)}`, h1: `PC skrine pre ${FFN[v]}`, title: `Skrine ${FFN[v]} – porovnanie cien`, lead: `Skrine, pri ktorých výrobca uvádza podporu dosiek ${FFN[v]}.` } : null) },
+  { cat: 'case', key: 'caseFormFactors', gen: (v) => (v === 'ITX' || v === 'mATX' ? { slug: `pre-${slugify(FFN[v]!)}`, h1: `PC skrine pre ${FFN[v]}`, title: `Skrine ${FFN[v]} – porovnanie cien`, lead: `Skrine, pri ktorých výrobca uvádza podporu dosiek ${FFN[v]}.` } : null) },
   { cat: 'monitor', key: 'refreshHz', gen: (v) => (Number(v) >= 100 ? { slug: `${v}-hz`, h1: `Monitory ${v} Hz`, title: `Monitory ${v} Hz – porovnanie cien`, lead: `Monitory s obnovovacou frekvenciou ${v} Hz.` } : null) },
   { cat: 'monitor', key: 'brand', gen: (v) => ({ slug: slugify(v), h1: `Monitory ${brandLabel(v)}`, title: `Monitory ${brandLabel(v)}: porovnanie cien`, lead: `Monitory značky ${brandLabel(v)}: uhlopriečka, rozlíšenie, panel a obnovovacia frekvencia pri každom modeli.` }) },
-  { cat: 'monitor', key: 'screenInch', gen: (v) => ({ slug: `${slugify(v)}-palcu`, h1: `Monitory ${v.replace('.', ',')}"`, title: `Monitory ${v.replace('.', ',')} palcov – ceny`, lead: `Monitory s uhlopriečkou ${v.replace(".", ",")} palcov.` }) },
+  { cat: 'monitor', key: 'screenInch', gen: (v) => ({ slug: `${slugify(v)}-palcov`, h1: `Monitory ${v.replace('.', ',')}"`, title: `Monitory ${v.replace('.', ',')} palcov – ceny`, lead: `Monitory s uhlopriečkou ${v.replace(".", ",")} palcov.` }) },
 ];
 
 const DERIVED: Record<string, (s: Specs) => string[]> = { ssdKind, resClass, hzClass, panelTech };
@@ -81,14 +81,14 @@ const bool = (k: keyof Specs) => (s: Specs) => (s[k] == null ? [] : [String(s[k]
 const has = (k: keyof Specs) => (s: Specs) => (Array.isArray(s[k]) ? (s[k] as unknown[]) : s[k] == null ? [] : [s[k]]);
 const CLASS_PAGES = [
   // monitors: "herní monitor" 2 900, "oled monitor" 2 100, "4k monitor" 1 500, "144hz monitor" 1 000, "240hz" 450, "ultrawide" 350, "qhd" 200
-  cls('monitor', 'hzClass', HZ_144, hzClass, 'herni-144-hz', 'Herné monitory (144 Hz a viac)', 'Herné monitory 144 Hz a viac: porovnanie cien', 'Monitory s obnovovacou frekvenciou aspoň 144 Hz. Plynulý obraz v hrách, ak grafika dá toľko snímok.'),
-  cls('monitor', 'hzClass', HZ_240, hzClass, '240-hz-a-vic', 'Monitory 240 Hz a viac', 'Monitory 240 Hz a viac: porovnanie cien', 'Monitory s obnovovacou frekvenciou 240 Hz a viac pre rýchle strieľačky a esport.'),
+  cls('monitor', 'hzClass', HZ_144, hzClass, 'herne-144-hz', 'Herné monitory (144 Hz a viac)', 'Herné monitory 144 Hz a viac: porovnanie cien', 'Monitory s obnovovacou frekvenciou aspoň 144 Hz. Plynulý obraz v hrách, ak grafika dá toľko snímok.'),
+  cls('monitor', 'hzClass', HZ_240, hzClass, '240-hz-a-viac', 'Monitory 240 Hz a viac', 'Monitory 240 Hz a viac: porovnanie cien', 'Monitory s obnovovacou frekvenciou 240 Hz a viac pre rýchle strieľačky a esport.'),
   cls('monitor', 'panelTech', 'OLED', panelTech, 'oled', 'OLED monitory', 'OLED monitory: porovnanie cien', 'Monitory s panelom OLED, QD-OLED alebo WOLED: dokonalá čierna, vysoký kontrast a rýchla odozva.'),
   cls('monitor', 'resClass', '4K', resClass, '4k', '4K monitory', '4K monitory (3840 × 2160): porovnanie cien', 'Monitory s rozlíšením 3840 × 2160 bodov. Ostrý obraz na prácu aj filmy; na hranie vo 4K potrebuješ silnú grafiku.'),
   cls('monitor', 'resClass', 'QHD', resClass, 'qhd-1440p', 'QHD monitory (1440p)', 'QHD monitory 2560 × 1440: porovnanie cien', 'Monitory s rozlíšením 2560 × 1440 bodov, zlatá stredná cesta pre hranie aj prácu.'),
   cls('monitor', 'resClass', 'Full HD', resClass, 'full-hd', 'Full HD monitory', 'Full HD monitory: porovnanie cien', 'Monitory s rozlíšením 1920 × 1080 (a 1920 × 1200) bodov. Najlacnejšia cesta k vysokým FPS.'),
   cls('monitor', 'resClass', 'Ultrawide', resClass, 'ultrawide', 'Ultrawide monitory', 'Ultrawide monitory (21:9 a 32:9): porovnanie cien', 'Širokouhlé monitory s pomerom strán 21:9 a 32:9, napríklad 3440 × 1440 bodov.'),
-  cls('monitor', 'curved', 'true', bool('curved'), 'prohnute', 'Zakrivené monitory', 'Zakrivené monitory: porovnanie cien', 'Monitory so zakriveným panelom, ktoré výrobca uvádza ako zakrivené.'),
+  cls('monitor', 'curved', 'true', bool('curved'), 'zakrivene', 'Zakrivené monitory', 'Zakrivené monitory: porovnanie cien', 'Monitory so zakriveným panelom, ktoré výrobca uvádza ako zakrivené.'),
   // SSD: "nvme ssd" 700+600, "m2 ssd" 600+450+400, "sata ssd" 450
   cls('ssd', 'ssdKind', 'NVMe', ssdKind, 'nvme', 'SSD disky NVMe', 'NVMe SSD: porovnanie cien rýchlych diskov', 'SSD disky s rozhraním NVMe (PCIe). Niekoľkonásobne rýchlejšie ako SATA, do slotu M.2 na doske.'),
   cls('ssd', 'ssdKind', 'M.2', ssdKind, 'm-2', 'SSD disky M.2', 'M.2 SSD: porovnanie cien', 'SSD disky vo formáte M.2, ktoré sa zacvaknú priamo do dosky. Väčšina je NVMe, niektoré M.2 SATA.'),
@@ -96,18 +96,18 @@ const CLASS_PAGES = [
   cls('ssd', 'ssdKind', 'PCIe 5.0', ssdKind, 'pcie-5-0', 'SSD disky PCIe 5.0', 'PCIe 5.0 SSD: porovnanie cien', 'Najrýchlejšie NVMe disky PCIe 5.0. Plnú rýchlosť dajú len v doske so slotom M.2 PCIe 5.0.'),
   cls('ssd', 'ssdKind', 'PCIe 4.0', ssdKind, 'pcie-4-0', 'SSD disky PCIe 4.0', 'PCIe 4.0 SSD: porovnanie cien', 'NVMe disky PCIe 4.0, dnes najbežnejšia voľba do herného PC.'),
   // gaming peripherals ("herní myš" 3 800, "herní sluchátka" 3 400, "herní klávesnice" 3 300): only products the shop names „herní“
-  cls('mouse', 'gaming', 'true', bool('gaming'), 'herni', 'Herné myši', 'Herné myši: porovnanie cien', 'Myši, ktoré obchod sám označuje ako herné: vyššia citlivosť senzora, rýchlejšia odozva a viac tlačidiel.'),
-  cls('keyboard', 'gaming', 'true', bool('gaming'), 'herni', 'Herné klávesnice', 'Herné klávesnice: porovnanie cien', 'Klávesnice, ktoré obchod označuje ako herné, mechanické aj membránové, často s podsvietením.'),
-  cls('headset', 'gaming', 'true', bool('gaming'), 'herni', 'Herné slúchadlá', 'Herné slúchadlá a headsety: porovnanie cien', 'Slúchadlá s mikrofónom, ktoré obchod označuje ako herné, pre PC aj konzoly.'),
+  cls('mouse', 'gaming', 'true', bool('gaming'), 'herne', 'Herné myši', 'Herné myši: porovnanie cien', 'Myši, ktoré obchod sám označuje ako herné: vyššia citlivosť senzora, rýchlejšia odozva a viac tlačidiel.'),
+  cls('keyboard', 'gaming', 'true', bool('gaming'), 'herne', 'Herné klávesnice', 'Herné klávesnice: porovnanie cien', 'Klávesnice, ktoré obchod označuje ako herné, mechanické aj membránové, často s podsvietením.'),
+  cls('headset', 'gaming', 'true', bool('gaming'), 'herne', 'Herné slúchadlá', 'Herné slúchadlá a headsety: porovnanie cien', 'Slúchadlá s mikrofónom, ktoré obchod označuje ako herné, pre PC aj konzoly.'),
   // peripherals: "bezdrátová myš" 2 700, "mechanická klávesnice" 1 400, "bezdrátová klávesnice" 1 300
-  cls('mouse', 'wireless', 'true', bool('wireless'), 'bezdratove', 'Bezdrôtové myši', 'Bezdrôtové myši k PC: porovnanie cien', 'Myši s bezdrôtovým pripojením (2,4 GHz prijímač alebo Bluetooth), ako ich uvádza obchod.'),
-  cls('keyboard', 'wireless', 'true', bool('wireless'), 'bezdratove', 'Bezdrôtové klávesnice', 'Bezdrôtové klávesnice k PC: porovnanie cien', 'Klávesnice s bezdrôtovým pripojením (2,4 GHz prijímač alebo Bluetooth).'),
+  cls('mouse', 'wireless', 'true', bool('wireless'), 'bezdrotove', 'Bezdrôtové myši', 'Bezdrôtové myši k PC: porovnanie cien', 'Myši s bezdrôtovým pripojením (2,4 GHz prijímač alebo Bluetooth), ako ich uvádza obchod.'),
+  cls('keyboard', 'wireless', 'true', bool('wireless'), 'bezdrotove', 'Bezdrôtové klávesnice', 'Bezdrôtové klávesnice k PC: porovnanie cien', 'Klávesnice s bezdrôtovým pripojením (2,4 GHz prijímač alebo Bluetooth).'),
   cls('keyboard', 'kbType', 'Mechanické', has('kbType'), 'mechanicke', 'Mechanické klávesnice', 'Mechanické klávesnice: porovnanie cien', 'Klávesnice s mechanickými spínačmi: jasná odozva, dlhá životnosť a často vymeniteľné spínače.'),
   cls('keyboard', 'kbType', 'Magnetická', has('kbType'), 'magneticke', 'Magnetické klávesnice', 'Magnetické klávesnice (Hall effect): porovnanie cien', 'Klávesnice s magnetickými spínačmi, pri ktorých ide nastaviť bod spínania.'),
   cls('keyboard', 'kbSize', 'TKL (80%)', has('kbSize'), 'tkl', 'TKL klávesnice (bez numerickej časti)', 'TKL klávesnice: porovnanie cien', 'Klávesnice vo formáte TKL (80 %) bez numerickej časti. Viac miesta pre myš.'),
-  cls('headset', 'wireless', 'true', bool('wireless'), 'bezdratove', 'Bezdrôtové slúchadlá k PC', 'Bezdrôtové slúchadlá a headsety k PC: porovnanie cien', 'Headsety s bezdrôtovým pripojením (2,4 GHz alebo Bluetooth) a mikrofónom.'),
-  cls('headset', 'platforms', 'PlayStation', has('platforms'), 'pro-playstation', 'Headsety pre PlayStation', 'Headsety pre PS5 a PlayStation: porovnanie cien', 'Headsety, pri ktorých obchod uvádza podporu PlayStationu.'),
-  cls('headset', 'platforms', 'Xbox', has('platforms'), 'pro-xbox', 'Headsety pre Xbox', 'Headsety pre Xbox: porovnanie cien', 'Headsety, pri ktorých obchod uvádza podporu konzoly Xbox.'),
+  cls('headset', 'wireless', 'true', bool('wireless'), 'bezdrotove', 'Bezdrôtové slúchadlá k PC', 'Bezdrôtové slúchadlá a headsety k PC: porovnanie cien', 'Headsety s bezdrôtovým pripojením (2,4 GHz alebo Bluetooth) a mikrofónom.'),
+  cls('headset', 'platforms', 'PlayStation', has('platforms'), 'pre-playstation', 'Headsety pre PlayStation', 'Headsety pre PS5 a PlayStation: porovnanie cien', 'Headsety, pri ktorých obchod uvádza podporu PlayStationu.'),
+  cls('headset', 'platforms', 'Xbox', has('platforms'), 'pre-xbox', 'Headsety pre Xbox', 'Headsety pre Xbox: porovnanie cien', 'Headsety, pri ktorých obchod uvádza podporu konzoly Xbox.'),
 ];
 
 /** Two-attribute pages only where people search the combination (Ahrefs CZ 29. 11. 2026: „ddr5 32gb“ 1 700/měs.,

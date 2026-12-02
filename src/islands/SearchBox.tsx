@@ -41,7 +41,7 @@ export default function SearchBox({ big = false, placeholder }: { big?: boolean;
   return (
     <div ref={box} class="relative" onFocusOut={(e) => !box.current?.contains(e.relatedTarget as Node) && setOpen(false)}>
       <label class="relative block">
-        <span class="sr-only">Hledat komponentu</span>
+        <span class="sr-only">Hľadať komponent</span>
         {!big && (
           <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">
             <I n="search" size={16} />
@@ -77,7 +77,7 @@ export default function SearchBox({ big = false, placeholder }: { big?: boolean;
           <button
             type="button"
             class="absolute right-1.5 top-1/2 grid h-9 w-12 -translate-y-1/2 place-items-center rounded-full border-2 border-frame bg-sun text-[#14181f] transition-transform hover:-rotate-6"
-            aria-label="Hledat"
+            aria-label="Hľadať"
             onClick={() => (hits[0] ? go(hits[0]) : void run(q))}
           >
             <I n="search" size={18} />

@@ -63,7 +63,7 @@ describe('cpu hub', () => {
     prod('n1', 'cpu', { socket: 'AM5', cores: 6 }, 500000),
     prod('n2', 'cpu', { socket: 'AM4', cores: 8 }, 600000),
   ];
-  const h = cpuHub(cpu, all, [{ name: 'Herný PC do 1 500 €', slug: 'herni-pc-do-40000', cpuId: cpu.id }]);
+  const h = cpuHub(cpu, all, [{ name: 'Herný PC do 1 500 €', slug: 'herne-pc-do-1600-eur', cpuId: cpu.id }]);
   it('boards on the same socket only, cheapest first', () => {
     expect(h.boards.count).toBe(2);
     expect(h.boards.low?.id).toBe('b2');

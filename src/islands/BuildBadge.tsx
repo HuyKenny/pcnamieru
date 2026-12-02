@@ -39,12 +39,12 @@ export default function BuildBadge() {
   const n = items.reduce((a, i) => a + i.qty, 0);
   return (
     <div class="flex items-center gap-1.5">
-      <a href="/porovnani/" class="relative hidden h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-ink-2 no-underline hover:bg-bg-3 sm:flex" title="Porovnanie">
+      <a href="/porovnanie/" class="relative hidden h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-ink-2 no-underline hover:bg-bg-3 sm:flex" title="Porovnanie">
         <I n="scale" size={20} />
         <span class="hidden lg:inline">Porovnať</span>
         {cmp > 0 && <span class="absolute -right-0.5 top-0.5 grid h-[19px] min-w-[19px] place-items-center rounded-full border-[1.5px] border-frame bg-sun px-1 text-[11px] font-extrabold text-[#14181f]" key={cmp}>{cmp}</span>}
       </a>
-      <a href={n ? '/konfigurator/#krok-souhrn' : '/konfigurator/'} class="btn relative !min-h-11 !gap-2 !bg-ink !px-3.5 !text-bg sm:!pr-4" title="Moja zostava">
+      <a href={n ? '/konfigurator/#krok-suhrn' : '/konfigurator/'} class="btn relative !min-h-11 !gap-2 !bg-ink !px-3.5 !text-bg sm:!pr-4" title="Moja zostava">
         <I n="cpu" size={20} />
         <span class="hidden text-left leading-tight sm:block">
           <span class="block text-[11px] font-semibold opacity-75">Moja zostava</span>

@@ -4,7 +4,7 @@ title: "Čo je DLSS a ako funguje (aj FSR)"
 description: "Čo je DLSS od NVIDIA a FSR od AMD: upscaling, ktorý z nižšieho rozlíšenia robí ostrý obraz a viac FPS, aj generovanie snímok. Rozdiely a režimy Quality a Performance."
 updated: "2026-11-30"
 category: /komponenty/graficke-karty/
-guide: /poradna/dlss-fsr-a-generovani-snimku/
+guide: /poradna/dlss-fsr-a-generovanie-snimok/
 sources:
   - title: "NVIDIA – technológia DLSS"
     url: https://www.nvidia.com/en-us/geforce/technologies/dlss/
@@ -23,4 +23,4 @@ sources:
 
 Upscalery majú režimy **Quality**, **Balanced** a **Performance**. Čím výkonnejší režim, tým nižšie vnútorné rozlíšenie a mäkší obraz. FPS s generovaním snímok sa nedajú poctivo porovnávať s FPS bez neho.
 
-Podrobnosti v článku [DLSS, FSR a generovanie snímok](/poradna/dlss-fsr-a-generovani-snimku/). Grafiky nájdeš v [katalógu](/komponenty/graficke-karty/).
+Podrobnosti v článku [DLSS, FSR a generovanie snímok](/poradna/dlss-fsr-a-generovanie-snimok/). Grafiky nájdeš v [katalógu](/komponenty/graficke-karty/).

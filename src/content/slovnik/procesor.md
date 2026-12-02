@@ -4,7 +4,7 @@ title: "Čo je procesor (CPU) a na čo slúži"
 description: "Čo je procesor (CPU), čo robí v počítači, čo znamenajú jadrá, vlákna, takt a pätica a podľa čoho procesor vybrať. Zrozumiteľne a s odkazmi."
 updated: "2026-11-29"
 category: /komponenty/procesory/
-guide: /poradna/jak-vybrat-procesor/
+guide: /poradna/ako-vybrat-procesor/
 sources:
   - title: "AMD – procesory Ryzen"
     url: https://www.amd.com/en/products/processors/desktops/ryzen.html

@@ -3,7 +3,7 @@ term: "PCIe"
 title: "Čo je PCIe (PCI Express): sloty, verzie a rýchlosť"
 description: "Čo je PCIe, ako sa líšia sloty x1, x4 a x16, čo znamenajú verzie PCIe 3.0, 4.0 a 5.0 a kam sa zapája grafická karta a SSD disk."
 updated: "2026-11-30"
-category: /komponenty/zakladni-desky/
+category: /komponenty/zakladne-dosky/
 guide: /poradna/m2-ssd-formaty-sloty-a-pcie/
 sources:
   - title: "Wikipedia – PCI Express"
@@ -20,4 +20,4 @@ Rýchlosť závisí od počtu **liniek** (x1, x4, x8, x16). Grafická karta sa z
 
 Každá nová verzia (3.0, 4.0, 5.0) zhruba **zdvojnásobí** prenosovú rýchlosť na jednu linku. Zariadenie aj doska sa vždy dohodnú na spoločnej verzii, nová karta v staršej doske pobeží, len pomalšie. Pri SSD to znamená, že rýchly disk PCIe 4.0 v doske s PCIe 3.0 nevyužije plný výkon.
 
-Viac v článku [M.2 SSD: formáty, sloty a PCIe](/poradna/m2-ssd-formaty-sloty-a-pcie/). Dosky nájdeš v [katalógu](/komponenty/zakladni-desky/).
+Viac v článku [M.2 SSD: formáty, sloty a PCIe](/poradna/m2-ssd-formaty-sloty-a-pcie/). Dosky nájdeš v [katalógu](/komponenty/zakladne-dosky/).

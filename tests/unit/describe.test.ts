@@ -8,7 +8,7 @@ const base = (cat: Product['cat'], name: string, specs: Product['specs'], params
 
 suite('product description from specs', () => {
   it('cpu: only stated values, correct Slovak plurals', () => {
-    const t = describe(base('cpu', 'Ukázkový procesor', { socket: 'AM5', cores: 6, threads: 12, tdpW: 65, igpu: false, memoryTypes: ['DDR5'], coolerIncluded: false })).join(' ');
+    const t = describe(base('cpu', 'Ukážkový procesor', { socket: 'AM5', cores: 6, threads: 12, tdpW: 65, igpu: false, memoryTypes: ['DDR5'], coolerIncluded: false })).join(' ');
     expect(t).toContain('pre päticu AM5 s 6 jadrami a 12 vláknami a TDP 65 W.');
     expect(t).toContain('potrebuje samostatnú grafickú kartu');
     expect(t).toContain('Chladič nie je v balení');

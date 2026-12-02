@@ -348,7 +348,7 @@ export default function CategoryBrowser({ cat, preset }: { cat: CategoryKey; pre
         {msg && (
           <p class="flex items-center gap-3 rounded-full border-2 border-frame bg-sun px-4 py-2 text-[14px] font-bold text-[#14181f] shadow-[var(--sh)]">
             <span class="line-clamp-1 max-w-[60vw]">{msg}</span>
-            <a class="font-bold underline" href={msg.startsWith('Pridané do porovnania') ? '/porovnani/' : '/konfigurator/'}>
+            <a class="font-bold underline" href={msg.startsWith('Pridané do porovnania') ? '/porovnanie/' : '/konfigurator/'}>
               Otvoriť
             </a>
           </p>

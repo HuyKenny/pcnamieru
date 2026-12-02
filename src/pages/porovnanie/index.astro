@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import CompareView from '@/islands/CompareView';
+---
+
+<Base title="Porovnanie komponentov" description="Porovnaj až štyri komponenty rovnakej kategórie: ceny, dostupnosť a technické parametre vedľa seba so zvýraznenými rozdielmi.">
+  <div class="wrap pt-5">
+    <Breadcrumbs items={[{ name: 'Porovnanie', href: '/porovnanie/' }]} />
+    <h1 class="mt-4 text-[28px] font-semibold">Porovnanie komponentov</h1>
+    <p class="mt-1 mb-6 text-ink-2">Až štyri produkty rovnakej kategórie vedľa seba. Výber sa ukladá len vo tvojom prehliadači.</p>
+    <div class="min-h-[60svh]"><CompareView client:load /></div>
+  </div>
+</Base>

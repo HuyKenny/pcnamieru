@@ -43,7 +43,7 @@ const gtmBoot = gtm
     `if(document.prerendering)document.addEventListener("prerenderingchange",go,{once:true});else go()})();`
   : '';
 const speculation = JSON.stringify({
-  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/konfigurator/*', '/porovnani/*', '/go/*'] } }] }, eagerness: 'moderate' }],
+  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/konfigurator/*', '/porovnanie/*', '/go/*'] } }] }, eagerness: 'moderate' }],
 });
 // Astro hashes only the scripts it processes: is:inline ones need their hash added by hand, or the CSP blocks them.
 const sha = (code: string) => `sha256-${createHash('sha256').update(code).digest('base64')}` as const;

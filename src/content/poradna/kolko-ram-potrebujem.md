@@ -1,0 +1,46 @@
+---
+title: "Koľko RAM potrebujem do počítača"
+description: "Odporúčaná kapacita operačnej pamäte podľa použitia, prečo kupovať dva moduly a na čo si dať pozor pri doske."
+published: "2026-11-28"
+updated: "2026-11-28"
+image:
+  src: /images/poradna/kolko-ram-potrebujem-1200.webp
+  alt: "Kopa modulov operačnej pamäte"
+  author: "Konstantinos Kanavouras"
+  authorUrl: https://www.pexels.com/@konstantinos-kanavouras-183272527
+  source: Pexels
+  pageUrl: https://www.pexels.com/photo/stack-of-used-ram-modules-and-memory-chips-40933989/
+sources:
+  - title: "Microsoft – systémové požiadavky Windows 11"
+    url: https://www.microsoft.com/en-us/windows/windows-11-specifications
+  - title: "JEDEC – štandardy pamätí DDR4 a DDR5"
+    url: https://www.jedec.org/
+related: [ddr4-vs-ddr5, ako-zostavit-pocitac]
+---
+
+Operačná pamäť (RAM) drží dáta programov, ktoré práve bežia. Keď dôjde, systém odkladá dáta na disk a počítač sa spomalí.
+
+## Minimum a prax
+
+Windows 11 podľa Microsoftu vyžadujú aspoň **4 GB** RAM. To je ale minimum na spustenie systému, nie na pohodlnú prácu. Naše odporúčanie pre novú zostavu:
+
+| Použitie | Odporúčaná kapacita |
+| --- | --- |
+| Kancelária, štúdium, prehliadač | 16 GB |
+| Hranie | 16–32 GB |
+| Programovanie, virtuálne stroje | 32 GB a viac |
+| Strih videa, 3D | 32–64 GB |
+
+Odporúčanie vychádza z bežných nárokov súčasných programov; konkrétny softvér môže potrebovať viac. Rovnaké hodnoty používa náš pravidlový [návrh zostavy](/zostavy/#wiz-h).
+
+## Dva moduly namiesto jedného
+
+Stolové procesory majú dvojkanálový radič pamätí. S **dvoma rovnakými modulmi** (napr. 2 × 16 GB) využiješ oba kanály. Najistejšie je kúpiť sadu (kit) dvoch modulov — moduly sú otestované spolu.
+
+## Čo skontrolovať pri doske
+
+- **Typ pamäte** — DDR4, alebo DDR5 (pozri [DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/)).
+- **Počet slotov** — dosky Mini-ITX majú zvyčajne dva, väčšie štyri.
+- **Maximálnu kapacitu** — uvádza ju výrobca dosky.
+
+Ak plánuješ pamäť neskôr rozšíriť, zvoľ dosku so štyrmi slotmi a zatiaľ obsaď dva.

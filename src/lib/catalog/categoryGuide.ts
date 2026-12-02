@@ -21,7 +21,7 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Integrovaná grafika a chladič', p: 'Intel s písmenom F (napr. 14400F) a AMD Ryzen 5000 bez písmena G nemajú integrovanú grafiku, zostava potom potrebuje grafickú kartu. Chladič v balení majú len niektoré modely; TDP napovie, aké výkonné chladenie je potrebné.' },
     ],
     links: [
-      { href: '/poradna/jak-vybrat-procesor/', label: 'Ako vybrať procesor' },
+      { href: '/poradna/ako-vybrat-procesor/', label: 'Ako vybrať procesor' },
       { href: '/poradna/je-ryzen-5-5600-stale-dobra-volba/', label: 'Ryzen 5 5600: AM4, alebo AM5?' },
       { href: '/poradna/ddr4-vs-ddr5/', label: 'DDR4, alebo DDR5?' },
     ],
@@ -34,13 +34,13 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Rozmery a napájanie', p: 'Porovnaj dĺžku karty s maximálnou dĺžkou grafiky, ktorú uvádza výrobca skrine. Výkonné karty potrebujú prídavné napájanie (8pin alebo 16pin 12V-2x6) a zdroj s výkonom, ktorý odporúča výrobca čipu.' },
     ],
     links: [
-      { href: '/nejlepsi-graficke-karty/', label: 'Rebríček: cena za FPS' },
-      { href: '/poradna/jak-vybrat-grafickou-kartu/', label: 'Ako vybrať grafickú kartu' },
-      { href: '/poradna/kolik-vram-potrebujes/', label: 'Koľko VRAM potrebuješ' },
-      { href: '/poradna/dlss-fsr-a-generovani-snimku/', label: 'DLSS, FSR a generovanie snímok' },
-      { href: '/poradna/rtx-4060-vyplati-se-dnes/', label: 'RTX 4060: oplatí sa dnes?' },
+      { href: '/najlepsie-graficke-karty/', label: 'Rebríček: cena za FPS' },
+      { href: '/poradna/ako-vybrat-graficku-kartu/', label: 'Ako vybrať grafickú kartu' },
+      { href: '/poradna/kolko-vram-potrebujes/', label: 'Koľko VRAM potrebuješ' },
+      { href: '/poradna/dlss-fsr-a-generovanie-snimok/', label: 'DLSS, FSR a generovanie snímok' },
+      { href: '/poradna/rtx-4060-oplati-sa-dnes/', label: 'RTX 4060: oplatí sa dnes?' },
       { href: '/metodika-fps/', label: 'Nameraný počet FPS v hrách' },
-      { href: '/nastroje/kalkulacka-zdroje/', label: 'Kalkulačka zdroja' },
+      { href: '/nastroje/kalkulacka-zdroja/', label: 'Kalkulačka zdroja' },
     ],
   },
   motherboard: {
@@ -51,7 +51,7 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Pamäte, disky a pripojenie', p: 'Doska podporuje buď DDR4, alebo DDR5. Sleduj počet slotov M.2 pre NVMe disky, porty SATA, Wi-Fi a zadné konektory. Pre najnovšie procesory môže byť nutná aktualizácia BIOSu; zoznam podporovaných procesorov zverejňuje výrobca dosky.' },
     ],
     links: [
-      { href: '/poradna/jak-vybrat-zakladni-desku/', label: 'Ako vybrať základnú dosku' },
+      { href: '/poradna/ako-vybrat-zakladnu-dosku/', label: 'Ako vybrať základnú dosku' },
       { href: '/poradna/ddr4-vs-ddr5/', label: 'DDR4, alebo DDR5?' },
     ],
   },
@@ -63,7 +63,7 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Rýchlosť a profily', p: 'Rýchlosť (MT/s) a časovanie (CL) sa zapnú profilom XMP alebo EXPO v BIOSe; bez neho pamäť beží na základnej rýchlosti. Over, akú rýchlosť podporuje doska aj procesor.' },
     ],
     links: [
-      { href: '/poradna/kolik-ram-potrebuji/', label: 'Koľko RAM potrebujem' },
+      { href: '/poradna/kolko-ram-potrebujem/', label: 'Koľko RAM potrebujem' },
       { href: '/poradna/ddr4-vs-ddr5/', label: 'DDR4, alebo DDR5?' },
     ],
   },
@@ -75,7 +75,7 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Kapacita a slot', p: 'Pre systém a pár hier je rozumný základ 1 TB, na väčšiu hernú knižnicu 2 TB. Over, že doska má voľný slot M.2 a podporuje dĺžku disku (najčastejšie 2280).' },
     ],
     links: [
-      { href: '/poradna/ssd-nvme-nebo-sata/', label: 'SSD: NVMe, alebo SATA?' },
+      { href: '/poradna/ssd-nvme-alebo-sata/', label: 'SSD: NVMe, alebo SATA?' },
       { href: '/poradna/m2-ssd-formaty-sloty-a-pcie/', label: 'M.2 SSD: formáty a sloty' },
       { href: '/komponenty/ssd-disky/nvme/', label: 'NVMe SSD' },
       { href: '/komponenty/ssd-disky/m-2/', label: 'M.2 SSD' },
@@ -90,8 +90,8 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Účinnosť, modularita, formát', p: 'Certifikácia 80 PLUS (Bronze, Gold, Platinum) udáva účinnosť. Modulárna kabeláž uľahčí stavbu. Väčšina skríň berie zdroj ATX, malé skrine SFX.' },
     ],
     links: [
-      { href: '/poradna/jak-vybrat-zdroj/', label: 'Ako vybrať zdroj' },
-      { href: '/nastroje/kalkulacka-zdroje/', label: 'Kalkulačka zdroja' },
+      { href: '/poradna/ako-vybrat-zdroj/', label: 'Ako vybrať zdroj' },
+      { href: '/nastroje/kalkulacka-zdroja/', label: 'Kalkulačka zdroja' },
     ],
   },
   case: {
@@ -101,7 +101,7 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Dĺžka grafiky a výška chladiča', p: 'Výrobca skrine uvádza maximálnu dĺžku grafickej karty a výšku chladiča procesora. Výkonné grafiky často merajú cez 300 mm a veľké vežové chladiče cez 155 mm.' },
       { h: 'Chladenie a výbava', p: 'Sleduj počet ventilátorov v balení, miesto pre radiátory vodného chladenia, prachové filtre a konektory na prednom paneli (USB-C).' },
     ],
-    links: [{ href: '/poradna/jak-vybrat-pc-skrin/', label: 'Ako vybrať PC skriňu' }],
+    links: [{ href: '/poradna/ako-vybrat-pc-skrinu/', label: 'Ako vybrať PC skriňu' }],
   },
   cooler: {
     title: 'Ako vybrať chladič procesora',
@@ -111,8 +111,8 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Výška a skriňa', p: 'Veľké vežové chladiče bývajú okolo 150 – 170 mm; porovnaj výšku s maximom, ktoré uvádza výrobca skrine, a stráž aj vysoké moduly pamätí.' },
     ],
     links: [
-      { href: '/poradna/teplovodiva-pasta-a-chlazeni/', label: 'Teplovodivá pasta a chladenie' },
-      { href: '/poradna/vzduchovy-chladic-nebo-aio/', label: 'Vzduch, alebo AIO?' },
+      { href: '/poradna/teplovodiva-pasta-a-chladenie/', label: 'Teplovodivá pasta a chladenie' },
+      { href: '/poradna/vzduchovy-chladic-alebo-aio/', label: 'Vzduch, alebo AIO?' },
     ],
   },
   aio: {
@@ -122,8 +122,8 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Pätica a výbava', p: 'Over podporu pätice procesora a dĺžku hadíc. Uzavreté AIO chladenie sa neplní ani neudržiava.' },
     ],
     links: [
-      { href: '/poradna/teplovodiva-pasta-a-chlazeni/', label: 'Teplovodivá pasta a chladenie' },
-      { href: '/poradna/vzduchovy-chladic-nebo-aio/', label: 'Vzduch, alebo AIO?' },
+      { href: '/poradna/teplovodiva-pasta-a-chladenie/', label: 'Teplovodivá pasta a chladenie' },
+      { href: '/poradna/vzduchovy-chladic-alebo-aio/', label: 'Vzduch, alebo AIO?' },
     ],
   },
   monitor: {
@@ -133,11 +133,11 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Obnovovacia frekvencia a panel', p: 'Na hranie sa hodí 144 Hz a viac. Panel IPS má verné farby, VA vyšší kontrast, OLED najrýchlejšiu odozvu a dokonalú čiernu.' },
     ],
     links: [
-      { href: '/komponenty/monitory/herni-144-hz/', label: 'Herné monitory 144 Hz+' },
+      { href: '/komponenty/monitory/herne-144-hz/', label: 'Herné monitory 144 Hz+' },
       { href: '/komponenty/monitory/oled/', label: 'OLED monitory' },
       { href: '/komponenty/monitory/qhd-1440p/', label: 'QHD monitory' },
       { href: '/komponenty/monitory/4k/', label: '4K monitory' },
-      { href: '/nejlepsi-graficke-karty/', label: 'Grafika k monitoru: cena za FPS' },
+      { href: '/najlepsie-graficke-karty/', label: 'Grafika k monitoru: cena za FPS' },
     ],
   },
   keyboard: {
@@ -148,9 +148,9 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Pripojenie a rozloženie', p: 'Bezdrôtové klávesnice používajú prijímač 2,4 GHz alebo Bluetooth, na hranie je rýchlejší prijímač. Skontroluj aj rozloženie klávesov (SK, US) a tvar klávesu Enter.' },
     ],
     links: [
-      { href: '/komponenty/klavesnice/herni/', label: 'Herné klávesnice' },
+      { href: '/komponenty/klavesnice/herne/', label: 'Herné klávesnice' },
       { href: '/komponenty/klavesnice/mechanicke/', label: 'Mechanické klávesnice' },
-      { href: '/komponenty/klavesnice/bezdratove/', label: 'Bezdrôtové klávesnice' },
+      { href: '/komponenty/klavesnice/bezdrotove/', label: 'Bezdrôtové klávesnice' },
       { href: '/komponenty/klavesnice/tkl/', label: 'TKL klávesnice' },
     ],
   },
@@ -161,8 +161,8 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Hmotnosť a tvar', p: 'Ľahké myši (pod 70 g) sa hodia na rýchle strieľačky. Tvar a úchop (dlaň, prsty, pazúr) sú otázka ruky, preto obchody uvádzajú rozmery a hmotnosť.' },
     ],
     links: [
-      { href: '/komponenty/mysi/herni/', label: 'Herné myši' },
-      { href: '/komponenty/mysi/bezdratove/', label: 'Bezdrôtové myši' },
+      { href: '/komponenty/mysi/herne/', label: 'Herné myši' },
+      { href: '/komponenty/mysi/bezdrotove/', label: 'Bezdrôtové myši' },
     ],
   },
   headset: {
@@ -172,9 +172,9 @@ export const CATEGORY_GUIDE: Partial<Record<CategoryKey, CategoryGuide>> = {
       { h: 'Konzoly', p: 'Nie každý bezdrôtový headset funguje s PlayStationom alebo Xboxom; obchod pri každom uvádza, pre ktoré platformy je.' },
     ],
     links: [
-      { href: '/komponenty/headsety/herni/', label: 'Herné slúchadlá' },
-      { href: '/komponenty/headsety/bezdratove/', label: 'Bezdrôtové slúchadlá' },
-      { href: '/komponenty/headsety/pro-playstation/', label: 'Headsety pre PlayStation' },
+      { href: '/komponenty/sluchadla/herne/', label: 'Herné slúchadlá' },
+      { href: '/komponenty/sluchadla/bezdrotove/', label: 'Bezdrôtové slúchadlá' },
+      { href: '/komponenty/sluchadla/pre-playstation/', label: 'Headsety pre PlayStation' },
     ],
   },
 };

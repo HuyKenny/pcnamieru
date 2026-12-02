@@ -26,7 +26,7 @@ export const PREBUILT_PAGES: PrebuiltPage[] = [
     match: (r) => !r.r,
   },
   {
-    slug: 'herni',
+    slug: 'herne',
     h1: 'Hotové herné PC',
     title: 'Hotové herné PC: porovnanie cien, grafika a zloženie',
     lead: 'Stolné počítače so samostatnou hernou grafikou (GeForce RTX, Radeon RX). Pri každom vidíš, za koľko dnes poskladáš zostavu s rovnakou grafikou.',
@@ -47,14 +47,14 @@ export const PREBUILT_PAGES: PrebuiltPage[] = [
     match: (r) => !r.r && !r.gpu,
   },
   {
-    slug: 'do-20000',
+    slug: 'do-800-eur',
     h1: 'Lacné počítače do 800 €',
     title: 'Lacné počítače do 800 €: hotové stolné PC',
     lead: 'Hotové stolné počítače s cenou do 800 € z dnešnej ponuky obchodov.',
     match: (r) => !r.r && r.p <= 80_000,
   },
   {
-    slug: 'pracovni-stanice',
+    slug: 'pracovne-stanice',
     h1: 'Pracovné stanice',
     title: 'Pracovné stanice s profesionálnou grafikou: ceny',
     lead: 'Stolné počítače s profesionálnou grafikou NVIDIA RTX (A400, Ada, PRO) na CAD, 3D a výpočty.',
@@ -69,7 +69,7 @@ export const PREBUILT_PAGES: PrebuiltPage[] = [
     match: (r) => !!r.r,
   },
   {
-    slug: 'repasovane-herni',
+    slug: 'repasovane-herne',
     h1: 'Repasované herné PC',
     title: 'Repasované herné PC so samostatnou grafikou: ceny',
     lead: 'Repasované stolné počítače, v ktorých je podľa obchodu samostatná herná grafika (GeForce RTX, Radeon RX). Pri každom vidíš, koľko stojí samotná grafika.',

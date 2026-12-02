@@ -4,7 +4,7 @@ title: "Čo je GPU (grafická karta) a čo robí"
 description: "Čo je GPU a grafická karta, rozdiel medzi integrovanou a dedikovanou grafikou, čo znamená VRAM a podľa čoho grafiku vybrať na hry, video aj AI."
 updated: "2026-11-29"
 category: /komponenty/graficke-karty/
-guide: /poradna/jak-vybrat-grafickou-kartu/
+guide: /poradna/ako-vybrat-graficku-kartu/
 sources:
   - title: "Wikipedia – Graphics processing unit"
     url: https://en.wikipedia.org/wiki/Graphics_processing_unit
@@ -25,4 +25,4 @@ sources:
 - **Príkon a konektory:** koľko wattov karta berie a aký konektor potrebuje (8pin, 16pin 12V-2x6).
 - **Dĺžka:** musí sa zmestiť do skrine.
 
-Koľko FPS ktorý čip dáva, ukazuje [rebríček grafík podľa ceny za FPS](/nejlepsi-graficke-karty/).
+Koľko FPS ktorý čip dáva, ukazuje [rebríček grafík podľa ceny za FPS](/najlepsie-graficke-karty/).

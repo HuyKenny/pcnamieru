@@ -3,6 +3,7 @@
 // and the compatibility engine reports UNKNOWN for it.
 import type { CategoryKey } from './categories';
 import type { Specs } from '@/types/catalog';
+import { skValue } from './sk-values';
 
 export type Params = Record<string, string>; // lower-cased param name -> value
 
@@ -125,7 +126,9 @@ function radiatorFromTitle(t: string): number | undefined {
 export function extractSpecs(cat: CategoryKey, p: Params, title: string): Specs {
   const s: Specs = {};
   const set = <K extends keyof Specs>(k: K, v: Specs[K] | undefined) => {
-    if (v !== undefined && !(Array.isArray(v) && v.length === 0)) s[k] = v;
+    if (v === undefined || (Array.isArray(v) && v.length === 0)) return;
+    // feed values mix Czech and Slovak wording: one canonical Slovak spelling for specs, filters and facets
+    s[k] = (typeof v === 'string' ? skValue(v) : Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? skValue(x) : x)) : v) as Specs[K];
   };
   switch (cat) {
     case 'cpu': {

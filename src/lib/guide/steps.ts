@@ -26,7 +26,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Chladič v balení — keď chýba, pridáš ho v kroku Chladič.',
     ],
     tip: 'Na hranie zvyčajne stačí šesť až osem jadier. Ušetrené peniaze daj do grafiky, tá robí FPS.',
-    article: { href: '/poradna/jak-vybrat-procesor/', label: 'Ako vybrať procesor' },
+    article: { href: '/poradna/ako-vybrat-procesor/', label: 'Ako vybrať procesor' },
   },
   {
     slot: 'motherboard',
@@ -40,7 +40,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Wi-Fi a počet slotov M.2, ak ich potrebuješ.',
     ],
     tip: 'Novší procesor na staršej doske môže chcieť aktualizáciu BIOSu. Upozorníme ťa skôr, než to zistíš čiernou obrazovkou.',
-    article: { href: '/poradna/jak-vybrat-zakladni-desku/', label: 'Ako vybrať základnú dosku' },
+    article: { href: '/poradna/ako-vybrat-zakladnu-dosku/', label: 'Ako vybrať základnú dosku' },
   },
   {
     slot: 'ram',
@@ -53,7 +53,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Rýchlosť (MT/s) a profil XMP/EXPO sa zapína v BIOSe.',
     ],
     tip: 'Kúp rovno jednu sadu s potrebnou kapacitou. Miešané moduly nemusia bežať na plnú rýchlosť.',
-    article: { href: '/poradna/kolik-ram-potrebuji/', label: 'Koľko RAM potrebujem' },
+    article: { href: '/poradna/kolko-ram-potrebujem/', label: 'Koľko RAM potrebujem' },
   },
   {
     slot: 'gpu',
@@ -67,7 +67,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     ],
     tip: 'Keď má procesor integrovanú grafiku a nehráš, pokojne tento krok preskoč.',
     optional: true,
-    article: { href: '/poradna/jak-vybrat-grafickou-kartu/', label: 'Ako vybrať grafickú kartu' },
+    article: { href: '/poradna/ako-vybrat-graficku-kartu/', label: 'Ako vybrať grafickú kartu' },
   },
   {
     slot: 'ssd',
@@ -79,7 +79,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'M.2 NVMe je rýchlejšie ako SATA; doska musí mať voľný slot M.2.',
     ],
     tip: 'Na zálohy a archív fotiek môžeš pridať lacnejší HDD.',
-    article: { href: '/poradna/ssd-nvme-nebo-sata/', label: 'SSD: NVMe, alebo SATA?' },
+    article: { href: '/poradna/ssd-nvme-alebo-sata/', label: 'SSD: NVMe, alebo SATA?' },
   },
   {
     slot: 'cooler',
@@ -92,7 +92,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Výška chladiča — musí sa zmestiť do skrine.',
     ],
     tip: 'Keď má procesor chladič v balení, krok preskoč. Chceš tichú mašinu? Vezmi chladič s rezervou výkonu.',
-    article: { href: '/poradna/teplovodiva-pasta-a-chlazeni/', label: 'Pasta a chladenie procesora' },
+    article: { href: '/poradna/teplovodiva-pasta-a-chladenie/', label: 'Pasta a chladenie procesora' },
     optional: true,
   },
   {
@@ -105,7 +105,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Konektory pre grafickú kartu (8pin, 16pin 12V-2x6).',
       'Účinnosť 80 PLUS — Gold a lepšia znamená menej tepla a nižšiu spotrebu.',
     ],
-    article: { href: '/poradna/jak-vybrat-zdroj/', label: 'Ako vybrať zdroj' },
+    article: { href: '/poradna/ako-vybrat-zdroj/', label: 'Ako vybrať zdroj' },
   },
   {
     slot: 'case',
@@ -117,7 +117,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Maximálna dĺžka grafiky a výška chladiča.',
       'Počet ventilátorov v balení — čím lepšie prúdi vzduch, tým tichšia a chladnejšia mašina.',
     ],
-    article: { href: '/poradna/jak-vybrat-pc-skrin/', label: 'Ako vybrať PC skriňu' },
+    article: { href: '/poradna/ako-vybrat-pc-skrinu/', label: 'Ako vybrať PC skriňu' },
   },
 ];
 

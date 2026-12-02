@@ -19,7 +19,7 @@ sources:
     url: https://en.wikipedia.org/wiki/PCI_Express
   - title: "NVM Express – oficiálne stránky štandardu"
     url: https://nvmexpress.org/
-related: [ssd-nvme-nebo-sata, jak-vybrat-zakladni-desku, ssd-vs-hdd]
+related: [ssd-nvme-alebo-sata, ako-vybrat-zakladnu-dosku, ssd-vs-hdd]
 ---
 
 **M.2 nie je rýchlosť, ale tvar a konektor.** Hovorí len, aký je disk veľký a ako sa zasúva do dosky. Či je vnútri pomalšie SATA, alebo rýchle NVMe, sa pozná podľa iného údaju. Práve tu ľudia najčastejšie kupujú zle, preto si to rozoberieme.
@@ -45,7 +45,7 @@ Konektor M.2 vie prenášať až **štyri linky PCI Express** a tiež jeden port
 - **M.2 NVMe** má obvykle kľúč **M** a komunikuje cez PCIe a protokol NVMe, ktorý je navrhnutý priamo pre SSD a zvláda veľa príkazov naraz.
 - Niektoré disky majú kľúč **B+M** a zasunú sa do oboch typov slotov.
 
-Pozor: SATA disk a NVMe disk vyzerajú skoro rovnako a oba majú označenie M.2. Slot v doske ale nemusí vedieť oba typy. Údaj „podporuje NVMe“ alebo „podporuje SATA“ nájdeš pri slote v manuáli základnej dosky. Viac o rozdiele v rýchlosti a o tom, koľko terabajtov potrebuješ, nájdeš v článku [SSD disk: NVMe, alebo SATA?](/poradna/ssd-nvme-nebo-sata/).
+Pozor: SATA disk a NVMe disk vyzerajú skoro rovnako a oba majú označenie M.2. Slot v doske ale nemusí vedieť oba typy. Údaj „podporuje NVMe“ alebo „podporuje SATA“ nájdeš pri slote v manuáli základnej dosky. Viac o rozdiele v rýchlosti a o tom, koľko terabajtov potrebuješ, nájdeš v článku [SSD disk: NVMe, alebo SATA?](/poradna/ssd-nvme-alebo-sata/).
 
 ## PCIe 3.0, 4.0 a 5.0
 

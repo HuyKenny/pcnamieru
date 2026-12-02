@@ -4,7 +4,7 @@ title: "Čo je NVMe: rýchle SSD disky cez PCIe"
 description: "Čo je NVMe: protokol pre rýchle SSD disky cez zbernicu PCI Express, rozdiel oproti SATA a AHCI, súvislosť s formátom M.2 a generáciami PCIe 3.0, 4.0 a 5.0."
 updated: "2026-11-30"
 category: /komponenty/ssd-disky/
-guide: /poradna/ssd-nvme-nebo-sata/
+guide: /poradna/ssd-nvme-alebo-sata/
 sources:
   - title: "Wikipedia – NVM Express"
     url: https://en.wikipedia.org/wiki/NVM_Express
@@ -24,4 +24,4 @@ M.2 je tvar konektora, NVMe je protokol. M.2 disk môže byť SATA, alebo NVMe, 
 
 ## Generácie PCIe
 
-Rýchlosť NVMe disku obmedzuje generácia zbernice PCIe (3.0, 4.0, 5.0). Každá približne zdvojnásobuje rýchlosť jednej linky a generácie sú spätne kompatibilné. Porovnanie je v článku [SSD disk: NVMe, alebo SATA?](/poradna/ssd-nvme-nebo-sata/). Ponuka: [NVMe SSD disky](/komponenty/ssd-disky/nvme/).
+Rýchlosť NVMe disku obmedzuje generácia zbernice PCIe (3.0, 4.0, 5.0). Každá približne zdvojnásobuje rýchlosť jednej linky a generácie sú spätne kompatibilné. Porovnanie je v článku [SSD disk: NVMe, alebo SATA?](/poradna/ssd-nvme-alebo-sata/). Ponuka: [NVMe SSD disky](/komponenty/ssd-disky/nvme/).

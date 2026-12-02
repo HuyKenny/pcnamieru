@@ -22,17 +22,17 @@ export async function sitemapSets(): Promise<Record<string, Url[]>> {
   const pages: Url[] = [
     '/',
     '/konfigurator/',
-    '/herni-pc/',
-    '/nejlepsi-graficke-karty/',
+    '/herne-pc/',
+    '/najlepsie-graficke-karty/',
     '/komponenty/',
-    '/sestavy/',
-    '/porovnani/',
-    '/historie-cen/',
+    '/zostavy/',
+    '/porovnanie/',
+    '/historia-cien/',
     '/nastroje/',
-    '/navod/jak-slozit-pc/',
+    '/navod/ako-poskladat-pc/',
     '/konfigurator/volny/',
     '/konfigurator/expert/',
-    '/nastroje/kalkulacka-zdroje/',
+    '/nastroje/kalkulacka-zdroja/',
     '/nastroje/kalkulacka-spotreby/',
     '/poradna/',
     '/slovnik/',
@@ -40,19 +40,19 @@ export async function sitemapSets(): Promise<Record<string, Url[]>> {
     '/o-nas/',
     '/kontakt/',
     '/metodika-kompatibility/',
-    '/metodika-cen/',
+    '/metodika-cien/',
     '/metodika-fps/',
     '/zdroje-dat/',
-    '/aktualnost-cen/',
+    '/aktualnost-cien/',
     '/affiliate/',
   ].map((p) => ({ loc: abs(p) }));
-  pages.push(...PAIRS.map((p) => ({ loc: abs(`/komponenty/graficke-karty/srovnani/${pairSlug(p)}/`) })));
+  pages.push(...PAIRS.map((p) => ({ loc: abs(`/komponenty/graficke-karty/porovnanie/${pairSlug(p)}/`) })));
   pages.push(...legacyChips().map((l) => ({ loc: abs(`/komponenty/graficke-karty/${l.slug}/`) })));
   const pre = prebuiltRows();
   pages.push(...PREBUILT_PAGES.filter((p) => pre.filter(p.match).length >= MIN_PREBUILT_INDEX).map((p) => ({ loc: abs(`/hotove-pc/${p.slug ? `${p.slug}/` : ''}`) })));
   const builds = presetResults()
     .filter((x) => x.result.ok || (x.preset.req.purpose === 'gaming' && budgetIndexable(x.preset.req, x.result)))
-    .map((x) => ({ loc: abs(`/sestavy/${x.preset.slug}/`), lastmod: day }));
+    .map((x) => ({ loc: abs(`/zostavy/${x.preset.slug}/`), lastmod: day }));
   const cats: Url[] = [
     ...CATEGORIES.filter((c) => byCat(c.key).filter((p) => p.offers.length).length >= 5).map((c) => ({ loc: abs(`/komponenty/${c.slug}/`), lastmod: day })),
     ...allFacets()

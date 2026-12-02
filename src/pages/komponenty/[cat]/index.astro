@@ -24,7 +24,7 @@ const facetHrefs = new Set(allFacets().filter((f) => f.index).map((f) => `/kompo
 const title = `${heading}: porovnanie cien ${items.length.toLocaleString('sk-SK')} produktov${low ? ` od ${formatCzk(low)}` : ''}`;
 const guide = CATEGORY_GUIDE[c.key];
 const articles = new Set((await getCollection('poradna')).map((a) => `/poradna/${a.id}/`));
-const TERM: Partial<Record<string, [string, string]>> = { cpu: ['procesor', 'Čo je procesor'], ram: ['ram', 'Čo je RAM'], ssd: ['ssd', 'Čo je SSD'], gpu: ['gpu', 'Čo je GPU'], motherboard: ['zakladni-deska', 'Čo je základná doska'], psu: ['zdroj', 'Čo je zdroj'] };
+const TERM: Partial<Record<string, [string, string]>> = { cpu: ['procesor', 'Čo je procesor'], ram: ['ram', 'Čo je RAM'], ssd: ['ssd', 'Čo je SSD'], gpu: ['gpu', 'Čo je GPU'], motherboard: ['zakladna-doska', 'Čo je základná doska'], psu: ['zdroj', 'Čo je zdroj'] };
 const termIds = new Set((await getCollection('slovnik')).map((t) => t.id));
 const term = TERM[c.key];
 const guideLinks = [

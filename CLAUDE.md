@@ -44,7 +44,7 @@ Astro 7 static + TypeScript strict + Tailwind 4 (`@source` explicit) + Preact is
 - `src/lib/matching/` — EAN/MPN matching, variant conflicts (Ti/XT/X3D, GB/TB, BOX/TRAY, DDR4/5, model codes, used, bundle) → review queue.
 - `src/lib/pricing/` — build price + exact shop-subset optimisation (≤ 3 shops). Commission never affects ordering.
 - `src/lib/recommendation/alternatives.ts` — nearest cheaper/pricier compatible model (same kind, pricier never worse, min. gap 100 Kč/3 %), `specDiff` texts.
-- `src/lib/recommendation/` — rule engine for "Navrhni mi počítač" and `/sestavy/` presets; publishes only complete builds with no conflict/unknown.
+- `src/lib/recommendation/` — rule engine for "Navrhni mi počítač" and `/zostavy/` presets; publishes only complete builds with no conflict/unknown.
 - `data/specs/gpu-chips.json` — official board power per GPU chip with manufacturer URLs (matching rules in `_doc`).
 
 ## CJ / affiliate

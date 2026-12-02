@@ -67,7 +67,7 @@ const jsonld = [
               {s.slug ? s.h1 : 'Všetky hotové PC'}
             </a>
           ))}
-          <a class="chip !py-1 !text-[13.5px]" href="/sestavy/">Zložené PC zostavy</a>
+          <a class="chip !py-1 !text-[13.5px]" href="/zostavy/">Zložené PC zostavy</a>
         </nav>
       )
     }
@@ -90,7 +90,7 @@ const jsonld = [
                   {card && <>Grafika {chip!.replace(/^(GeForce|Radeon) /, '')} sama od {formatCzk(card)}.</>}
                   {build && (
                     <>
-                      {' '}Zložená zostava s ňou od <a href={`/sestavy/${build.slug}/`}>{formatCzk(build.total)}</a>.
+                      {' '}Zložená zostava s ňou od <a href={`/zostavy/${build.slug}/`}>{formatCzk(build.total)}</a>.
                     </>
                   )}
                 </span>
@@ -115,8 +115,8 @@ const jsonld = [
         <p class="mt-2 text-[15px] text-ink-2">Hotový počítač vybalíš a ideš, záruku riešiš s jedným obchodom. Zložený býva za rovnaké peniaze silnejší a vieš presne, čo v ňom je. Konfigurátor ti stráži, že diely do seba zapadnú, a ukáže, kde je ktorý diel najlacnejší.</p>
         <div class="mt-4 flex flex-wrap gap-2">
           <a class="btn btn-primary" href="/konfigurator/"><Icon name="plus" size={16} />Zložiť vlastné PC</a>
-          <a class="btn" href="/sestavy/">Hotové zostavy dielov</a>
-          <a class="btn" href="/poradna/slozit-pc-nebo-koupit-hotove/">Zložiť, alebo kúpiť?</a>
+          <a class="btn" href="/zostavy/">Hotové zostavy dielov</a>
+          <a class="btn" href="/poradna/poskladat-pc-alebo-kupit-hotove/">Zložiť, alebo kúpiť?</a>
         </div>
       </div>
       <div class="panel p-5 sm:p-6">

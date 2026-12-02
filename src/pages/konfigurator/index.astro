@@ -18,17 +18,17 @@ const gaming = ok.filter((x) => x.preset.req.purpose === 'gaming').sort((a, b) =
 const faq: [string, string][] = [
   [
     'Ako si zostaviť vlastné PC?',
-    'Vyber, na čo počítač bude a koľko chceš minúť. PC konfigurátor navrhne kompatibilnú zostavu a pri každom diele ukáže prečo a čím ho nahradiť. Keď budeš mať diely doma, poskladáš ich podľa <a href="/navod/jak-slozit-pc/">návodu na zloženie PC</a> (12 krokov).',
+    'Vyber, na čo počítač bude a koľko chceš minúť. PC konfigurátor navrhne kompatibilnú zostavu a pri každom diele ukáže prečo a čím ho nahradiť. Keď budeš mať diely doma, poskladáš ich podľa <a href="/navod/ako-poskladat-pc/">návodu na zloženie PC</a> (12 krokov).',
   ],
   [
     'Koľko stojí zloženie PC?',
     `Diely na kompatibilnú zostavu dnes vyjdú ${cheapest ? `od ${formatCzk(cheapest.result.total)}` : 'podľa výberu'}${gaming ? `, na herný počítač od ${formatCzk(gaming.result.total)}` : ''} (ceny k ${czDate(catalog().lastImport)}). Samotné zloženie zvládneš sám zadarmo; niektoré obchody ho ponúkajú ako platenú službu.`,
   ],
-  ['Ako zistím konfiguráciu svojho PC?', 'Vo Windows ju ukáže Správca zariadení, nástroj msinfo32 alebo dxdiag. Postup krok za krokom je v článku <a href="/poradna/jak-zjistit-komponenty-v-pc/">Ako zistiť, aké komponenty mám v PC</a>.'],
+  ['Ako zistím konfiguráciu svojho PC?', 'Vo Windows ju ukáže Správca zariadení, nástroj msinfo32 alebo dxdiag. Postup krok za krokom je v článku <a href="/poradna/ako-zistit-komponenty-v-pc/">Ako zistiť, aké komponenty mám v PC</a>.'],
   ['Je PC konfigurátor zadarmo?', 'Áno. Nemusíš sa registrovať ani nič kupovať. Zostavu si uložíš v prehliadači alebo ju pošleš odkazom.'],
   ['Musím nakúpiť v jednom obchode?', 'Nie. Pri každom diele vidíš ponuky obchodov a konfigurátor vypočíta aj najlacnejší nákup, napríklad rozdelený do dvoch obchodov. Kupuješ priamo v obchode, my tovar nepredávame.'],
   ['Čo ak diel s ostatnými nefunguje?', `Konfigurátor zostavu preverí ${RULES.length} pravidlami (pätice, pamäte, rozmery, chladenie, zdroj, konektory). Nekompatibilný diel označí a ponúkne takéto, ktoré pasujú. Keď výrobca nejaký údaj neuvádza, napíšeme „Nedá sa overiť“ namiesto hádania.`],
-  ['Funguje to aj pre herné PC?', 'Áno. Pri hernej zostave zvolíš rozlíšenie monitora a pri grafikách ukážeme namerané FPS v hrách z citovaného testu. Hotové návrhy nájdeš aj na stránke <a href="/herni-pc/">herné PC podľa rozpočtu</a>.'],
+  ['Funguje to aj pre herné PC?', 'Áno. Pri hernej zostave zvolíš rozlíšenie monitora a pri grafikách ukážeme namerané FPS v hrách z citovaného testu. Hotové návrhy nájdeš aj na stránke <a href="/herne-pc/">herné PC podľa rozpočtu</a>.'],
 ];
 const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 const url = `${SITE.url}/konfigurator/`;

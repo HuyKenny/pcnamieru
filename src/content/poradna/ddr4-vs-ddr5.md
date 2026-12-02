@@ -17,7 +17,7 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen.html
   - title: "Intel – databáza špecifikácií procesorov (ARK)"
     url: https://www.intel.com/content/www/us/en/ark.html
-related: [kolik-ram-potrebuji, jak-sestavit-pocitac]
+related: [kolko-ram-potrebujem, ako-zostavit-pocitac]
 ---
 
 DDR4 a DDR5 sú dve generácie operačných pamätí definované štandardmi organizácie JEDEC. Pri skladaní počítača je najdôležitejšia jedna vec: **nie sú navzájom zameniteľné**.
@@ -50,4 +50,4 @@ Pamäte sa po inštalácii spúšťajú na základnej rýchlosti podľa JEDEC. V
 
 ## Koľko modulov
 
-Dva moduly využijú dvojkanálový režim. Pri DDR5 výrobcovia dosiek pre osadenie štyroch modulov zvyčajne uvádzajú nižšiu dosiahnuteľnú frekvenciu než pre dva — preto náš konfigurátor pri štyroch moduloch DDR5 zobrazí upozornenie. Koľko kapacity potrebuješ, rieši článok [Koľko RAM potrebujem](/poradna/kolik-ram-potrebuji/).
+Dva moduly využijú dvojkanálový režim. Pri DDR5 výrobcovia dosiek pre osadenie štyroch modulov zvyčajne uvádzajú nižšiu dosiahnuteľnú frekvenciu než pre dva — preto náš konfigurátor pri štyroch moduloch DDR5 zobrazí upozornenie. Koľko kapacity potrebuješ, rieši článok [Koľko RAM potrebujem](/poradna/kolko-ram-potrebujem/).

@@ -39,7 +39,7 @@ describe('processor class', () => {
     expect(cpuClass('Intel Core i5-14400')).toMatchObject({ brand: 'intel', tier: 5, gen: 14 });
     expect(cpuClass('Intel Core Ultra 7 265K')).toMatchObject({ brand: 'intel', tier: 7, gen: 2 });
     expect(cpuClass('Intel Core i7-13700T')?.mobile).toBe(true);
-    expect(cpuClass('Ukázkový procesor X6')).toBeNull();
+    expect(cpuClass('Ukážkový procesor X6')).toBeNull();
   });
   it('similar = same or higher tier (7 suffices for 9), never a low-power part', () => {
     expect(similarCpu(cpuClass('Ryzen 5 7600'), cpuClass('Ryzen 7 9700X'))).toBe(true);

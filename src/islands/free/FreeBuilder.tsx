@@ -247,7 +247,7 @@ export default function FreeBuilder() {
       </section>
 
       {/* summary */}
-      <aside id="souhrn" class="grid min-w-0 scroll-mt-20 content-start gap-4 lg:col-span-2 xl:col-span-1 xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto">
+      <aside id="suhrn" class="grid min-w-0 scroll-mt-20 content-start gap-4 lg:col-span-2 xl:col-span-1 xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto">
         <div class="card p-5">
           <p class="eyebrow">Tvoja zostava</p>
           <p ref={totalBump} class="num origin-left text-[34px] font-extrabold leading-none">{formatCzk(total)}</p>
@@ -287,7 +287,7 @@ export default function FreeBuilder() {
         <PlansCard lines={lines} all={allLines} />
         <BuildExtras build={build} total={total} complete={!report.missing.length} />
         <div class="card grid gap-2 p-5 text-[14px]">
-          <a class="btn btn-sm" href="/konfigurator/#krok-souhrn">
+          <a class="btn btn-sm" href="/konfigurator/#krok-suhrn">
             Otvoriť v sprievodcovi
           </a>
           <a class="btn btn-sm" href="/konfigurator/expert/">
@@ -300,7 +300,7 @@ export default function FreeBuilder() {
       <div class="sticky bottom-0 z-30 -mx-4 flex items-center gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur lg:col-span-2 xl:hidden">
         <span class="num text-[20px] font-extrabold">{formatCzk(total)}</span>
         {items.length > 0 && <StatusExplain status={report.status} results={report.results} missing={report.missing} more="pozor" />}
-        <a class="btn btn-primary btn-sm ml-auto" href="#souhrn">
+        <a class="btn btn-primary btn-sm ml-auto" href="#suhrn">
           Súhrn
           <I n="arrow-down" size={14} />
         </a>

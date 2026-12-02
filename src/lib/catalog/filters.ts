@@ -16,7 +16,7 @@ export interface FacetDef {
   fmt?: (v: string) => string;
   unit?: string;
   step?: number;
-  /** Shown in the collapsed "Další parametry" part. */
+  /** Shown in the collapsed "Ďalšie parametre" part. */
   more?: boolean;
   /** Long lists get a search box. */
   search?: boolean;

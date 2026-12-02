@@ -19,7 +19,7 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html
   - title: "AMD – Ryzen 5 9600X"
     url: https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html
-related: [jak-vybrat-procesor, amd-nebo-intel, ddr4-vs-ddr5, jak-vybrat-zakladni-desku]
+related: [ako-vybrat-procesor, amd-alebo-intel, ddr4-vs-ddr5, ako-vybrat-zakladnu-dosku]
 ---
 
 **Ryzen 5 5600 je stále použiteľný procesor, ale na nový počítač sa už väčšinou oplatí AM5.** Rozhoduje, či máš doma DDR4 a dosku, alebo začínaš od nuly. Procesory Ryzen 5 5600, 5600X a 5500 patria na staršiu pätici **AM4**, novší Ryzen 5 7500F, 7600 a 9600X na **AM5**. Platforma potom určuje, aké pamäte, dosku a upgrady budeš mať.
@@ -41,7 +41,7 @@ Podľa stránok AMD majú Ryzen 5 5600X (AM4), 7500F a 7600 (AM5) rovnakú výba
 
 ## Kedy AM4 ešte dáva zmysel
 
-- **Máš dosku AM4 a pamäte DDR4.** Výmena procesora je najlacnejší upgrade, aký pri starších počítačoch existuje. Pred kúpou skontroluj, že tvoja doska procesor podporuje, a prípadne aktualizuj BIOS (pozri [Ako vybrať základnú dosku](/poradna/jak-vybrat-zakladni-desku/)).
+- **Máš dosku AM4 a pamäte DDR4.** Výmena procesora je najlacnejší upgrade, aký pri starších počítačoch existuje. Pred kúpou skontroluj, že tvoja doska procesor podporuje, a prípadne aktualizuj BIOS (pozri [Ako vybrať základnú dosku](/poradna/ako-vybrat-zakladnu-dosku/)).
 - **Staviaš najlacnejšiu hernú alebo kancelársku zostavu** a nevadí ti, že ďalej neupgraduješ. Porovnaj ceny dosiek a pamätí oboch platforiem, často sa líšia. Aktuálne ceny nájdeš na stránke [platformy AM4](/komponenty/procesory/socket-am4/).
 - **Chceš použiť DDR4 z predchádzajúceho počítača.** Pamäte DDR4 a DDR5 nie sú zameniteľné (rozdiely zhŕňa [DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/)).
 
@@ -50,7 +50,7 @@ Počítaj s tým, že AM4 je uzavretá platforma. Silnejší procesor tam už ne
 ## Kedy začať rovno na AM5
 
 - **Zostavu staviaš od nuly.** Rozdiel v cene dosky a pamätí je za tých pár rokov používania zvyčajne menší než rozdiel, ktorý ti neskôr spôsobí výmena celej platformy.
-- **Chceš priestor na upgrade.** Na AM5 bežia podľa nášho prehľadu [procesory Ryzen 7000, 8000 a 9000](/poradna/jak-vybrat-procesor/), takže procesor môžeš po čase vymeniť za silnejší bez novej dosky.
+- **Chceš priestor na upgrade.** Na AM5 bežia podľa nášho prehľadu [procesory Ryzen 7000, 8000 a 9000](/poradna/ako-vybrat-procesor/), takže procesor môžeš po čase vymeniť za silnejší bez novej dosky.
 - **Potrebuješ rýchly disk alebo kartu na PCIe 5.0.** Platforma AM5 ju podľa AMD ponúka, 5600X končí na PCIe 4.0 (pre dnešné grafiky a bežné disky ale postačujúce).
 - **Chceš procesor s grafikou v balení.** Ryzen 5 7600 má základnú integrovanú grafiku pre kanceláriu aj bez karty, 5600X a 7500F nie (potrebujú grafickú kartu). Ryzen 5 9600X je podľa AMD na AM5 s pamäťami DDR5 (uvedený 08/2024).
 
@@ -58,7 +58,7 @@ Medzi modelmi AM5 vyberaj podľa ceny: **7500F** je bez integrovanej grafiky, **
 
 ## Koľko jadier a aký procesor do hry
 
-Na hranie vo Full HD a QHD stačí **6 jadier**. Procesor je pri herných počítačoch dôležitý, ale pri väčšine hier viac než on rozhoduje grafická karta. Ak máš rozpočet len na jeden silnejší diel, daj prednosť grafike (pozri [rebríček grafík podľa ceny za FPS](/nejlepsi-graficke-karty/)). Procesorové FPS testy zatiaľ nemáme, a preto nepíšeme, o koľko percent je ktorý procesor rýchlejší. Výkon v hrách porovnávajú nezávislé testy.
+Na hranie vo Full HD a QHD stačí **6 jadier**. Procesor je pri herných počítačoch dôležitý, ale pri väčšine hier viac než on rozhoduje grafická karta. Ak máš rozpočet len na jeden silnejší diel, daj prednosť grafike (pozri [rebríček grafík podľa ceny za FPS](/najlepsie-graficke-karty/)). Procesorové FPS testy zatiaľ nemáme, a preto nepíšeme, o koľko percent je ktorý procesor rýchlejší. Výkon v hrách porovnávajú nezávislé testy.
 
 ## Rýchle odporúčanie
 

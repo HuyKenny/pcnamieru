@@ -4,7 +4,7 @@ title: "Čo je SSD disk a čím sa líši od HDD"
 description: "Čo je SSD disk, ako funguje, čo znamená M.2, NVMe a SATA a prečo je rýchlejší než klasický pevný disk HDD. Kedy stačí SATA a kedy chceš NVMe."
 updated: "2026-11-29"
 category: /komponenty/ssd-disky/
-guide: /poradna/ssd-nvme-nebo-sata/
+guide: /poradna/ssd-nvme-alebo-sata/
 sources:
   - title: "Wikipedia – Solid-state drive"
     url: https://en.wikipedia.org/wiki/Solid-state_drive

@@ -4,7 +4,7 @@ title: "Čo je TDP procesora a grafiky a čo hovorí o chladení"
 description: "Čo znamená TDP (thermal design power) pri procesore a grafike, prečo nehovorí presne, koľko wattov komponent spotrebuje, a ako podľa neho vybrať chladič a zdroj."
 updated: "2026-11-30"
 category: /komponenty/procesory/
-guide: /poradna/jak-vybrat-procesor/
+guide: /poradna/ako-vybrat-procesor/
 sources:
   - title: "Wikipedia – Thermal design power"
     url: https://en.wikipedia.org/wiki/Thermal_design_power
@@ -20,8 +20,8 @@ TDP **nie je presná spotreba**. Výrobcovia ho definujú každý trochu inak a 
 
 ## Kde sa hodí
 
-- **Chladič:** pozri sa, pre aké TDP je určený, a over, že sa zmestí do skrine. Viac v článku [Teplovodivá pasta a chladenie](/poradna/teplovodiva-pasta-a-chlazeni/).
-- **Zdroj:** súčet príkonov procesora a grafiky je základ na výpočet výkonu zdroja, vždy s rezervou. Pozri [Ako vybrať zdroj](/poradna/jak-vybrat-zdroj/).
+- **Chladič:** pozri sa, pre aké TDP je určený, a over, že sa zmestí do skrine. Viac v článku [Teplovodivá pasta a chladenie](/poradna/teplovodiva-pasta-a-chladenie/).
+- **Zdroj:** súčet príkonov procesora a grafiky je základ na výpočet výkonu zdroja, vždy s rezervou. Pozri [Ako vybrať zdroj](/poradna/ako-vybrat-zdroj/).
 - **Tichý chod:** nižšie TDP znamená menej tepla a zvyčajne tichšie chladenie.
 
-Pri grafikách uvádzame oficiálny príkon karty z údajov výrobcu. Procesory nájdeš v [katalógu](/komponenty/procesory/) a ako ich vybrať v článku [Ako vybrať procesor](/poradna/jak-vybrat-procesor/).
+Pri grafikách uvádzame oficiálny príkon karty z údajov výrobcu. Procesory nájdeš v [katalógu](/komponenty/procesory/) a ako ich vybrať v článku [Ako vybrať procesor](/poradna/ako-vybrat-procesor/).

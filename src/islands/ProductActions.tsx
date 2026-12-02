@@ -32,7 +32,7 @@ export default function ProductActions({ id, cat }: { id: string; cat: CategoryK
         {msg && (
           <>
             {msg}{' '}
-            <a class="link" href={msg.startsWith('V porovnaní') ? `/porovnani/` : '/konfigurator/'}>
+            <a class="link" href={msg.startsWith('V porovnaní') ? `/porovnanie/` : '/konfigurator/'}>
               {msg.startsWith('V porovnaní') ? 'Otvoriť porovnanie' : 'Otvoriť konfigurátor'}
             </a>
           </>

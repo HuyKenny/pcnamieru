@@ -33,7 +33,7 @@ const drops = all
   .slice(0, 6);
 const articles = (await getCollection('poradna')).sort((a, b) => b.data.updated.localeCompare(a.data.updated)).slice(0, 3);
 const heroPurposes = ['gaming', 'office', 'study', 'video', 'streaming', 'dev'];
-const presetImg = (slug: string) => (slug.startsWith('herni') || slug.includes('mini-itx') || slug.includes('tiche') ? 'gaming' : slug.includes('kancel') ? 'office' : slug.includes('student') ? 'study' : slug.includes('strih') ? 'video' : slug.includes('program') ? 'dev' : '3d');
+const presetImg = (slug: string) => (slug.startsWith('herne') || slug.includes('mini-itx') || slug.includes('tiche') ? 'gaming' : slug.includes('kancel') ? 'office' : slug.includes('student') ? 'study' : slug.includes('strih') ? 'video' : slug.includes('program') ? 'dev' : '3d');
 const minPrice = (k: (typeof cats)[number]['c']['key']) => Math.min(...byCat(k).map((p) => p.offers[0]?.price ?? Infinity));
 const priced = all.filter((p) => p.offers.length);
 const SPREAD_CATS = new Set(['cpu', 'gpu', 'motherboard', 'ram', 'ssd', 'psu', 'case', 'cooler', 'aio']);
@@ -64,12 +64,12 @@ const PICKS: Array<[string, string, string]> = [
   ['ssd', 'nvme-1-tb', 'SSD 1 TB NVMe'],
   ['cpu', 'amd-ryzen-7', 'AMD Ryzen 7'],
   ['cpu', 'amd-ryzen-5', 'AMD Ryzen 5'],
-  ['monitor', 'herni-144-hz', 'Herné monitory'],
+  ['monitor', 'herne-144-hz', 'Herné monitory'],
   ['monitor', 'oled', 'OLED monitory'],
   ['monitor', '4k', '4K monitory'],
-  ['mouse', 'herni', 'Herné myši'],
+  ['mouse', 'herne', 'Herné myši'],
   ['keyboard', 'mechanicke', 'Mechanické klávesnice'],
-  ['headset', 'herni', 'Herné slúchadlá'],
+  ['headset', 'herne', 'Herné slúchadlá'],
 ];
 const facetLow = (f: ReturnType<typeof allFacets>[number]) => Math.min(...f.products.map((p) => p.offers[0]?.price ?? Infinity));
 const popular = [
@@ -101,7 +101,7 @@ const jsonld = [
       <div class="relative mx-auto hidden w-full max-w-[340px] lg:block">
         <img src={asset('/images/editorial/hero-720.webp')} srcset={`${asset('/images/editorial/hero-400.webp')} 400w, ${asset('/images/editorial/hero-720.webp')} 720w`} sizes="340px" alt="" width="720" height="562" fetchpriority="high" class="h-auto w-full" />
         {presets[0] && (
-          <a href={`/sestavy/${presets.slice().sort((x, y) => x.result.total - y.result.total)[0]!.preset.slug}/`} class="tag-price bob absolute -bottom-3 left-0 rotate-[-4deg] !text-[18px] no-underline">
+          <a href={`/zostavy/${presets.slice().sort((x, y) => x.result.total - y.result.total)[0]!.preset.slug}/`} class="tag-price bob absolute -bottom-3 left-0 rotate-[-4deg] !text-[18px] no-underline">
             <small>zostava od</small>{formatCzk(Math.min(...presets.map((x) => x.result.total)))}
           </a>
         )}
@@ -154,7 +154,7 @@ const jsonld = [
     {[
       ['/konfigurator/', 'Sprievodca zostavou', 'Účel a rozpočet dnu, hotová zostava von. S vysvetlením, prečo práve tieto diely.', 'purposes/gaming', 'bg-accent-soft tilt-l', 'Spustiť sprievodcu'],
       ['/konfigurator/volny/', 'Voľný konfigurátor', 'Skladaj ako Lego, v akomkoľvek poradí. Čo nepasuje, rovno schováme.', 'categories/motherboard', 'bg-sun-soft', 'Skladať voľne'],
-      ['/navod/jak-slozit-pc/', 'Návod na zloženie', '12 krokov od procesora po prvý štart. Skrutky navyše nebudú.', 'editorial/assembly/06-deska', 'bg-bg tilt-r', 'Čítať návod'],
+      ['/navod/ako-poskladat-pc/', 'Návod na zloženie', '12 krokov od procesora po prvý štart. Skrutky navyše nebudú.', 'editorial/assembly/06-deska', 'bg-bg tilt-r', 'Čítať návod'],
     ].map(([href, t, d, img, bg, cta]) => (
       <a href={href} class={`card card-hover flex items-center gap-4 overflow-hidden p-4 no-underline ${bg}`}>
         <img src={`/images/${img}.webp`} alt="" width="96" height="96" loading="lazy" class="wiggle h-20 w-20 shrink-0 rounded-2xl object-cover" />
@@ -197,12 +197,12 @@ const jsonld = [
             <h2 id="builds-h" class="text-[26px] sm:text-[30px]">Zostavy, ktoré dnes vychádzajú</h2>
             <p class="mt-1 text-ink-2">Každé ráno ich skladáme znova z aktuálnych cien. Vezmi jednu za základ a prispôsob si ju.</p>
           </div>
-          <a class="link hidden text-[15px] sm:inline" href="/sestavy/">Všetky zostavy</a>
+          <a class="link hidden text-[15px] sm:inline" href="/zostavy/">Všetky zostavy</a>
         </div>
         <ul class="reveal-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {presets.slice(0, 8).map(({ preset, result }) => (
             <li>
-              <a href={`/sestavy/${preset.slug}/`} class="card card-hover flex h-full flex-col p-4 no-underline">
+              <a href={`/zostavy/${preset.slug}/`} class="card card-hover flex h-full flex-col p-4 no-underline">
                 <BuildCollage picks={result.picks} fallback={presetImg(preset.slug)} />
                 <span class="font-display mt-3 text-[19px] font-extrabold">{preset.name}</span>
                 <span class="mt-1 line-clamp-2 text-[13.5px] text-muted">

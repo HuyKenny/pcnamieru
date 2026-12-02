@@ -3,8 +3,8 @@ term: "Čipová sada (chipset)"
 title: "Čo je čipová sada (chipset) základnej dosky"
 description: "Čo je čipset základnej dosky: čip, ktorý určuje, koľko portov USB, SATA a liniek PCIe doska ponúka a aké funkcie podporuje. Ako sa líši od pätice procesora."
 updated: "2026-11-30"
-category: /komponenty/zakladni-desky/
-guide: /poradna/jak-vybrat-zakladni-desku/
+category: /komponenty/zakladne-dosky/
+guide: /poradna/ako-vybrat-zakladnu-dosku/
 sources:
   - title: "Wikipedia – Chipset"
     url: https://en.wikipedia.org/wiki/Chipset
@@ -21,7 +21,7 @@ Pri súčasných platformách sú pamäťový radič a hlavné linky PCI Express
 ## Prečo na ňom záleží pri výbere
 
 - **Počet a typ portov:** USB, SATA a sloty M.2 podľa modelu chipsetu.
-- **Funkcie:** napríklad možnosť pretaktovania pri Intele pri doskách radu Z, ako popisuje článok [Ako vybrať procesor](/poradna/jak-vybrat-procesor/).
+- **Funkcie:** napríklad možnosť pretaktovania pri Intele pri doskách radu Z, ako popisuje článok [Ako vybrať procesor](/poradna/ako-vybrat-procesor/).
 - **Pamäte a generácia PCIe:** doska rovnakej pätice môže podporovať rôzne možnosti.
 
-Označenie chipsetu je v názve dosky (napr. B650, B760). Ako vybrať dosku, ukazuje [Ako vybrať základnú dosku](/poradna/jak-vybrat-zakladni-desku/); ponuka je v kategórii [základné dosky](/komponenty/zakladni-desky/).
+Označenie chipsetu je v názve dosky (napr. B650, B760). Ako vybrať dosku, ukazuje [Ako vybrať základnú dosku](/poradna/ako-vybrat-zakladnu-dosku/); ponuka je v kategórii [základné dosky](/komponenty/zakladne-dosky/).

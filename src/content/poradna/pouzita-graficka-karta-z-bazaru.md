@@ -17,14 +17,14 @@ sources:
     url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1964/40/
   - title: "Wikipedia – Graphics processing unit"
     url: https://en.wikipedia.org/wiki/Graphics_processing_unit
-related: [jak-vybrat-grafickou-kartu, jak-otestovat-novy-pocitac, jak-vymenit-grafickou-kartu]
+related: [ako-vybrat-graficku-kartu, ako-otestovat-novy-pocitac, ako-vymenit-graficku-kartu]
 ---
 
 Použitá grafická karta dokáže ušetriť, ale je to nákup, pri ktorom sa chyby platia. Karta môže mať chybu, ktorú na prvý pohľad neuvidíš, alebo nemusí byť tým modelom, za ktorý sa vydáva. Tento postup ti pomôže rozhodnúť, či ponuka stojí za to, a nenaleteť.
 
 ## Najprv rozhodni, či bazár dáva zmysel
 
-Spýtaj sa, koľko skutočne ušetríš. Porovnaj cenu použitej karty s cenou **novej karty rovnakej alebo podobnej triedy**. Pri nových kartách navyše dostaneš záruku od obchodu. Aktuálne ponuky nájdeš v [porovnaní grafických kariet](/komponenty/graficke-karty/) a podľa výkonu v hrách ich radí [rebríček grafík podľa ceny za FPS](/nejlepsi-graficke-karty/). Ak je rozdiel malý, nová karta je istejšia voľba.
+Spýtaj sa, koľko skutočne ušetríš. Porovnaj cenu použitej karty s cenou **novej karty rovnakej alebo podobnej triedy**. Pri nových kartách navyše dostaneš záruku od obchodu. Aktuálne ponuky nájdeš v [porovnaní grafických kariet](/komponenty/graficke-karty/) a podľa výkonu v hrách ich radí [rebríček grafík podľa ceny za FPS](/najlepsie-graficke-karty/). Ak je rozdiel malý, nová karta je istejšia voľba.
 
 ## Záruka: predajca, alebo súkromná osoba
 
@@ -54,7 +54,7 @@ Najdôležitejší krok. Karta sa musí správať ako ten model, ktorý kupuješ
 - **zbernicu** (PCIe) a prípadné obmedzenie rýchlosti,
 - **hodiny** a verziu **BIOSu** karty.
 
-Vyskytujú sa prípady, keď je karta vydávaná za výkonnejší model, než je. Ak sa údaje v GPU-Z líšia od inzerátu, kartu nekupuj. Ako vyzerajú údaje na tvojom vlastnom počítači, ukazuje aj článok [Ako zistiť, aké komponenty mám v PC](/poradna/jak-zjistit-komponenty-v-pc/).
+Vyskytujú sa prípady, keď je karta vydávaná za výkonnejší model, než je. Ak sa údaje v GPU-Z líšia od inzerátu, kartu nekupuj. Ako vyzerajú údaje na tvojom vlastnom počítači, ukazuje aj článok [Ako zistiť, aké komponenty mám v PC](/poradna/ako-zistit-komponenty-v-pc/).
 
 ## Test po kúpe
 
@@ -65,7 +65,7 @@ Hneď po zapojení kartu **otestuj**, ešte v čase, keď ju môžeš vrátiť:
 3. **Správanie ventilátorov:** pri záťaži sa musia točiť všetky a nesmú drnčať.
 4. **Teploty:** príliš vysoké teploty pri bežnej záťaži môžu znamenať vyschnutú teplovodivú pastu alebo zaprášený chladič. Pastu možno vymeniť, ale má vplyv na rozhodnutie o cene.
 
-Všeobecný postup testovania celého počítača je v článku [Ako otestovať nový počítač](/poradna/jak-otestovat-novy-pocitac/).
+Všeobecný postup testovania celého počítača je v článku [Ako otestovať nový počítač](/poradna/ako-otestovat-novy-pocitac/).
 
 ## Varovné signály
 
@@ -78,7 +78,7 @@ Všeobecný postup testovania celého počítača je v článku [Ako otestovať 
 
 ## Skôr než kartu zapojíš
 
-Karta musí do skrine a zdroj ju musí utiahnuť. Postup montáže popisuje článok [Ako vymeniť grafickú kartu](/poradna/jak-vymenit-grafickou-kartu/), dimenzovanie zdroja [Ako vybrať zdroj](/poradna/jak-vybrat-zdroj/). Staršie karty majú často iné konektory napájania, než majú novšie zdroje. Kontrola kompatibility celej zostavy je v [konfigurátore](/konfigurator/).
+Karta musí do skrine a zdroj ju musí utiahnuť. Postup montáže popisuje článok [Ako vymeniť grafickú kartu](/poradna/ako-vymenit-graficku-kartu/), dimenzovanie zdroja [Ako vybrať zdroj](/poradna/ako-vybrat-zdroj/). Staršie karty majú často iné konektory napájania, než majú novšie zdroje. Kontrola kompatibility celej zostavy je v [konfigurátore](/konfigurator/).
 
 ## Zhrnutie
 

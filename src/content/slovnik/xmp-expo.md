@@ -3,7 +3,7 @@ term: "XMP a EXPO"
 title: "Čo je XMP a EXPO: profily pre rýchlosť RAM"
 description: "Čo je XMP a EXPO: profily v pamäťových moduloch DDR, ktoré v BIOSe jedným kliknutím zapnú deklarovanú rýchlosť RAM. Rozdiel medzi Intel XMP a AMD EXPO."
 updated: "2026-11-30"
-category: /komponenty/operacni-pameti/
+category: /komponenty/operacne-pamate/
 guide: /poradna/ddr4-vs-ddr5/
 sources:
   - title: "Wikipedia – SPD (XMP a EXPO)"
@@ -25,4 +25,4 @@ Niektoré dosky AMD vedia čítať aj profily XMP, výrobcovia dosiek ich označ
 
 Vstúp do BIOSu a v nastavení pamäte vyber profil (často „XMP“ alebo „EXPO“). Po reštarte skontroluj, že počítač beží stabilne. Zapnutie profilu je mierny zásah nad rámec základnej špecifikácie a podľa zdrojov môže pri niektorých výrobcoch ovplyvniť záruku, preto si over podmienky výrobcu procesora a dosky.
 
-Viac o pamätiach v článku [DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/) a v hesle [BIOS / UEFI](/slovnik/bios/). Ponuka: [operačné pamäte](/komponenty/operacni-pameti/).
+Viac o pamätiach v článku [DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/) a v hesle [BIOS / UEFI](/slovnik/bios/). Ponuka: [operačné pamäte](/komponenty/operacne-pamate/).
