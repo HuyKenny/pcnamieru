@@ -43,6 +43,6 @@ export const czDate = (iso: string | null | undefined) => {
 export const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
 
 /** Google Tag Manager container (public ID). Loaded on production only, under Consent Mode v2 (default denied, see Consent.astro). */
-export const GTM_ID = '';
+export const GTM_ID = 'GTM-PRL2SH2P';
 /** localStorage key holding the visitor's analytics choice: 'yes' | 'no'. */
 export const CONSENT_KEY = 'pcnamieru:consent';
