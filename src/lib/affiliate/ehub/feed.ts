@@ -97,7 +97,7 @@ export async function parseHeurekaFeed(stream: Readable, opts: { shopDomain: str
       items++;
       const url = safeHttpUrl(c.URL, opts.shopDomain);
       const p = price(c.PRICE_VAT);
-      const title = clip(c.PRODUCTNAME || c.PRODUCT || '');
+      const title = clip((c.PRODUCTNAME || c.PRODUCT || '').replace(/\?\?+/g, '').replace(/\s{2,}/g, ' ').trim());
       if (!url || !p || !title) return;
       const dd = c.DELIVERY_DATE?.trim();
       opts.onItem({
