@@ -20,6 +20,7 @@ const chipLinks = allFacets()
 const budgetLinks = presetResults()
   .filter((x) => x.preset.slug.startsWith('herne-pc-do-'))
   .map((x) => ({ href: `/zostavy/${x.preset.slug}/`, label: `do ${Math.round(Number(x.preset.slug.replace(/\D/g, '')) / 1000)} tis.`, name: x.preset.name }));
+const FOOT: Partial<Record<string, string>> = { cpu: 'Procesor', cooler: 'Chladič na procesor', aio: 'Vodné chladenie', motherboard: 'Základné dosky', ram: 'Operačná pamäť', gpu: 'Grafické karty', ssd: 'SSD disk', hdd: 'Pevný disk', psu: 'Zdroj do PC', case: 'PC skriňa', fan: 'Ventilátory' };
 const year = new Date().getFullYear();
 // prebuilt PC pages only when the build has them (fixtures have no prebuilt feed)
 const pre = prebuiltRows();
@@ -27,7 +28,7 @@ const preLinks = PREBUILT_PAGES.filter((p) => (p.slug === '' || p.slug === 'mini
 // Footer kept short (Kenny 29. 11.: „aby nebyl tak dlouhý“): five link columns, nothing that the main nav already has
 // twice, legal/about links in the bottom bar.
 const cols = [
-  { title: 'Komponenty', links: CATEGORIES.filter((c) => c.core).slice(0, 8).map((c) => ({ href: `/komponenty/${c.slug}/`, label: c.name })) },
+  { title: 'PC komponenty', links: [{ href: '/komponenty/', label: 'Všetky PC komponenty' }, ...CATEGORIES.filter((c) => c.core && c.key !== 'os').map((c) => ({ href: `/komponenty/${c.slug}/`, label: FOOT[c.key] ?? c.name })), { href: '/komponenty/monitory/', label: 'Herný monitor' }, { href: '/komponenty/mysi/', label: 'Herná myš' }] },
   ...(chipLinks.length ? [{ title: 'Grafické karty', links: [{ href: '/najlepsie-graficke-karty/', label: 'Najlepšie grafiky' }, ...chipLinks.slice(0, 5)] }] : []),
   { title: 'Herné PC', links: [{ href: '/herne-pc/', label: 'Herné PC podľa rozpočtu' }, { href: '/zostavy/', label: 'Všetky PC zostavy' }, ...preLinks], chips: budgetLinks },
   {
@@ -38,7 +39,7 @@ const cols = [
       { href: '/konfigurator/expert/', label: 'Konfigurátor (expert)' },
       { href: '/porovnanie/', label: 'Porovnanie komponentov' },
       { href: '/historia-cien/', label: 'Historie cen' },
-      { href: '/nastroje/kalkulacka-zdroja/', label: 'Kalkulačka zdroje' },
+      { href: '/nastroje/kalkulacka-zdroja/', label: 'Kalkulačka zdroja' },
       { href: '/nastroje/kalkulacka-spotreby/', label: 'Kalkulačka spotreby' },
     ],
   },
@@ -48,7 +49,7 @@ const cols = [
       { href: '/metodika-kompatibility/', label: 'Kontrola kompatibility' },
       { href: '/metodika-cien/', label: 'Ako porovnávame ceny' },
       { href: '/metodika-fps/', label: 'FPS v hrách' },
-      { href: '/zdroje-dat/', label: 'Zdroje dat' },
+      { href: '/zdroje-dat/', label: 'Zdroje dát' },
       { href: '/obchody/', label: 'Zapojené obchody' },
       { href: '/slovnik/', label: 'Slovník pojmov' },
     ],

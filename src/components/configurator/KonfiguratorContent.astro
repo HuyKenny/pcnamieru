@@ -25,6 +25,7 @@ const steps = [
   ['Návrh zostavy', 'Rozpočet rozdelíme medzi diely podľa účelu a vyberieme procesor, grafiku, dosku, pamäte, disk, zdroj a skriňu, ktoré spolu fungujú. Ceny sú zo slovenských obchodov z dnešného rána.'],
   ['Diel po diele', 'Pri každom komponente vidíš, prečo sme ho vybrali, lacnejšiu aj lepšiu alternatívu a celý zoznam dielov, ktoré do zostavy pasujú. Čokoľvek vymeníš, kontrola beží znova.'],
 ];
+const steps4 = ['Porovnaj ceny a nakúp', 'Pri každom diele vidíš ponuky obchodov a najnižšiu cenu. Nakupuješ priamo v obchode, my tovar nepredávame.'];
 const modes = [
   ['/konfigurator/', 'Sprievodca', 'Nevieš, kde začať? Odpovieš na pár otázok a dostaneš hotový návrh, ktorý si môžeš upraviť.'],
   ['/konfigurator/volny/', 'Voľný konfigurátor', 'Skladáš sám ako stavebnicu, diel po diele. Ponúkame len to, čo k už vybraným dielom pasuje.'],
@@ -35,6 +36,7 @@ const compare: [string, string, string][] = [
   ['Kde nakúpiš', 'v tom obchode', 'kde chceš; vypočítame aj najlacnejšiu kombináciu obchodov'],
   ['Kontrola kompatibility', 'rôzne podrobná', `${RULES.length} kontrol: pätice, pamäte, rozmery v skrini, chladenie, zdroj a konektory`],
   ['Výkon v hrách', 'zvyčajne nie', 'namerané FPS z citovaného testu pri grafikách, ktoré test zmeral'],
+  ['Príkon a zdroj', 'zvyčajne nie', 'odhad príkonu celej zostavy a kontrola, či ho zdroj uvedie s rezervou'],
   ['Poradie ponúk', 'podľa obchodu', 'podľa ceny, nikdy podľa provízie'],
 ];
 ---
@@ -45,9 +47,9 @@ const compare: [string, string, string][] = [
     <p class="mt-2 max-w-[70ch] text-[16px] text-ink-2">
       PCnamieru je nezávislý PC konfigurátor zadarmo. Zostaviť PC zvládneš aj bez znalostí: strážime, aby základná doska, procesor, pamäte, chladenie, zdroj aj skriňa do seba zapadli, a pri každom diele ukážeme, kde je dnes najlacnejší. Podobne ako zahraničný PCPartPicker, len so slovenskými obchodmi a cenami v eurách.
     </p>
-    <ol class="reveal-grid mt-5 grid gap-3 md:grid-cols-3">
+    <ol class="reveal-grid mt-5 grid gap-3 md:grid-cols-4">
       {
-        steps.map(([t, d], i) => (
+        [...steps, steps4].map(([t, d], i) => (
           <li class="card p-5">
             <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-frame bg-sun font-display text-[17px] font-extrabold text-[#14181f]">{i + 1}</span>
             <h3 class="mt-3 text-[18px]">{t}</h3>
@@ -127,8 +129,8 @@ const compare: [string, string, string][] = [
   </section>
 
   <section aria-labelledby="vs-h">
-    <h2 id="vs-h" class="text-[26px] sm:text-[30px]">Konfigurátor obchodu, alebo nezávislý konfigurátor?</h2>
-    <p class="mt-2 max-w-[70ch] text-[16px] text-ink-2">Konfigurátor e-shopu ti zostaví počítač z jeho vlastnej ponuky. My tovar nepredávame, a tak porovnávame.</p>
+    <h2 id="vs-h" class="text-[26px] sm:text-[30px]">Čo robí PC konfigurátor lepším než konfigurátor obchodu</h2>
+    <p class="mt-2 max-w-[70ch] text-[16px] text-ink-2">Konfigurátor e-shopu ti zostaví počítač z jeho vlastnej ponuky. My tovar nepredávame, a tak sme nezávislí: porovnávame ponuky viacerých obchodov a radíme podľa ceny, nie podľa provízie.</p>
     <div class="mt-4 overflow-x-auto">
       <table class="tbl min-w-[560px]">
         <thead>
@@ -151,6 +153,13 @@ const compare: [string, string, string][] = [
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h" class="text-[26px] sm:text-[30px]">Hotové návrhy a diely na výber</h2>
+    <p class="mt-2 max-w-[70ch] text-[16px] text-ink-2">
+      Nechceš začať od nuly? Pozri <a class="link" href="/zostavy/">hotové PC zostavy</a>, <a class="link" href="/herne-pc/">herné PC podľa rozpočtu</a> alebo <a class="link" href="/hotove-pc/">hotové PC</a>, ak radšej kúpiš celý počítač. Diely si môžeš prezrieť aj samostatne medzi <a class="link" href="/komponenty/">PC komponentmi</a>: <a class="link" href="/komponenty/procesory/">procesor</a>, <a class="link" href="/komponenty/graficke-karty/">grafické karty</a>, <a class="link" href="/komponenty/zakladne-dosky/">základné dosky</a>, <a class="link" href="/komponenty/operacne-pamate/">operačná pamäť</a>, <a class="link" href="/komponenty/ssd-disky/">SSD disk</a>, <a class="link" href="/komponenty/pocitacove-zdroje/">zdroj do PC</a> a <a class="link" href="/komponenty/pc-skrine/">PC skriňa</a>.
+    </p>
   </section>
 
   <section aria-labelledby="faq-h">

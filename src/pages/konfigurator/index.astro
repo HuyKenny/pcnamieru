@@ -43,15 +43,28 @@ const jsonld = [
     inLanguage: 'sk',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    description: 'Nezávislý PC konfigurátor s kontrolou kompatibility a cenami zo slovenských obchodov.',
     featureList: ['Kontrola kompatibility komponentov', 'Ceny zo slovenských obchodov', 'Návrh zostavy podľa účelu a rozpočtu', 'Namerané FPS grafických kariet', 'Najlacnejší nákup naprieč obchodmi'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Ako si zostaviť PC v konfigurátore',
+    inLanguage: 'sk',
+    step: [
+      ['Vyber účel a rozpočet', 'Povedz, na čo počítač potrebuješ (hry, práca, strih videa) a koľko chceš minúť.'],
+      ['Skontroluj navrhnutú zostavu', 'Konfigurátor navrhne kompatibilné diely a pri každom vysvetlí prečo.'],
+      ['Uprav diely', 'Vymeň komponenty za lacnejšie alebo lepšie alternatívy; kontrola kompatibility beží znova.'],
+      ['Porovnaj ceny a nakúp', 'Pri každom diele vidíš ponuky obchodov; nakupuješ priamo v obchode.'],
+    ].map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })),
   },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
 ];
 ---
 
 <Base
-  title="PC konfigurátor zadarmo s kontrolou kompatibility"
-  description="PC konfigurátor zadarmo: povedz, na čo počítač potrebuješ a koľko chceš minúť. Konfigurátor PC navrhne kompatibilnú zostavu zo cien slovenských obchodov a prevedie ťa skladaním PC krok za krokom."
+  title="PC konfigurátor zadarmo: zostav si počítač online"
+  description="PC konfigurátor zadarmo: konfigurátor PC navrhne zostavu podľa účelu a rozpočtu, skontroluje kompatibilitu a porovná ceny zo slovenských obchodov."
   jsonld={jsonld}
 >
   <div class="wrap pt-5">

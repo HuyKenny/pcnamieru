@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
 
 - [Konfigurátor PC](${u('/konfigurator/')}): sprievodca podľa účelu a rozpočtu, voľný a expertný konfigurátor s kontrolou kompatibility
 - [Hotové zostavy](${u('/zostavy/')}): PC zostavy podľa rozpočtu a účelu s nameranými FPS
-- [Komponenty](${u('/komponenty/')}): porovnanie cien v slovenských obchodoch
+- [PC komponenty](${u('/komponenty/')}): porovnanie cien v slovenských obchodoch
 - [Grafické karty: rebríček](${u('/najlepsie-graficke-karty/')}): cena za FPS
 - [História cien](${u('/historia-cien/')}): skutočne zaznamenaný vývoj cien
 - [Poradňa](${u('/poradna/')}) a [Slovník pojmov](${u('/slovnik/')})

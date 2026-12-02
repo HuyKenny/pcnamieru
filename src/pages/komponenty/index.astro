@@ -5,17 +5,35 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import { CATEGORIES } from '@/lib/catalog/categories';
 import { byCat } from '@/lib/data';
 import { formatCzk } from '@/lib/pricing';
+import { SITE, czDate } from '@/lib/site';
+import { catalog } from '@/lib/data';
 const cats = CATEGORIES.map((c) => {
   const items = byCat(c.key).filter((p) => p.offers.length);
   return { c, n: items.length, low: items.length ? Math.min(...items.map((p) => p.offers[0]!.price)) : null };
 });
+const total = cats.reduce((a, x) => a + x.n, 0);
+const lowAll = Math.min(...cats.map((x) => x.low ?? Infinity));
+const faq: [string, string][] = [
+  ['Aké PC komponenty potrebujem na zloženie počítača?', 'Minimum je procesor, základná doska, operačná pamäť, disk, zdroj a skriňa. Na hranie pribudne grafická karta, k procesoru väčšinou chladič. Procesor so zabudovanou grafikou vie podať obraz aj bez grafickej karty.'],
+  ['V akom poradí vyberať počítačové komponenty?', 'Najprv účel a rozpočet, potom grafická karta a procesor, k nim základná doska s rovnakou päticou, pamäte podľa typu dosky, disk, zdroj a nakoniec skriňa, do ktorej sa všetko zmestí.'],
+  ['Ako zistím, že sa komponenty do PC k sebe hodia?', 'Skontroluj päticu procesora a dosky, typ pamätí (DDR4 alebo DDR5), formát dosky voči skrini, dĺžku grafiky a výšku chladiča voči skrini a výkon zdroja. PC konfigurátor to overuje za teba.'],
+  ['Odkiaľ sú ceny počítačových komponentov?', 'Zo slovenských obchodov. Ceny aktualizujeme každý deň a pri každom produkte ukazujeme najnižšiu cenu aj ponuky ďalších obchodov. Nakupuješ priamo v obchode, my tovar nepredávame.'],
+  ['Môžem kúpiť komponenty v rôznych obchodoch?', 'Áno. Konfigurátor vie vypočítať aj najlacnejší nákup rozdelený medzi viac obchodov, rátať však treba s dopravou každého z nich.'],
+  ['Oplatí sa kupovať použité komponenty?', 'Pri grafických kartách môže, ale je tu riziko opotrebenia a bez záruky. Čo treba skontrolovať, rozoberá poradňa v článku o použitej grafickej karte z bazáru.'],
+];
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'PC komponenty', url: `${SITE.url}/komponenty/`, inLanguage: 'sk', description: 'Počítačové komponenty s cenami zo slovenských obchodov.' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'PC komponenty podľa kategórií', numberOfItems: cats.length, itemListElement: cats.map(({ c }, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/komponenty/${c.slug}/`, name: c.name })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const desc = `PC komponenty: procesory, grafické karty, dosky, pamäte a disky. Počítačové komponenty${Number.isFinite(lowAll) ? ` od ${formatCzk(lowAll)}` : ''} zo slovenských obchodov s parametrami a kontrolou kompatibility.`;
 ---
 
-<Base title="Počítačové komponenty – porovnanie cien" description="Procesory, grafické karty, základné dosky, pamäte, disky, zdroje, skrine, chladenie a periférie s parametrami a cenami zo slovenských obchodov.">
+<Base title="PC komponenty: porovnanie cien a parametrov" description={desc} jsonld={jsonld}>
   <div class="wrap pt-5">
-    <Breadcrumbs items={[{ name: 'Komponenty', href: '/komponenty/' }]} />
-    <h1 class="mt-4 text-[28px] font-semibold">Komponenty</h1>
-    <p class="mt-1 max-w-[70ch] text-ink-2">Diely na stavbu počítača aj periférie. Pri každom produkte vidíš parametre dôležité pre kompatibilitu a najnižšiu cenu v zapojených obchodoch.</p>
+    <Breadcrumbs items={[{ name: 'PC komponenty', href: '/komponenty/' }]} />
+    <h1 class="mt-4 text-[28px] font-semibold">PC komponenty: porovnanie cien na Slovensku</h1>
+    <p class="mt-1 max-w-[70ch] text-ink-2">Počítačové komponenty aj periférie na jednom mieste. Pri každom produkte vidíš parametre dôležité pre kompatibilitu a najnižšiu cenu v slovenských obchodoch (ceny k {czDate(catalog().lastImport)}, spolu {total.toLocaleString('sk-SK')} produktov s cenou).</p>
     {
       [true, false].map((core) => (
         <section class="mt-8">
@@ -28,7 +46,7 @@ const cats = CATEGORIES.map((c) => {
                   <a href={`/komponenty/${c.slug}/`} class="card card-hover flex h-full items-center gap-3 p-4 no-underline">
                     <img src={asset(`/images/categories/${c.key}.webp`)} alt="" width="52" height="52" loading="lazy" class="h-14 w-14 shrink-0 rounded-xl bg-bg-3" />
                     <span class="min-w-0">
-                      <span class="block font-medium">{c.name}</span>
+                      <span class="block font-medium">{c.name}<span class="sr-only"> – porovnanie cien</span></span>
                       <span class="block text-[13px] text-muted">{n ? `${n} produktov · od ${formatCzk(low)}` : 'zatiaľ bez ponúk'}</span>
                     </span>
                   </a>
@@ -38,5 +56,26 @@ const cats = CATEGORIES.map((c) => {
         </section>
       ))
     }
+
+    <section class="mt-10 grid max-w-[78ch] gap-3 text-[15.5px] leading-relaxed text-ink-2" aria-labelledby="buy-h">
+      <h2 id="buy-h" class="text-[24px] font-semibold text-ink">Ako sa PC skladá z komponentov</h2>
+      <p>Počítač nie je jedna vec, ale zostava dielov, ktoré musia do seba zapadnúť. Základ tvoria <a class="link" href="/komponenty/procesory/">procesor</a> a <a class="link" href="/komponenty/zakladne-dosky/">základná doska</a>: majú mať rovnakú päticu a doska určuje, aký typ <a class="link" href="/komponenty/operacne-pamate/">operačnej pamäte</a> (DDR4 alebo DDR5) do nej patrí. Dáta uložíš na <a class="link" href="/komponenty/ssd-disky/">SSD disk</a>, prípadne na lacnejší <a class="link" href="/komponenty/hdd-disky/">pevný disk</a>. Pri hrách k tomu pribudne <a class="link" href="/komponenty/graficke-karty/">grafická karta</a>, ktorá rozhoduje o FPS.</p>
+      <p>Všetko napája <a class="link" href="/komponenty/pocitacove-zdroje/">zdroj do PC</a> a drží to pokope <a class="link" href="/komponenty/pc-skrine/">PC skriňa</a>. Procesor zvyčajne potrebuje aj <a class="link" href="/komponenty/chladice-procesora/">chladič na procesor</a>. Tieto komponenty do PC sa nekupujú nezávisle: grafika musí vojsť do skrine, chladič pod bočný panel a zdroj musí uniesť príkon celej zostavy.</p>
+      <h3 class="mt-2 text-[18px] font-semibold text-ink">V akom poradí vyberať</h3>
+      <p>Začni účelom a rozpočtom. Pri hernom počítači najprv zvoľ grafickú kartu a k nej procesor, potom základnú dosku s vhodnou päticou, pamäte, disk, zdroj a nakoniec skriňu. Pri kancelárskom PC stačí procesor s integrovanou grafikou. Ak nechceš hádať, nechaj to na <a class="link" href="/konfigurator/">PC konfigurátore</a>: strážime kompatibilitu a ukážeme, kde je každý diel lacnejší.</p>
+      <p>Viac o výbere nájdeš v poradni: <a class="link" href="/poradna/ako-zostavit-pocitac/">ako zostaviť počítač</a>, <a class="link" href="/poradna/ako-vybrat-procesor/">ako vybrať procesor</a>, <a class="link" href="/poradna/ako-vybrat-graficku-kartu/">ako vybrať grafickú kartu</a> a <a class="link" href="/poradna/ako-vybrat-zdroj/">ako vybrať zdroj</a>. Keď chceš hotový návrh, pozri <a class="link" href="/zostavy/">PC zostavy</a> alebo <a class="link" href="/herne-pc/">herné PC podľa rozpočtu</a>.</p>
+      <p>Počítačové komponenty kupuješ priamo v obchode; my ich nepredávame, ceny len porovnávame a radíme podľa ceny, nie podľa provízie. Periférie ako monitor, herná myš, herná klávesnica či herné slúchadlá nájdeš v druhej časti prehľadu.</p>
+    </section>
+    <section class="mt-10" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="text-[24px] font-semibold">Časté otázky o počítačových komponentoch</h2>
+      <div class="mt-3 grid max-w-[78ch] gap-2">
+        {faq.map(([q, a], i) => (
+          <details class="rounded-md border-2 border-line px-4 py-2.5" open={i === 0}>
+            <summary class="cursor-pointer font-bold">{q}</summary>
+            <p class="mt-1.5 text-[14.5px] text-ink-2">{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   </div>
 </Base>

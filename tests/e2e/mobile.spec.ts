@@ -12,7 +12,7 @@ for (const path of ['/', '/konfigurator/', '/konfigurator/expert/', '/konfigurat
 test('mobile menu opens and links work', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Menu').click();
-  await page.locator('[data-menu]').getByRole('link', { name: 'Komponenty', exact: true }).click();
+  await page.locator('[data-menu]').getByRole('link', { name: 'PC komponenty', exact: true }).click();
   await expect(page).toHaveURL(/\/komponenty\/$/);
 });
 

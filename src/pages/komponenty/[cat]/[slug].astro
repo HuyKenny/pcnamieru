@@ -182,7 +182,7 @@ const ownFacets = product ? allFacets().filter((f) => f.cat === product!.cat && 
   preloadImage={product?.img ? { src: imgAt(product.img, 600)!, srcset: `${imgAt(product.img, 300)} 300w, ${imgAt(product.img, 600)} 600w`, sizes: '(min-width: 1024px) 400px, 92vw' } : undefined}
 >
   <div class="wrap pt-5">
-    <Breadcrumbs items={[{ name: 'Komponenty', href: '/komponenty/' }, { name: cat.name, href: `/komponenty/${cat.slug}/` }, { name: product?.name ?? facet!.h1, href: product ? productUrl(product) : `/komponenty/${cat.slug}/${facet!.slug}/` }]} />
+    <Breadcrumbs items={[{ name: 'PC komponenty', href: '/komponenty/' }, { name: cat.name, href: `/komponenty/${cat.slug}/` }, { name: product?.name ?? facet!.h1, href: product ? productUrl(product) : `/komponenty/${cat.slug}/${facet!.slug}/` }]} />
   </div>
 
   {
