@@ -1,8 +1,8 @@
 ---
-title: "SSD vs. HDD: rozdiel, rýchlosť a čo vybrať"
+title: "SSD disk vs. HDD: rozdiel, rýchlosť a čo vybrať"
 description: "SSD, alebo HDD? Rozdiel v rýchlosti, hlučnosti, odolnosti a cene za gigabajt. Kedy stačí klasický pevný disk a prečo systém patrí vždy na SSD."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ssd-vs-hdd-1200.webp
   alt: "SSD disk NVMe vedľa klasického pevného disku a CD"
@@ -17,6 +17,8 @@ sources:
     url: https://en.wikipedia.org/wiki/Hard_disk_drive
   - title: "Crucial – čo je SSD"
     url: https://www.crucial.com/articles/about-ssd/what-is-an-ssd
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
 related: [ssd-nvme-alebo-sata, ako-vybrat-stolny-pocitac]
 ---
 
@@ -41,3 +43,7 @@ HDD má stále nižšiu cenu za gigabajt a hodí sa na veľké úložiská: zál
 - **Archív a zálohy:** HDD je lacnejšie úložisko.
 
 Najčastejšia zostava: SSD 1–2 TB na systém a hry, k tomu prípadne HDD na dáta. Medzi typmi SSD (NVMe, SATA) vyberieš podľa článku [SSD: NVMe, alebo SATA](/poradna/ssd-nvme-alebo-sata/).
+
+## Ceny v katalógu
+
+Orientačne (stav 2. 12. 2026, ceny sa menia): 512 GB SSD začína v našom katalógu približne na 75 € a 500 GB HDD približne na 89 €, takže pri malých kapacitách SSD cenu už nepredbieha. HDD sa oplatí pri veľkých kapacitách, napríklad 8 TB približne od 410 €. Ponuky nájdeš v kategóriách [SSD disky](/komponenty/ssd-disky/), [SATA SSD](/komponenty/ssd-disky/sata/) a [HDD disky](/komponenty/hdd-disky/). Pojem vysvetľuje [slovník: SSD](/slovnik/ssd/), rozdiel medzi typmi SSD v článku [SSD: NVMe, alebo SATA](/poradna/ssd-nvme-alebo-sata/).

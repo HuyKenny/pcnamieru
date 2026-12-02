@@ -1,6 +1,6 @@
 ---
 title: "Externá grafická karta (eGPU): ako funguje a oplatí sa?"
-description: "Externá grafická karta pre notebook: ako eGPU funguje cez Thunderbolt, USB4 alebo OCuLink, aké sú obmedzenia rýchlosti, čo potrebuješ a kedy je lepší stolný PC."
+description: "Externá grafická karta (eGPU) pre notebook: ako funguje cez Thunderbolt, USB4 alebo OCuLink, aké má obmedzenia a kedy je lepší stolný PC."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

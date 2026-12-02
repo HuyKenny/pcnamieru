@@ -1,8 +1,8 @@
 ---
-title: "Ako vybrať herný počítač: 7 vecí, na ktorých záleží"
-description: "Ako vybrať herný počítač, aby hry bežali plynulo: grafika podľa monitora, procesor, RAM, disk, zdroj a chladenie. Čo strážiť pri hotovom aj poskladanom hernom PC."
+title: "Herný počítač: ako vybrať, 7 vecí, na ktorých záleží"
+description: "Herný počítač: ako vybrať grafiku podľa monitora, procesor, RAM, SSD a zdroj. Na čo si dať pozor pri hotovom aj poskladanom hernom PC."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-herny-pocitac-1200.webp
   alt: "Herný stôl s počítačom, monitorom a podsvietením"
@@ -17,6 +17,12 @@ sources:
     url: https://www.amd.com/en/products/graphics/desktops/radeon.html
   - title: "ComputerBase – test grafických kariet 2026"
     url: https://www.computerbase.de/
+  - title: "Zákon č. 102/2014 Z. z. o ochrane spotrebiteľa pri predaji tovaru na diaľku (odstúpenie od zmluvy do 14 dní)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2014/102/
+  - title: "Slovenská obchodná inšpekcia (SOI) – ochrana spotrebiteľa"
+    url: https://www.soi.sk/
+  - title: "Zákon č. 40/1964 Zb., Občiansky zákonník (záruka pri spotrebiteľskej zmluve)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1964/40/
 related: [ako-vybrat-graficku-kartu, kolko-stoji-pocitac, poskladat-pc-alebo-kupit-hotove]
 ---
 
@@ -55,3 +61,21 @@ Skriňa s dobrým prúdením vzduchu a aspoň dvoma ventilátormi, chladič proc
 Presný model grafiky (nielen „RTX“), kapacitu a počet modulov RAM, značku a výkon zdroja. Keď výrobca zdroj neuvádza, buď opatrný.
 
 Hotové zostavy podľa rozpočtu s nameranými FPS nájdeš na stránke [Herné PC](/herne-pc/), vlastnú zostavu ti navrhne [konfigurátor](/konfigurator/?ucel=gaming).
+
+## Kde kúpiť herný počítač a aké práva máš
+
+Ak hotový herný počítač kupuješ cez internet, máš ako spotrebiteľ na Slovensku 14 dní na odstúpenie od zmluvy bez udania dôvodu a zákonnú záruku 24 mesiacov. Pozor: keď ti obchod počítač zloží na zákazku podľa tvojich požiadaviek, môže sa odstúpenie od zmluvy vzťahovať inak, preto si to prečítaj v obchodných podmienkach ešte pred objednávkou. Pri sporoch s predajcom ti môže pomôcť Slovenská obchodná inšpekcia (SOI).
+
+Hotové herné počítače v ponuke obchodov nájdeš v sekcii [Hotové PC: herné](/hotove-pc/herne/), vlastnú zostavu podľa rozpočtu vyberieš zo [zostáv](/zostavy/).
+
+## Koľko stojí herný počítač?
+
+Záleží najmä na grafickej karte. Naše herné zostavy sú rozdelené podľa stropu rozpočtu, napríklad [herný PC do 1 000 €](/zostavy/herne-pc-do-1000-eur/) alebo [do 1 400 €](/zostavy/herne-pc-do-1400-eur/). Ceny sa menia každý deň, preto ich tu nepíšeme natvrdo. Prehľad cien podľa účelu je v článku [Koľko stojí počítač](/poradna/kolko-stoji-pocitac/).
+
+## Je lepší herný počítač hotový, alebo poskladaný?
+
+Poskladaný ti dá výber každého dielu a často je lacnejší, hotový ušetrí čas a má jedno miesto na reklamáciu. Podrobne: [Poskladať PC, alebo kúpiť hotové](/poradna/poskladat-pc-alebo-kupit-hotove/).
+
+## Stačí na hranie 16 GB RAM?
+
+Pre nové hry je to minimum, pohodlný štandard je 32 GB v dvoch moduloch. Viac v článku [Koľko RAM potrebuješ](/poradna/kolko-ram-potrebujem/).

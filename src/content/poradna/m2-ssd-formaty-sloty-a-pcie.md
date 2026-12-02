@@ -32,10 +32,10 @@ related: [ssd-nvme-alebo-sata, ako-vybrat-zakladnu-dosku, ssd-vs-hdd]
 |---|---|---|
 | 2230 | 22 × 30 mm | kompaktné zariadenia a malé notebooky |
 | 2242 | 22 × 42 mm | kompaktné notebooky a mini PC |
-| 2280 | 22 × 80 mm | stolové dosky, najbežnejšia voľba |
+| 2280 | 22 × 80 mm | stolné dosky, najbežnejšia voľba |
 | 22110 | 22 × 110 mm | dlhšie disky, hlavne pre servery a pracovné stanice |
 
-Do stolového PC sa najčastejšie kupuje **2280**. Základná doska má pri slote otvory pre zaisťovaciu skrutku na niekoľkých vzdialenostiach, takže si pred nákupom over v manuáli, aké dĺžky disku tvoj slot prijme. Kratšie disky (2230, 2242) sa kupujú hlavne do kompaktných zariadení.
+Do stolného PC sa najčastejšie kupuje **2280**. Základná doska má pri slote otvory pre zaisťovaciu skrutku na niekoľkých vzdialenostiach, takže si pred nákupom over v manuáli, aké dĺžky disku tvoj slot prijme. Kratšie disky (2230, 2242) sa kupujú hlavne do kompaktných zariadení.
 
 ## SATA, alebo NVMe: rozhoduje kľúč a rozhranie
 

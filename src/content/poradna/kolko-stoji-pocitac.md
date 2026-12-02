@@ -1,8 +1,8 @@
 ---
-title: "Koľko stojí počítač: ceny zostáv podľa účelu, aktuálne"
-description: "Koľko dnes stojí kancelársky, herný alebo pracovný počítač? Ceny kompatibilných zostáv z dnešných ponúk obchodov, čo ovplyvňuje cenu a kde ušetríš."
+title: "Koľko stojí herný a kancelársky počítač: ceny zostáv"
+description: "Koľko stojí kancelársky, herný alebo pracovný počítač? Ceny kompatibilných zostáv z dnešných ponúk obchodov, čo cenu ovplyvňuje a kde ušetríš."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 live: prices
 image:
   src: /images/poradna/kolko-stoji-pocitac-1200.webp
@@ -16,6 +16,10 @@ sources:
     url: https://pcnamieru.sk/metodika-cien/
   - title: "Zákon č. 40/1964 Zb., Občiansky zákonník"
     url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1964/40/
+  - title: "Zákon č. 102/2014 Z. z. o ochrane spotrebiteľa pri predaji tovaru na diaľku (odstúpenie od zmluvy do 14 dní)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2014/102/
+  - title: "Slovenská obchodná inšpekcia (SOI) – ochrana spotrebiteľa"
+    url: https://www.soi.sk/
 related: [ako-vybrat-herny-pocitac, ako-vybrat-stolny-pocitac, poskladat-pc-alebo-kupit-hotove]
 ---
 
@@ -39,3 +43,11 @@ Na otázku „koľko stojí počítač“ neexistuje jedno číslo. Záleží, n
 ## Poskladať, alebo kúpiť hotové?
 
 Poskladané PC býva lacnejšie a vieš presne, čo v ňom je; hotové má jednu záruku na celok. V [konfigurátore](/konfigurator/) ti po poskladaní ukážeme porovnateľný hotový počítač z ponuky obchodov aj rozdiel v cene. Viac v článku [Poskladať PC, alebo kúpiť hotové?](/poradna/poskladat-pc-alebo-kupit-hotove/)
+
+## Koľko stojí herný počítač a koľko kancelársky?
+
+Herné zostavy máme rozdelené podľa stropu rozpočtu od 600 € do 2 400 €: pozri napríklad [herný PC do 800 €](/zostavy/herne-pc-do-800-eur/), [do 1 200 €](/zostavy/herne-pc-do-1200-eur/) alebo [do 2 000 €](/zostavy/herne-pc-do-2000-eur/). Kancelárske zostavy sú v sekcii [Kancelárske PC](/zostavy/kancelarske-pc/), hotové počítače v sekcii [Hotové PC](/hotove-pc/). Ceny sa menia každý deň, preto sú vždy aktuálne len na týchto stránkach.
+
+## Ceny sú s DPH a máš práva spotrebiteľa
+
+Ceny v slovenských obchodoch sú pre spotrebiteľov uvádzané s DPH. Pri nákupe cez internet máš 14 dní na odstúpenie od zmluvy a 24 mesiacov záruky, viac v článku [Poskladať PC, alebo kúpiť hotové](/poradna/poskladat-pc-alebo-kupit-hotove/).

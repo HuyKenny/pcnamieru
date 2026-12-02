@@ -1,8 +1,8 @@
 ---
-title: "Ako zostaviť PC v konfigurátore: návod krok za krokom"
-description: "Zostavenie PC online za pár minút: ako v konfigurátore PC vybrať účel a rozpočet, prejsť diely s alternatívami, čítať kontrolu kompatibility a nakúpiť najlacnejšie."
+title: "Konfigurátor PC: ako zostaviť počítač krok za krokom"
+description: "Zostav PC online za pár minút: v konfigurátore vyber účel a rozpočet, prejdi diely s alternatívami, čítaj kontrolu kompatibility a nakúp výhodne."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-zostavit-pc-v-konfiguratori-1200.webp
   alt: "Ruky pri montáži základnej dosky do počítača"
@@ -73,3 +73,7 @@ Všetky tri režimy zdieľajú jednu zostavu, takže medzi nimi môžeš prepín
 Keď dorazí krabica, drž sa [návodu na poskladanie PC](/navod/ako-poskladat-pc/). Má 12 krokov od procesora po prvé spustenie. Ak staviaš počítač prvýkrát, rátaj s popoludním.
 
 Nie si si istý, či sa vôbec oplatí skladať? Prečítaj si [Poskladať PC, alebo kúpiť hotové](/poradna/poskladat-pc-alebo-kupit-hotove/).
+
+## Nechceš skladať od nuly?
+
+Hotové návrhy podľa rozpočtu nájdeš v sekcii [Zostavy](/zostavy/), napríklad [herné PC do 1 000 €](/zostavy/herne-pc-do-1000-eur/) alebo [kancelárske PC](/zostavy/kancelarske-pc/), a hotové počítače v sekcii [Hotové PC](/hotove-pc/). Každú zostavu môžeš otvoriť v konfigurátore a upraviť.

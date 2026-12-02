@@ -1,14 +1,14 @@
 ---
 term: "TDP"
 title: "Čo je TDP procesora a grafiky a čo hovorí o chladení"
-description: "Čo znamená TDP (thermal design power) pri procesore a grafike, prečo nehovorí presne, koľko wattov komponent spotrebuje, a ako podľa neho vybrať chladič a zdroj."
+description: "Čo znamená TDP pri procesore a grafike, prečo nehovorí presne o spotrebe, aký chladič a zdroj k nemu vybrať a prečo to nie je skutočný príkon."
 updated: "2026-11-30"
 category: /komponenty/procesory/
 guide: /poradna/ako-vybrat-procesor/
 sources:
   - title: "Wikipedia – Thermal design power"
     url: https://en.wikipedia.org/wiki/Thermal_design_power
-  - title: "AMD – procesory Ryzen pre stolové počítače"
+  - title: "AMD – procesory Ryzen pre stolné počítače"
     url: https://www.amd.com/en/products/processors/desktops/ryzen.html
 ---
 

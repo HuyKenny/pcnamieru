@@ -1,8 +1,8 @@
 ---
-title: "SSD disk: NVMe, alebo SATA? A koľko TB potrebuješ"
+title: "SSD disk: NVMe, alebo SATA? Aký veľký vybrať"
 description: "Rozdiel medzi SSD NVMe a SATA, čo znamená PCIe 4.0 a 5.0, formát M.2 2280 a aký veľký disk vybrať na systém, hry a prácu."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ssd-nvme-alebo-sata-1200.webp
   alt: "Dva SSD disky M.2 NVMe na sivom povrchu"
@@ -17,6 +17,8 @@ sources:
     url: https://www.crucial.com/articles/about-ssd/m2-with-pcie-or-sata
   - title: "Wikipedia – M.2"
     url: https://en.wikipedia.org/wiki/M.2
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
 related: [ako-vybrat-zakladnu-dosku, ako-zostavit-pocitac]
 ---
 
@@ -55,3 +57,11 @@ Moderné hry často zaberajú desiatky GB, preto sa pri hernom PC oplatí 1–2 
 Rozhranie a formát diskov nájdeš v parametroch v kategórii [SSD disky](/komponenty/ssd-disky/).
 
 Rozmery 2230, 2242 a 2280, kľúče a sloty na doske rozoberá článok [M.2 SSD: formáty, sloty a PCIe](/poradna/m2-ssd-formaty-sloty-a-pcie/).
+
+## Koľko stojí SSD disk?
+
+Orientačne podľa nášho katalógu (stav 2. 12. 2026, ceny sa menia): 1 TB SATA SSD začína približne na 136 € a 1 TB NVMe s PCIe 4.0 približne na 155 €, takže rozdiel je dnes malý. Disk 2 TB NVMe začína približne na 270 € a 512 GB M.2 približne na 88 €. Ponuky nájdeš v kategóriách [SSD NVMe](/komponenty/ssd-disky/nvme/), [SSD 1 TB](/komponenty/ssd-disky/1-tb/) a [SSD 2 TB](/komponenty/ssd-disky/2-tb/). Pojmy vysvetľuje [slovník: NVMe](/slovnik/nvme/) a [slovník: M.2](/slovnik/m2/).
+
+## Aký SSD disk kúpiť do herného PC?
+
+Pre hranie sa oplatí NVMe s kapacitou 1 TB alebo 2 TB, pretože moderné hry zaberajú desiatky GB. Doska musí mať voľný slot M.2, viac v článku [Ako vybrať základnú dosku](/poradna/ako-vybrat-zakladnu-dosku/) a v celej zostave v [Ako vybrať herný počítač](/poradna/ako-vybrat-herny-pocitac/).

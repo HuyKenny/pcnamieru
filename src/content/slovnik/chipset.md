@@ -1,7 +1,7 @@
 ---
 term: "Čipová sada (chipset)"
 title: "Čo je čipová sada (chipset) základnej dosky"
-description: "Čo je čipset základnej dosky: čip, ktorý určuje, koľko portov USB, SATA a liniek PCIe doska ponúka a aké funkcie podporuje. Ako sa líši od pätice procesora."
+description: "Čo je čipset základnej dosky: čip, ktorý určuje počet portov USB, SATA a liniek PCIe a funkcie dosky. Ako sa líši od pätice procesora."
 updated: "2026-11-30"
 category: /komponenty/zakladne-dosky/
 guide: /poradna/ako-vybrat-zakladnu-dosku/

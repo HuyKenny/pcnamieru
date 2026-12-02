@@ -1,8 +1,8 @@
 ---
 title: "DDR4 vs. DDR5: rozdiely a kompatibilita"
-description: "Prečo sa DDR5 nedá zasunúť do dosky pre DDR4, ktoré platformy podporujú ktorý typ a čo znamenajú profily XMP a EXPO."
+description: "DDR4 vs. DDR5: prečo sa DDR5 nezasunie do dosky pre DDR4, ktoré platformy podporujú ktorý typ a čo znamenajú profily XMP a EXPO."
 published: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ddr4-vs-ddr5-1200.webp
   alt: "Dva moduly pamäte DDR5 na žltom pozadí"
@@ -17,6 +17,8 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen.html
   - title: "Intel – databáza špecifikácií procesorov (ARK)"
     url: https://www.intel.com/content/www/us/en/ark.html
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
 related: [kolko-ram-potrebujem, ako-zostavit-pocitac]
 ---
 
@@ -51,3 +53,7 @@ Pamäte sa po inštalácii spúšťajú na základnej rýchlosti podľa JEDEC. V
 ## Koľko modulov
 
 Dva moduly využijú dvojkanálový režim. Pri DDR5 výrobcovia dosiek pre osadenie štyroch modulov zvyčajne uvádzajú nižšiu dosiahnuteľnú frekvenciu než pre dva — preto náš konfigurátor pri štyroch moduloch DDR5 zobrazí upozornenie. Koľko kapacity potrebuješ, rieši článok [Koľko RAM potrebujem](/poradna/kolko-ram-potrebujem/).
+
+## Ceny a výber
+
+Orientačne podľa nášho katalógu (stav 2. 12. 2026, ceny sa menia a pamäte sú teraz mimoriadne drahé): sada 2 × 8 GB DDR4 začína približne na 160 €, sada 2 × 8 GB DDR5 približne na 375 €, 2 × 16 GB DDR4 približne na 295 € a 2 × 16 GB DDR5 približne na 545 €. Rozdiel v cene sa preto pri skladaní oplatí započítať pri výbere platformy. Ponuky nájdeš v kategóriách [DDR4](/komponenty/operacne-pamate/ddr4/), [DDR5](/komponenty/operacne-pamate/ddr5/) a [DDR5 32 GB](/komponenty/operacne-pamate/ddr5-32-gb/). Pojmy vysvetľuje [slovník: RAM](/slovnik/ram/) a [slovník: XMP a EXPO](/slovnik/xmp-expo/). Typ pamätí viaže doska, preto začni článkom [Ako vybrať základnú dosku](/poradna/ako-vybrat-zakladnu-dosku/).

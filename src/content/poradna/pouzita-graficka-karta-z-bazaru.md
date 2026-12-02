@@ -1,8 +1,8 @@
 ---
 title: "Použitá grafická karta z bazáru: ako sa nenechať oklamať"
-description: "Ako kúpiť použitú grafickú kartu z bazáru: kontrola pred kúpou, overenie modelu a pamäte v GPU-Z, test po kúpe, záruka u predajcu a súkromnej osoby a varovné signály."
+description: "Ako kúpiť použitú grafickú kartu z bazáru: kontrola pred kúpou, overenie v GPU-Z, test po kúpe, záruka u predajcu a súkromnej osoby."
 published: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-02"
 image:
   src: /images/poradna/pouzita-graficka-karta-z-bazaru-1200.webp
   alt: "Detail grafickej karty s kovovým chladičom a ventilátormi"
@@ -17,6 +17,10 @@ sources:
     url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1964/40/
   - title: "Wikipedia – Graphics processing unit"
     url: https://en.wikipedia.org/wiki/Graphics_processing_unit
+  - title: "Zákon č. 102/2014 Z. z. o ochrane spotrebiteľa pri predaji tovaru na diaľku (odstúpenie od zmluvy do 14 dní)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2014/102/
+  - title: "Slovenská obchodná inšpekcia (SOI) – ochrana spotrebiteľa"
+    url: https://www.soi.sk/
 related: [ako-vybrat-graficku-kartu, ako-otestovat-novy-pocitac, ako-vymenit-graficku-kartu]
 ---
 
@@ -87,3 +91,7 @@ Karta musí do skrine a zdroj ju musí utiahnuť. Postup montáže popisuje čl�
 3. Over model a pamäť v GPU-Z ešte pred zaplatením.
 4. Po kúpe kartu hneď záťažovo otestuj.
 5. Pri pochybnostiach kúpu nechaj tak.
+
+## Práva spotrebiteľa pri bazáre
+
+Spotrebiteľské práva (14 dní na odstúpenie pri nákupe na diaľku a záruka) sa vzťahujú na nákup od predajcu, ktorý je podnikateľ. Pri kúpe od súkromnej osoby ich nemáš, preto spoliehaj na písomnú dohodu a dôkladnú kontrolu pred kúpou. Pri podnikateľovi a spore sa môžeš obrátiť na SOI.

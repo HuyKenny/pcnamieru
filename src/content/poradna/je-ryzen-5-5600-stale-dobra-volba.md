@@ -2,7 +2,7 @@
 title: "Je Ryzen 5 5600 stále dobrá voľba? AM4, alebo AM5 dnes"
 description: "Ryzen 5 5600, 5600X a 5500 na pätici AM4 oproti Ryzenu 5 7500F, 7600 a 9600X na AM5: čo sa líši, kedy AM4 ešte dáva zmysel a kedy je lepšie začať na AM5."
 published: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-02"
 image:
   src: /images/poradna/je-ryzen-5-5600-stale-dobra-volba-1200.webp
   alt: "Detailný pohľad na základnú dosku s procesorom AMD"
@@ -19,7 +19,9 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html
   - title: "AMD – Ryzen 5 9600X"
     url: https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html
-related: [ako-vybrat-procesor, amd-alebo-intel, ddr4-vs-ddr5, ako-vybrat-zakladnu-dosku]
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
+related: [ako-vybrat-procesor, amd-alebo-intel, ddr4-vs-ddr5, ako-vybrat-zakladnu-dosku, ryzen-7-9800x3d-oplati-sa]
 ---
 
 **Ryzen 5 5600 je stále použiteľný procesor, ale na nový počítač sa už väčšinou oplatí AM5.** Rozhoduje, či máš doma DDR4 a dosku, alebo začínaš od nuly. Procesory Ryzen 5 5600, 5600X a 5500 patria na staršiu pätici **AM4**, novší Ryzen 5 7500F, 7600 a 9600X na **AM5**. Platforma potom určuje, aké pamäte, dosku a upgrady budeš mať.
@@ -65,3 +67,7 @@ Na hranie vo Full HD a QHD stačí **6 jadier**. Procesor je pri herných počí
 1. **Máš AM4 a DDR4?** Skús najprv procesor vymeniť: 5600X alebo 5500 podľa ceny.
 2. **Staviaš nový počítač?** Zvoľ AM5, najlacnejší šesťjadrový (7500F alebo 7600) a grafiku dostatočne silnú na tvoje hry.
 3. **Nemáš istotu, čo s čím?** Vo [voľnom konfigurátore](/konfigurator/volny/) vyberieš procesor a konfigurátor ukáže len dosky a pamäte, ktoré k nemu pasujú.
+
+## Ceny v katalógu
+
+Orientačne (stav 2. 12. 2026, ceny sa menia): Ryzen 5 5500 je v našom katalógu približne od 99 €, Ryzen 5 5600 približne od 134 €, Ryzen 5 9600X približne od 180 € a Ryzen 5 7600 približne od 190 €. Pri nových procesoroch preto rozdiel nemusí byť veľký a pri AM5 platíš aj za drahšie pamäte DDR5, pozri [DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/). Pre hranie s vrstvenou cache existuje aj [Ryzen 7 9800X3D](/poradna/ryzen-7-9800x3d-oplati-sa/).

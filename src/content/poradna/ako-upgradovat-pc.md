@@ -1,6 +1,6 @@
 ---
 title: "Upgrade PC: čo vymeniť ako prvé a čo pasuje k doske"
-description: "Ako upgradovať počítač bez zbytočných chýb: čo vymeniť ako prvé, kedy stačí SSD alebo RAM, ako overiť, že doska podporuje nový procesor, a kedy aktualizovať BIOS."
+description: "Upgrade PC bez zbytočných chýb: čo vymeniť ako prvé, kedy stačí SSD alebo RAM, či doska podporuje nový procesor a kedy aktualizovať BIOS."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

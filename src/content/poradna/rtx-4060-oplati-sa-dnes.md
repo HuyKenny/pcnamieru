@@ -1,6 +1,6 @@
 ---
 title: "RTX 4060 a RTX 4060 Ti: oplatí sa dnes? Namerané FPS"
-description: "RTX 4060 a 4060 Ti (8 a 16 GB) dnes: parametre od NVIDIA, namerané FPS RTX 4060 oproti RTX 5060 a RTX 3060 z jedného testu a kedy dáva zmysel staršia karta."
+description: "RTX 4060 a 4060 Ti dnes: parametre od NVIDIA, namerané FPS oproti RTX 5060 a RTX 3060 z jedného testu a kedy dáva staršia karta zmysel."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

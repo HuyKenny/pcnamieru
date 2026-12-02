@@ -1,6 +1,6 @@
 ---
 title: "Bottleneck v PC: čo to je a ako ho spoznať v praxi"
-description: "Čo je bottleneck (úzke hrdlo) v počítači, ako zistiť, či hru brzdí procesor, alebo grafika, a prečo neveriť kalkulačkám s percentami. Postup merania krok za krokom."
+description: "Čo je bottleneck (úzke hrdlo) v PC a ako zistiť, či hru brzdí procesor, alebo grafika. Prečo neveriť kalkulačkám s percentami. Postup merania."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

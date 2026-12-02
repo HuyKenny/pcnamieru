@@ -2,7 +2,7 @@
 title: "Ako vybrať procesor: pätica, jadrá, grafika a chladenie"
 description: "Ako vybrať procesor do stolného PC: pätica a kompatibilita s doskou, koľko jadier potrebuješ, čo znamenajú písmená F, K, X3D a G a kedy dokúpiť chladič."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-procesor-1200.webp
   alt: "Procesor so zlatými pinmi zblízka"
@@ -19,7 +19,7 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen/8000-series.html
   - title: "Wikipedia – LGA 1851"
     url: https://en.wikipedia.org/wiki/LGA_1851
-related: [ako-vybrat-zakladnu-dosku, ddr4-vs-ddr5, teplovodiva-pasta-a-chladenie]
+related: [ako-vybrat-zakladnu-dosku, ddr4-vs-ddr5, teplovodiva-pasta-a-chladenie, ryzen-7-9800x3d-oplati-sa]
 ---
 
 Procesor určuje, akú základnú dosku a aké pamäte môžeš použiť. Výber preto začína pri **pätici**, nie pri počte jadier.
@@ -63,3 +63,7 @@ Rozdiel medzi integrovanou a samostatnou grafikou popisujeme v článku [Integro
 Kompatibilitu s doskou a pamäťami skontroluje [konfigurátor](/konfigurator/).
 
 Staršiu platformu rieši článok [Je Ryzen 5 5600 stále dobrá voľba?](/poradna/je-ryzen-5-5600-stale-dobra-volba/). Či procesor nebrzdí grafiku, ukáže [postup merania bottlenecku](/poradna/bottleneck-co-to-je-a-ako-ho-poznat/).
+
+## Aký procesor vybrať na hranie?
+
+Na hranie je dôležitý výkon jedného jadra a veľkosť cache, preto sa pri hrách spomínajú procesory AMD s označením X3D. Konkrétny príklad je [Ryzen 7 9800X3D: pre koho je, chladenie a doska](/poradna/ryzen-7-9800x3d-oplati-sa/). Ponuky procesorov podľa pätice nájdeš v kategórii [AM5](/komponenty/procesory/socket-am5/) a [AM4](/komponenty/procesory/socket-am4/).

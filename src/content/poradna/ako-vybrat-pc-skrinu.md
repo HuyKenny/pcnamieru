@@ -2,7 +2,7 @@
 title: "Ako vybrať PC skriňu: formát, rozmery a chladenie"
 description: "Ako vybrať počítačovú skriňu: podporované formáty dosiek, maximálna dĺžka grafiky a výška chladiča, radiátory, ventilátory a konektory na prednom paneli."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-pc-skrinu-1200.webp
   alt: "Prázdna čierna PC skriňa na drevenom stole"
@@ -52,3 +52,7 @@ Všetky tri údaje uvádza výrobca skrine a [konfigurátor](/konfigurator/) ich
 ## Zhrnutie
 
 Najprv vyber grafiku, chladič a dosku, až potom skriňu, ktorá ich pojme. Skrine porovnáš v kategórii [PC skrine](/komponenty/pc-skrine/).
+
+## Kde pokračovať
+
+Skriňa musí sedieť s ostatnými dielmi: dĺžku karty overíš podľa článku [Ako vybrať grafickú kartu](/poradna/ako-vybrat-graficku-kartu/), výšku chladiča podľa [Vzduchový chladič, alebo AIO](/poradna/vzduchovy-chladic-alebo-aio/) a formát dosky podľa [Ako vybrať základnú dosku](/poradna/ako-vybrat-zakladnu-dosku/). Malé skrine nájdeš v kategóriách [skrine pre Micro-ATX](/komponenty/pc-skrine/pre-micro-atx/) a [skrine pre Mini-ITX](/komponenty/pc-skrine/pre-mini-itx/), hotovú ukážku v zostave [Kompaktný Mini-ITX PC](/zostavy/kompaktny-mini-itx-pc/).

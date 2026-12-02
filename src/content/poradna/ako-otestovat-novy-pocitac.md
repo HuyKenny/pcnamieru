@@ -1,8 +1,8 @@
 ---
 title: "Ako otestovať nový počítač: RAM, procesor, grafika, disk"
-description: "Ako po poskladaní otestovať nový počítač: test RAM v MemTest86, záťažový test procesora a grafiky, kontrola SSD a teplôt. Postup krok za krokom a čo robiť pri chybe."
+description: "Ako po poskladaní otestovať nový počítač: MemTest86 pre RAM, záťažový test procesora a grafiky, kontrola SSD a teplôt. Čo robiť pri chybe."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-otestovat-novy-pocitac-1200.webp
   alt: "Dva monitory s grafmi a nástrojmi na pracovnom stole"
@@ -19,6 +19,12 @@ sources:
     url: https://crystalmark.info/en/software/crystaldiskinfo/
   - title: "UL 3DMark – grafické testy"
     url: https://benchmarks.ul.com/3dmark
+  - title: "Zákon č. 102/2014 Z. z. o ochrane spotrebiteľa pri predaji tovaru na diaľku (odstúpenie od zmluvy do 14 dní)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2014/102/
+  - title: "Slovenská obchodná inšpekcia (SOI) – ochrana spotrebiteľa"
+    url: https://www.soi.sk/
+  - title: "Zákon č. 40/1964 Zb., Občiansky zákonník (záruka pri spotrebiteľskej zmluve)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1964/40/
 related: [ako-zostavit-pocitac, ako-zistit-komponenty-v-pc]
 ---
 
@@ -52,3 +58,9 @@ Grafický test (napr. **3DMark** alebo test grafiky v OCCT) alebo náročná hra
 4. Ak chyba zostane pri jednom diele, reklamuj ho v obchode, kde si ho kúpil.
 
 Postup poskladania nájdeš v [návode na poskladanie PC](/navod/ako-poskladat-pc/).
+
+## Prečo testovať hneď a čo robiť pri chybe
+
+Počítač otestuj čo najskôr po zložení a nenechávaj to na neskôr. Pri nákupe dielov cez internet môžeš ako spotrebiteľ od zmluvy odstúpiť do 14 dní od prevzatia tovaru (zákon č. 102/2014 Z. z.) a na nový tovar máš zákonnú záruku 24 mesiacov (Občiansky zákonník). Pri vadnom dieli ho reklamuješ u predajcu, od ktorého si ho kúpil, a predajca ju musí vybaviť do 30 dní. Ak sa nedohodneš, môžeš sa obrátiť na Slovenskú obchodnú inšpekciu (SOI).
+
+Aby si vedel určiť, ktorý diel je chybný, rob testy po jednom, v poradí z tohto článku. Ak ešte skladáš, pomôže [Ako zostaviť počítač](/poradna/ako-zostavit-pocitac/). Ak nevieš, čo v počítači vlastne máš, pozri [Ako zistiť, aké komponenty mám v PC](/poradna/ako-zistit-komponenty-v-pc/). Čo sa oplatí, keď reklamuješ jednotlivé diely a nie celý počítač, vysvetľuje [Poskladať PC, alebo kúpiť hotové](/poradna/poskladat-pc-alebo-kupit-hotove/).

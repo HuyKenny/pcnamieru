@@ -1,8 +1,8 @@
 ---
-title: "Ako zostaviť počítač: postup výberu a kontrola kompatibility"
-description: "V akom poradí vyberať komponenty, na čo sa pozerať v parametroch a ktoré kombinácie do seba nezapadnú."
+title: "Zostaviť PC: postup výberu a kontrola kompatibility"
+description: "Ako zostaviť počítač: v akom poradí vyberať komponenty, na čo sa pozerať v parametroch a ktoré kombinácie do seba nezapadnú. Postup od procesora po skriňu."
 published: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-zostavit-pocitac-1200.webp
   alt: "Ruka vkladá procesor do pätice na základnej doske"
@@ -61,3 +61,7 @@ Disky M.2 NVMe sa zasúvajú priamo do dosky — počet slotov M.2 je obmedzený
 Kontrolujeme pevnými pravidlami hodnoty z parametrov, ktoré uvádzajú obchody (prehľad v [metodike](/metodika-kompatibility/)). Ak údaj chýba, výsledok označíme ako „Nedá sa overiť“ — nikdy ho nepovažujeme za kompatibilný. Detaily ako presné umiestnenie konektorov alebo kolízia chladiča s vysokými pamäťami sa z dát zvyčajne zistiť nedajú; over ich v manuáli výrobcu.
 
 Keď budeš mať diely vybrané, prečítaj si [ako upgradovať PC](/poradna/ako-upgradovat-pc/) a [M.2 SSD: formáty, sloty a PCIe](/poradna/m2-ssd-formaty-sloty-a-pcie/).
+
+## Ako zostaviť počítač od nuly?
+
+Začni účelom a rozpočtom, potom vyber procesor a k nemu základnú dosku, pamäte, grafiku (ak ju potrebuješ), disk, zdroj a skriňu. Kompatibilitu skontroluješ v [konfigurátore](/konfigurator/). Hotové nápady podľa rozpočtu nájdeš v sekcii [Zostavy](/zostavy/), diely v kategórii [Komponenty](/komponenty/). Po zložení počítač [otestuj](/poradna/ako-otestovat-novy-pocitac/) a pri práci pomôže [návod na poskladanie PC](/navod/ako-poskladat-pc/).

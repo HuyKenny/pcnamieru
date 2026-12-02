@@ -1,8 +1,8 @@
 ---
-title: "Ako vybrať počítačový zdroj: výkon, konektory, účinnosť"
-description: "Koľko wattov zdroj potrebuje, prečo sledovať konektor 12V-2x6 pre grafiku a čo hovorí certifikácia 80 PLUS."
+title: "Zdroj do PC: koľko wattov, konektory a účinnosť"
+description: "Koľko wattov má mať zdroj do PC, prečo sledovať konektor 12V-2x6 pre grafiku a čo hovorí certifikácia 80 PLUS. Rýchly postup výberu zdroja."
 published: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-zdroj-1200.webp
   alt: "Počítačový zdroj s ventilátorom na žltom pozadí"
@@ -17,6 +17,8 @@ sources:
     url: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/
   - title: "AMD – Radeon RX 9070 XT, špecifikácie vrátane odporúčaného zdroja"
     url: https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
 related: [ako-zostavit-pocitac]
 ---
 
@@ -46,3 +48,7 @@ Certifikácia 80 PLUS (Bronze, Silver, Gold, Platinum, Titanium) vyjadruje **ú�
 ## Modularita
 
 Pri plne modulárnom zdroji pripájaš len káble, ktoré potrebuješ. Uľahčí to stavbu, na funkciu počítača to vplyv nemá.
+
+## Kde pokračovať
+
+Orientačne: v našom katalógu začínajú zdroje s výkonom [650 W](/komponenty/pocitacove-zdroje/650-w/) približne na 40 €, [750 W](/komponenty/pocitacove-zdroje/750-w/) približne na 50 € a [850 W](/komponenty/pocitacove-zdroje/850-w/) približne na 80 € (stav 2. 12. 2026). Najlacnejší zdroj nie je vždy dobrá voľba, pozri certifikáciu, konektory a záruku. Výkon pre konkrétnu kartu uvádzame v článkoch [Ako vybrať grafickú kartu](/poradna/ako-vybrat-graficku-kartu/) a [RTX 5070](/poradna/rtx-5070-oplati-sa/), pojmy v [slovníku: zdroj](/slovnik/zdroj/).

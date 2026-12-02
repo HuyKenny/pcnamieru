@@ -1,8 +1,8 @@
 ---
-title: "Ako vybrať stolný počítač do kancelárie a domov"
-description: "Ako vybrať stolný počítač na prácu, školu a domácnosť: procesor s grafikou, koľko RAM, aký disk, tichý chod, Wi-Fi a koľko dať za kancelársky počítač."
+title: "Stolný počítač: ako vybrať do kancelárie a domov"
+description: "Ako vybrať stolný počítač na prácu, školu a domácnosť: procesor s grafikou, koľko RAM, aký disk, tichý chod, Wi-Fi a koľko dať za kancelársky PC."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-stolny-pocitac-1200.webp
   alt: "Pracovný stôl s dvoma monitormi a klávesnicou"
@@ -15,6 +15,10 @@ sources:
     url: https://www.amd.com/en/products/processors/desktops/ryzen/8000-series.html
   - title: "Wikipedia – Solid-state drive"
     url: https://en.wikipedia.org/wiki/Solid-state_drive
+  - title: "Zákon č. 102/2014 Z. z. o ochrane spotrebiteľa pri predaji tovaru na diaľku (odstúpenie od zmluvy do 14 dní)"
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2014/102/
+  - title: "Slovenská obchodná inšpekcia (SOI) – ochrana spotrebiteľa"
+    url: https://www.soi.sk/
 related: [kolko-stoji-pocitac, integrovana-vs-dedikovana-grafika, kolko-ram-potrebujem]
 ---
 
@@ -47,3 +51,11 @@ Ak nepotiahneš kábel, vyber dosku s Wi-Fi (v názve býva „WIFI“). Spočí
 ## Koľko za neho dať
 
 Koľko dnes stojí kompatibilná kancelárska zostava, ukazuje článok [Koľko stojí počítač](/poradna/kolko-stoji-pocitac/) s dnešnými cenami. Zostavu ti navrhne [konfigurátor](/konfigurator/?ucel=office).
+
+## Aký stolný počítač kúpiť do kancelárie?
+
+Stačí procesor s integrovanou grafikou, 16 GB RAM a SSD. Hotové kancelárske počítače nájdeš v sekcii [Hotové PC: kancelárske](/hotove-pc/kancelarske/), skladané zostavy v sekcii [Kancelárske PC](/zostavy/kancelarske-pc/). Ak ti vadí hluk, pozri [tiché PC](/zostavy/tiche-pc/).
+
+## Oplatí sa stolný počítač oproti notebooku?
+
+Stolný počítač je pri rovnakej cene zvyčajne výkonnejší a dá sa postupne vylepšovať: vymeníš len diel, ktorý brzdí. Notebook zase ponúka mobilitu. Ak ti stačí práca na jednom mieste, stolný počítač je rozumná voľba. Ak ho kupuješ cez internet, máš ako spotrebiteľ 14 dní na odstúpenie od zmluvy a 24 mesiacov záruky.

@@ -2,7 +2,7 @@
 title: "Ako vybrať základnú dosku: pätica, čipset a formát"
 description: "Ako vybrať základnú dosku k procesoru: pätica, čipová sada, formát ATX, Micro-ATX a Mini-ITX, typ pamätí, sloty M.2, Wi-Fi a aktualizácia BIOSu."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/ako-vybrat-zakladnu-dosku-1200.webp
   alt: "Pätica procesora na zelenej základnej doske"
@@ -19,6 +19,8 @@ sources:
     url: https://en.wikipedia.org/wiki/ATX
   - title: "Wikipedia – Mini-ITX"
     url: https://en.wikipedia.org/wiki/Mini-ITX
+  - title: "PCnamieru – metodika cien a aktualizácie"
+    url: https://pcnamieru.sk/metodika-cien/
 related: [ako-vybrat-procesor, ddr4-vs-ddr5, ssd-nvme-alebo-sata]
 ---
 
@@ -60,3 +62,11 @@ Skriňa musí formát dosky podporovať. Do skrine pre ATX sa zmestia aj menšie
 Nové procesory môžu na staršej doske vyžadovať aktualizáciu BIOSu. Over v zozname podporovaných procesorov na webe výrobcu dosky, od ktorej verzie BIOSu je procesor podporovaný.
 
 Kompatibilitu dosky s procesorom, pamäťami a skriňou overí [konfigurátor](/konfigurator/).
+
+## Kde pokračovať
+
+Dosky podľa pätice nájdeš v kategóriách [AM5](/komponenty/zakladne-dosky/socket-am5/), [AM4](/komponenty/zakladne-dosky/socket-am4/) a [LGA1700](/komponenty/zakladne-dosky/socket-lga1700/), podľa čipsetu napríklad [B650](/komponenty/zakladne-dosky/b650/), [B850](/komponenty/zakladne-dosky/b850/) alebo [B760](/komponenty/zakladne-dosky/b760/). Orientačne: v našom katalógu dosky s čipsetom B650 začínajú približne na 85 €, B850 približne na 105 € a B760 približne na 87 € (stav 2. 12. 2026, ceny sa menia). Pojmy vysvetľuje [slovník: čipová sada](/slovnik/chipset/). Doska musí sedieť aj s [procesorom](/poradna/ako-vybrat-procesor/), pamäťami ([DDR4 vs. DDR5](/poradna/ddr4-vs-ddr5/)) a [SSD diskom M.2](/poradna/m2-ssd-formaty-sloty-a-pcie/).
+
+## Aký čipset vybrať?
+
+Čipsety radu B (B650, B850, B760) sú stredná trieda s dostatočnou výbavou pre väčšinu hráčov. Vyššie rady (X870, Z890) pridávajú výbavu navyše, napríklad viac portov a liniek. Rozhoduj podľa parametrov konkrétnej dosky, nie podľa písmena.

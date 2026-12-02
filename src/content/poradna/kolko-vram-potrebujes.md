@@ -1,6 +1,6 @@
 ---
 title: "Koľko VRAM potrebuješ: 8, 12, alebo 16 GB pri grafike"
-description: "Koľko grafickej pamäte (VRAM) potrebuje grafická karta na hry v 1080p, 1440p a 4K. Čo sme zistili z nameraných FPS a prečo 8 GB môže byť pri nových hrách málo."
+description: "Koľko VRAM potrebuje grafická karta na hry v 1080p, 1440p a 4K. Čo ukazujú namerané FPS a prečo môže byť 8 GB pri nových hrách málo."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

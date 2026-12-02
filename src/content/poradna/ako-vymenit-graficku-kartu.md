@@ -1,6 +1,6 @@
 ---
 title: "Ako vymeniť grafickú kartu: postup krok za krokom"
-description: "Ako vymeniť grafickú kartu v PC: kontrola zdroja a miesta v skrini, odinštalovanie ovládačov, vybratie starej karty, montáž novej a prvé spustenie. Bez zbytočných chýb."
+description: "Ako vymeniť grafickú kartu v PC: kontrola zdroja a miesta v skrini, ovládače, montáž novej karty a prvé spustenie. Bez zbytočných chýb."
 published: "2026-11-29"
 updated: "2026-11-29"
 image:

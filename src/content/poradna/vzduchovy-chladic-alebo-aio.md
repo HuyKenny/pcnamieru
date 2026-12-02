@@ -1,6 +1,6 @@
 ---
 title: "Vzduchový chladič, alebo vodné chladenie (AIO)?"
-description: "Vzduchový chladič, alebo uzavreté vodné chladenie AIO? Rozdiel v konštrukcii, hluku, spoľahlivosti, mieste v skrini a kedy sa ktorá varianta hodí k procesoru."
+description: "Vzduchový chladič, alebo vodné chladenie AIO? Rozdiel v hluku, spoľahlivosti a mieste v skrini a kedy sa ktorý typ hodí k procesoru."
 published: "2026-11-30"
 updated: "2026-11-30"
 image:

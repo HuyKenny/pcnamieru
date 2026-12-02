@@ -1,8 +1,8 @@
 ---
 title: "AMD, alebo Intel: aký procesor vybrať do PC"
-description: "AMD, alebo Intel? Porovnanie platforiem AM4, AM5, LGA1700 a LGA1851, pamätí, integrovanej grafiky, chladičov v balení a možností upgradu. Fakty bez fandenia."
+description: "AMD, alebo Intel? Porovnanie platforiem AM4, AM5, LGA1700 a LGA1851: pamäte, integrovaná grafika, chladiče v balení a upgrade. Fakty bez fandenia."
 published: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-02"
 image:
   src: /images/poradna/amd-alebo-intel-1200.webp
   alt: "Procesor AMD Ryzen v ruke na žltom pozadí"
@@ -19,7 +19,7 @@ sources:
     url: https://www.amd.com/en/products/processors/chipsets/am5.html
   - title: "Wikipedia – LGA 1851"
     url: https://en.wikipedia.org/wiki/LGA_1851
-related: [ako-vybrat-procesor, ako-vybrat-zakladnu-dosku, ddr4-vs-ddr5]
+related: [ako-vybrat-procesor, ako-vybrat-zakladnu-dosku, ddr4-vs-ddr5, ryzen-7-9800x3d-oplati-sa]
 ---
 
 Spor AMD vs. Intel sa vedie roky, no pri výbere dielov rozhodujú hlavne praktické veci: platforma, pamäte, cena dosky a to, čo plánuješ ďalej. Tu je prehľad bez fandenia.
@@ -59,3 +59,7 @@ Než kúpiš, pozri sa, koľko generácií procesorov daná päticu podporuje a 
 Vyber platformu podľa rozpočtu a pamätí, potom najvýkonnejší procesor, ktorý sa zmestí. Viac v článku [Ako vybrať procesor](/poradna/ako-vybrat-procesor/), procesory porovnáš v [katalógu](/komponenty/procesory/).
 
 Konkrétny model AM4 rieši [Ryzen 5 5600: AM4, alebo AM5 dnes](/poradna/je-ryzen-5-5600-stale-dobra-volba/), výmenu dielov v hotovom počítači [upgrade PC](/poradna/ako-upgradovat-pc/).
+
+## Aký procesor vybrať na hranie?
+
+Pri hraní rozhoduje výkon jedného jadra a veľkosť cache. AMD má na to rad X3D, napríklad [Ryzen 7 9800X3D](/poradna/ryzen-7-9800x3d-oplati-sa/). Ponuky nájdeš v kategóriách [procesory AMD](/komponenty/procesory/amd/) a [procesory Intel](/komponenty/procesory/intel/).
