@@ -104,3 +104,15 @@ describe('alzaPrebuilt', () => {
   });
   it('returns null without a parts list', () => expect(alzaPrebuilt('Herný počítač bez zoznamu')).toBeNull());
 });
+
+import { alzaBrandPc } from '@/lib/catalog/alzaParams';
+describe('alzaBrandPc', () => {
+  it('accepts a HAL3000 PC whose title and description agree on single values', () => {
+    const t = 'Herný PC HAL3000 Alfa Gamer Pro Ti: Procesor AMD Ryzen 7 7800X3D, grafika NVIDIA GeForce RTX 5070 Ti, 32 GB RAM a 2 TB SSD. Windows 11 Home.';
+    expect(alzaBrandPc('HAL3000 Alfa Gamer Pro Ti (R7 7800X3D, RTX 5070 Ti)', t)).toMatchObject({ cpu: 'AMD Ryzen 7 7800X3D', gpuRaw: 'GeForce RTX 5070 Ti', ramGb: 32, storageGb: 2000, windows: true });
+  });
+  it('rejects ambiguous free text and other brands', () => {
+    expect(alzaBrandPc('HAL3000 X (i5-14400F, RTX 5060)', 'Procesor Intel Core i5-14400F alebo Intel Core i7-14700F, RTX 5060, 16 GB RAM, 1 TB SSD')).toBeNull();
+    expect(alzaBrandPc('Lenovo LOQ Tower', 'AMD Ryzen 7 8745HX RTX 5060 16 GB RAM 1 TB SSD')).toBeNull();
+  });
+});

@@ -305,3 +305,25 @@ export function alzaPrebuilt(text: string): AlzaPcSpec | null {
     aio: !!parts.get('Vodné chladenie')?.length || /\baio\b|vodn/i.test(one('Chladič na procesor') ?? ''),
   };
 }
+
+// ---------------------------------------------------------------- HAL3000 / LYNX gaming desktops
+// These two PC makers put processor and graphics card in the product name; the description repeats the parts and adds RAM and SSD.
+// Only a computer where processor, graphics card, RAM and storage each appear as exactly one value is accepted — free text is
+// otherwise ambiguous (series descriptions list several variants), and a wrong spec would mislead a buyer who cannot check it.
+const CPU_TXT = /\b(AMD Ryzen [3579] \d{4}(?:X3D|XT|X|G|F)?|Intel Core Ultra [3579] \d{3}(?:KF|K|F)?|Intel Core i[3579]-\d{4,5}(?:KF|K|F)?)(?![A-Za-z0-9])/g;
+const GPU_TXT = /\b(?:NVIDIA )?(GeForce (?:RTX|GTX) ?\d{3,4}(?: Ti Super| Ti| Super)?|Radeon RX ?\d{4}(?: XTX| XT| GRE)?)(?![A-Za-z0-9])/g;
+const uniq = (re: RegExp, t: string) => [...new Set([...t.matchAll(re)].map((m) => clean(m[1]!)))];
+
+export function alzaBrandPc(title: string, text: string): AlzaPcSpec | null {
+  if (!/^(HAL3000|LYNX)\b/i.test(title)) return null;
+  const body = text.replace(/\s+/g, ' ');
+  const cpu = uniq(CPU_TXT, body);
+  const gpu = uniq(GPU_TXT, `${title} ${body}`).map((g) => g.replace(/(RTX|GTX|RX)(\d)/, '$1 $2'));
+  const ram = [...new Set([...body.matchAll(/(\d{1,3}) ?GB (?:pamäte|RAM|DDR\d)|(?:operačná pamäť|RAM|pamäť)[^.]{0,20}?(\d{1,3}) ?GB/gi)].map((m) => Number(m[1] ?? m[2])))].filter((n) => n >= 4 && n <= 256);
+  const ssd = [...new Set([...body.matchAll(/(\d(?:[.,]\d)?) ?(TB|GB) ?(?:SSD|NVMe)/gi)].map((m) => gbOf(Number(m[1]!.replace(',', '.')), m[2]!)))];
+  if (cpu.length !== 1 || gpu.length !== 1 || ram.length !== 1 || ssd.length !== 1) return null;
+  // the processor named in the title (R7 7800X3D, i5-14400F …) must be the one the description lists
+  const num = cpu[0]!.match(/\d{3,5}[A-Z0-9]*$/)?.[0] ?? '';
+  if (num && !title.replace(/\s/g, '').toUpperCase().includes(num.toUpperCase())) return null;
+  return { cpu: cpu[0]!, gpuRaw: gpu[0]!, ramGb: ram[0]!, storageGb: ssd[0]!, windows: /\bW1[01]\b|Windows 1[01]/i.test(`${title} ${body}`) ? true : null, aio: /\b(AIO|vodn\w+ chladen)/i.test(body) };
+}

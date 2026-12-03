@@ -12,7 +12,7 @@ import { classify } from '../../src/lib/catalog/classify';
 import { chipName } from '../../src/lib/catalog/gpuChip';
 import type { Prebuilt } from '../../src/lib/catalog/prebuilt';
 import { extractSpecs } from '../../src/lib/catalog/params';
-import { alzaClass, alzaParams, alzaPrebuilt } from '../../src/lib/catalog/alzaParams';
+import { alzaBrandPc, alzaClass, alzaParams, alzaPrebuilt } from '../../src/lib/catalog/alzaParams';
 import { variantConflicts, priceSane } from '../../src/lib/matching';
 import { plainText } from '../../src/lib/security/text';
 import { matchRows } from '../../src/lib/matching/crossShop';
@@ -122,6 +122,7 @@ async function parseAlza(stream: Readable, domain: string, onItem: (it: AlzaItem
 }
 
 const ALZAPC = /^Počítače a notebooky\s*\|\s*Počítače\s*\|\s*AlzaPC/;
+const PC_ROOT = /^Počítače a notebooky\s*\|\s*Počítače\s*$/;
 const dId = (u: string) => u.match(/-d(\d+)\.htm/)?.[1] ?? null;
 
 async function openStream(m: MerchantInfo, url: string, minutes: number): Promise<Readable> {
@@ -155,7 +156,7 @@ async function readDescriptions(stream: Readable): Promise<Map<string, string>> 
     if (n === 'SHOPITEM') {
       const c = cur;
       cur = null;
-      if (!alzaClass(c.CATEGORY_FULL ?? '') && !ALZAPC.test(c.CATEGORY_FULL ?? '')) return;
+      if (!alzaClass(c.CATEGORY_FULL ?? '') && !ALZAPC.test(c.CATEGORY_FULL ?? '') && !PC_ROOT.test(c.CATEGORY_FULL ?? '')) return;
       const id = dId(decodeURIComponent((c.URL ?? '').split('desturl=')[1] ?? ''));
       if (id && c.DESCRIPTION) out.set(id, stripHtml(c.DESCRIPTION).slice(0, 2500));
       return;
@@ -212,6 +213,11 @@ export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; 
         const gpu = pc.gpuRaw ? chipName(pc.gpuRaw) : null;
         prebuilt.push({ shop: m.id, id: it.id, name: it.title, price: it.price, url: affiliateLink(m, it.url), img: it.img, cpu: pc.cpu, gpu, gpuRaw: pc.gpuRaw, ramGb: pc.ramGb, storageGb: pc.storageGb, windows: pc.windows, aio: pc.aio, dispatchDays: it.days });
       }
+      return;
+    }
+    if (PC_ROOT.test(it.category)) {
+      const pc = alzaBrandPc(it.title, descr.get(dId(it.url) ?? '') ?? '');
+      if (pc && it.days <= 7) prebuilt.push({ shop: m.id, id: it.id, name: it.title, price: it.price, url: affiliateLink(m, it.url), img: it.img, cpu: pc.cpu, gpu: chipName(pc.gpuRaw), gpuRaw: pc.gpuRaw, ramGb: pc.ramGb, storageGb: pc.storageGb, windows: pc.windows, aio: pc.aio, dispatchDays: it.days });
       return;
     }
     const cls = alzaClass(it.category);
