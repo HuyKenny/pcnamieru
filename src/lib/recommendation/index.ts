@@ -282,6 +282,25 @@ export function recommend(req: Request, pool: Cand[]): Result {
     const reason = Number.isFinite(cheapestTotal) && cheapestTotal > req.budget ? `Najlacnejšia funkčná kombinácia stojí ${eur(cheapestTotal)}, čo je viac ako rozpočet ${eur(req.budget)}.` : lastReason || 'Zostavu sa nepodarilo poskladať.';
     return { ok: false, picks: [], total: 0, reason, notes, ...(Number.isFinite(cheapestTotal) ? { cheapestTotal } : {}) };
   }
+  // Spend what is left: with the CPU and GPU fixed, raise memory and storage step by step while the build still fits the budget.
+  if (!(req.purpose === 'office' || req.purpose === 'study' || req.purpose === 'server')) {
+    const cpu = best.picks.find((p) => p.slot === 'cpu' && !owned.has('cpu'))?.cand ?? null;
+    const gpu = best.picks.find((p) => p.slot === 'gpu' && !owned.has('gpu'))?.cand ?? null;
+    const steps: Array<Partial<Profile>> = [{ ramGb: Math.max(prof.ramGb, 32) }, { ssdGb: prof.ssdGb * 2 }, { ramGb: Math.max(prof.ramGb, 32), ssdGb: prof.ssdGb * 2 }];
+    let cur = prof;
+    for (const st of steps) {
+      const next = { ...cur, ...st };
+      if (next.ramGb === cur.ramGb && next.ssdGb === cur.ssdGb) continue;
+      const r = complete({ ...ctx, prof: next }, cpu, gpu);
+      if ('reason' in r) continue;
+      const total = r.picks.reduce((a, x) => a + x.cand.p, 0);
+      if (total > req.budget || total <= best.total) continue;
+      const rep = checkBuild(r.build);
+      if (!owned.size && (rep.counts.INCOMPATIBLE || rep.counts.UNKNOWN)) continue;
+      best = { ...r, total, score: best.score };
+      cur = next;
+    }
+  }
   for (const p of best.picks) {
     if (p.slot === 'cpu' && (req.purpose === 'office' || req.purpose === 'study' || req.purpose === 'server'))
       p.why = `Najlacnejší procesor${!prof.gpu ? ' s integrovanou grafikou' : ''}, s ktorým celá zostava prešla kontrolou kompatibility. Na účel „${PURPOSES[req.purpose].toLowerCase()}“ vyšší výkon nepotrebuješ — ušetrené peniaze ti zostanú.`;
@@ -293,4 +312,31 @@ export function recommend(req: Request, pool: Cand[]): Result {
   const report = checkBuild(best.build);
   if (report.counts.WARNING) notes.push(...report.results.filter((x) => x.status === 'WARNING').map((x) => `${x.title}: ${x.message}`));
   return { ok: true, picks: best.picks, total: best.total, notes };
+}
+
+export interface Option {
+  kind: 'best' | 'cheaper' | 'higher';
+  result: Result;
+}
+
+/** Best build for the budget plus a cheaper and a one-step-higher alternative (same purpose and requirements, other budget). Labels are arithmetic only. */
+export function recommendOptions(req: Request, pool: Cand[]): Option[] {
+  const best = recommend(req, pool);
+  if (!best.ok) return [{ kind: 'best', result: best }];
+  const out: Option[] = [{ kind: 'best', result: best }];
+  const sig = (r: Result) => r.picks.map((p) => p.cand.id).join('|');
+  const seen = new Set([sig(best)]);
+  const tryBudget = (kind: Option['kind'], budgets: number[], ok: (r: Result) => boolean) => {
+    for (const b of budgets) {
+      const r = recommend({ ...req, budget: Math.round(b) }, pool);
+      if (r.ok && ok(r) && !seen.has(sig(r))) {
+        seen.add(sig(r));
+        out.push({ kind, result: r });
+        return;
+      }
+    }
+  };
+  tryBudget('cheaper', [0.9, 0.8, 0.7].map((f) => best.total * f), (r) => r.total <= best.total * 0.95);
+  tryBudget('higher', [1.15, 1.3, 1.5].map((f) => req.budget * f), (r) => r.total >= best.total * 1.08);
+  return out;
 }

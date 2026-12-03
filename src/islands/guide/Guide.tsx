@@ -7,7 +7,7 @@ import { CAT, SLOT, type CategoryKey, type SlotKey } from '@/lib/catalog/categor
 import { checkBuild, candidateStatus, type Build, type Part } from '@/lib/compatibility';
 import { estimatePower } from '@/lib/compatibility/power';
 import { buildPrice, formatCzk, type Line } from '@/lib/pricing';
-import { PURPOSES, pairKey, recommend, type Cand, type Purpose, type Request, type Result } from '@/lib/recommendation';
+import { PURPOSES, pairKey, recommend, recommendOptions, type Option, type Cand, type Purpose, type Request, type Result } from '@/lib/recommendation';
 import { alternativesFor, modelKey, type Alt } from '@/lib/recommendation/alternatives';
 import { GUIDE_STEPS, EXTRA_SLOTS, PURPOSE_INFO, type GuideStep } from '@/lib/guide/steps';
 import { specSummary } from '@/lib/catalog/specLabels';
@@ -180,6 +180,23 @@ export default function Guide() {
       flash('Hotovo, tu je iný návrh. Predchádzajúcu zostavu nájdeš v prehľade zostáv.');
     } else setPhase('step');
   };
+  const [opts, setOpts] = useState<Option[] | null>(null);
+  const showOptions = () => {
+    setBusy(true);
+    setTimeout(() => {
+      setOpts(recommendOptions({ budget: budget * 100, purpose, resolution: res, cpuBrand, gpuVendor, size, wifi, quiet }, pool));
+      setBusy(false);
+    }, 20);
+  };
+  const applyOption = (o: Option) => {
+    newBuild(o.result.picks.map((p) => ({ slot: p.slot, id: p.cand.id, qty: 1 })), `${PURPOSES[purpose]} ${Math.round(o.result.total / 100)} €`);
+    const w: Record<string, string> = {};
+    for (const p of o.result.picks) w[p.cand.id] = p.why;
+    setWhy(w);
+    writeWhy(w);
+    setOpts(null);
+    flash('Zostava je prepnutá na zvolenú možnosť.');
+  };
   const startOver = () => {
     newBuild([], 'Moja zostava');
     setAvoid([]);
@@ -227,6 +244,40 @@ export default function Guide() {
       )}
 
       {phase === 'summary' && rows && <Summary build={partsBuild} items={items} rows={rows} lines={lines} allLines={allLines} why={why} flash={flash} res={res} purpose={purpose} onAgain={() => propose(true)} onScratch={startOver} />}
+
+      {phase === 'summary' && rows && (
+        <div class="panel mt-3 p-4">
+          <p class="font-display text-lg">Chceš lacnejšiu alebo silnejšiu možnosť?</p>
+          {!opts && (
+            <button type="button" class="btn mt-2" disabled={busy} onClick={showOptions}>
+              {busy ? 'Počítam…' : 'Ukázať alternatívy'}
+            </button>
+          )}
+          {opts && (
+            <div class="mt-2 grid gap-2 sm:grid-cols-3">
+              {opts.map((o) => {
+                const base = opts[0]!.result.total;
+                const label = o.kind === 'best' ? 'Najlepšia voľba' : o.kind === 'cheaper' ? 'Úspornejšia' : 'O stupeň vyššia';
+                const gpu = o.result.picks.find((p) => p.slot === 'gpu')?.cand.sp.gpuChip;
+                const cpu = o.result.picks.find((p) => p.slot === 'cpu')?.cand.n;
+                return (
+                  <div class="card p-3 text-sm" key={o.kind}>
+                    <p class="font-semibold">{label}</p>
+                    <p class="price text-lg">{formatCzk(o.result.total)}</p>
+                    {o.kind !== 'best' && <p class="text-xs">{o.result.total < base ? '−' : '+'}{formatCzk(Math.abs(o.result.total - base))} oproti najlepšej voľbe</p>}
+                    <p class="mt-1 text-xs">{[cpu, gpu].filter(Boolean).join(' + ')}</p>
+                    {o.kind !== 'best' && (
+                      <button type="button" class="btn mt-2" onClick={() => applyOption(o)}>
+                        Použiť túto
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {phase !== 'start' && (
         <BottomBar
