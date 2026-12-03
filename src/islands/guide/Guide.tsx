@@ -12,7 +12,7 @@ import { alternativesFor, modelKey, type Alt } from '@/lib/recommendation/altern
 import { GUIDE_STEPS, EXTRA_SLOTS, PURPOSE_INFO, type GuideStep } from '@/lib/guide/steps';
 import { specSummary } from '@/lib/catalog/specLabels';
 import { imgAt } from '@/lib/catalog/images';
-import { merchantName } from '@/lib/merchants';
+import { merchantName, PARTIAL_SPECS } from '@/lib/merchants';
 import { decodeBuild, encodeBuild, type ShareItem } from '@/lib/validation/share';
 import type { CatalogRow } from '@/types/catalog';
 import { $store, currentBuild, initStore, newBuild, setItems } from '../buildStore';
@@ -117,7 +117,7 @@ export default function Guide() {
 
   const items = store ? (store.builds[store.current]?.items ?? []) : [];
   const pool: Cand[] = useMemo(
-    () => (rows ? [...rows.values()].filter((x) => x.row.p).map(({ row, cat }) => ({ id: row.id, cat, n: row.n, b: row.b, p: row.p!, sp: row.sp, slug: row.slug })) : []),
+    () => (rows ? [...rows.values()].filter((x) => x.row.p && !x.row.o.every((o) => PARTIAL_SPECS.has(o[0]))).map(({ row, cat }) => ({ id: row.id, cat, n: row.n, b: row.b, p: row.p!, sp: row.sp, slug: row.slug })) : []),
     [rows],
   );
   const partsBuild: Build = useMemo(() => {

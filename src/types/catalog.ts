@@ -144,6 +144,8 @@ export interface Merchant {
   shippingSrc?: string;
   marketplace?: boolean;
   feedFormat?: 'heureka' | 'google' | 'alza';
+  /** Specs read from category path/description only (see data/shops.json _doc): not used by the build recommender. */
+  partialSpecs?: boolean;
   /** specs = defines catalog products with parameters; offers = only EAN-matched offers to existing products. */
   role?: 'specs' | 'offers' | 'prebuilt';
   /** The shop's feed also lists prebuilt desktop PCs (compared with custom builds, see src/lib/catalog/prebuilt.ts). */

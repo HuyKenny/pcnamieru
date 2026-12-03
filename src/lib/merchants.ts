@@ -16,3 +16,5 @@ export const PART_MERCHANTS: MerchantInfo[] = MERCHANTS.filter((m) => m.role !==
 export const MERCHANT: Record<string, MerchantInfo> = Object.fromEntries(MERCHANTS.map((m) => [m.id, m]));
 export const merchantName = (id: string) => MERCHANT[id]?.name ?? id;
 export const merchantLogo = (id: string) => MERCHANT[id]?.logo ?? null;
+/** Shops whose parameters are only partly known: a product sold only by them is never picked by the recommender. */
+export const PARTIAL_SPECS = new Set(MERCHANTS.filter((m) => m.partialSpecs).map((m) => m.id));

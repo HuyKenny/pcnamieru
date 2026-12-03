@@ -20,8 +20,9 @@ const RULES: Partial<Record<CategoryKey, Rule>> = {
   motherboard: { need: (s) => !!s.socket, deny: /\btpm\b|modul tpm/, what: 'päticu' },
   ram: { need: (s) => !!s.memoryType, what: 'typ pamäte' },
   cpu: { need: (s) => !!s.socket || !!s.cores, what: 'päticu alebo počet jadier' },
-  ssd: { need: (s) => !!s.capacityGb, what: 'kapacitu' },
-  hdd: { need: (s) => !!s.capacityGb, what: 'kapacitu' },
+  // enterprise / datacentre drives are not parts of a desktop build (a 480 GB "DC2000B Enterprise" at 549 € would be picked as the "cheapest 500 GB" disk)
+  ssd: { need: (s) => !!s.capacityGb, deny: /enterprise|datacent|\bdc\d{3,4}|\bserver|\bsas\b|\bu\.[23]\b|\be1\.[sl]\b/, what: 'kapacitu' },
+  hdd: { need: (s) => !!s.capacityGb, deny: /enterprise|datacent|\bserver|\bsas\b/, what: 'kapacitu' },
   cooler: { need: (s) => !!s.coolerSockets?.length || !!s.coolerTdpW || !!s.coolerHeightMm, deny: /\bpasta\b|paste|drzak|drziak|bracket/, what: 'päticu alebo chladiaci výkon' },
   aio: { need: (s) => !!s.radiatorMm || !!s.coolerSockets?.length || !!s.coolerTdpW, what: 'radiátor alebo päticu' },
   monitor: { need: (s) => !!s.screenInch || !!s.resolution, deny: /chladic|cooler|sluchadl|sluchatk|headset/, what: 'uhlopriečku alebo rozlíšenie' },

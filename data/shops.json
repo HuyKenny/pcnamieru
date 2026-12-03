@@ -1,5 +1,5 @@
 {
-  "_doc": "Merchants in the comparison. No secrets: network ids (CJ advertiser id, eHub a_bid, AffiliatePort offer id) are public — they are in every affiliate link. feedKey = key in the FEEDS_JSON secret (feed URL, kept only in credentials/ and GitHub secrets). role: specs = the feed defines catalog products and their parameters; offers = only offers matched to catalog products by EAN; prebuilt = only prebuilt desktop PCs (compared with custom builds). prebuilt: true = a specs shop whose feed also lists prebuilt PCs. Shipping: only the cheapest delivery the shop publishes in its own feed; null = not published, never guessed.",
+  "_doc": "Merchants in the comparison. No secrets: network ids (CJ advertiser id, eHub a_bid, AffiliatePort offer id) are public — they are in every affiliate link. feedKey = key in the FEEDS_JSON secret (feed URL, kept only in credentials/ and GitHub secrets). role: specs = the feed defines catalog products and their parameters; offers = only offers matched to catalog products by EAN; prebuilt = only prebuilt desktop PCs (compared with custom builds). prebuilt: true = a specs shop whose feed also lists prebuilt PCs. Shipping: only the cheapest delivery the shop publishes in its own feed; null = not published, never guessed. partialSpecs: true = parameters are read from the shop's category path and description (not a structured parameter feed), so the recommender and the guide do not pick products sold only by this shop.",
   "merchants": [
     {
       "id": "smarty",
@@ -31,7 +31,8 @@
       "feedFormat": "alza",
       "role": "specs",
       "marketplace": false,
-      "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub."
+      "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub.",
+      "partialSpecs": true
     }
   ]
 }
