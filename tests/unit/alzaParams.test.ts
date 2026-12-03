@@ -70,6 +70,26 @@ describe('alzaParams → specs', () => {
     expect(s.ramSpeedMts).toBe(6400);
     expect(s.ramTotalGb).toBe(32);
   });
+  it('cpu: a glued neighbour label can not inflate the TDP', () => {
+    const text = 'Procesor. 12/20Počet jadier + počet vlákien5,0 GHzTaktovacia frekvenciaIntel 1700Socket 12/25 MBVeľkosť cache L2/L3148 WTepelný výkonKľúčové';
+    const s = extractSpecs('cpu', alzaParams(`${P} | Procesory | Intel`, 'Intel Core i5-14400', text), 'x');
+    expect(s.tdpW).toBe(148);
+    expect(s.cores).toBe(12);
+  });
+  it('motherboard: form factor must agree with the model suffix, chipset keeps its trailing letter', () => {
+    const text = 'Doska. Intel Z890ČipsetATXFormátDDR5Typ pamäte4×Počet slotov RAMKľúčové';
+    const s = extractSpecs('motherboard', alzaParams(`${P} | Základné dosky | Intel | Socket LGA 1851 | Z890`, 'ASUS PRIME Z890M-PLUS WIFI', text), 'x');
+    expect(s.formFactor).toBeUndefined();
+    const t = extractSpecs('motherboard', alzaParams(`${P} | Základné dosky | AMD | Socket AM5 | A620`, 'ASROCK A620AM-HVS', 'Doska. AMD A620ČipsetKľúčové'), 'x');
+    expect(t.chipset).toBe('A620A');
+  });
+  it('monitor and psu values use the Smarty wording', () => {
+    const m = extractSpecs('monitor', alzaParams('Počítače a notebooky | Monitory', '27" X', '27"Uhlopriečka2 560 × 1 440 (Quad HD)RozlíšenieQD-OLEDTyp displeja'), 'x');
+    expect(m.resolution).toBe('2560 x 1440 (QHD)');
+    expect(m.panel).toBe('OLED');
+    const p = extractSpecs('psu', alzaParams(`${P} | Skrinky a zdroje | Zdroje`, 'GIGABYTE P750GM 750W', '750 WVýkonATXFormát80 PLUS GoldCertifikáciaPlnáModularita'), 'x');
+    expect(p.psuModular).toBe('Plne (Full-modular)');
+  });
   it('classify accepts the mapped leaf', () => {
     const c = alzaClass(`${P} | Disky a SSD`)!;
     expect(classify(c.leaf, 'Patriot P300 256GB', c.extra)).toBe('ssd');

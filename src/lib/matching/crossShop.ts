@@ -4,7 +4,7 @@ import type { CategoryKey } from '@/lib/catalog/categories';
 import { priceSane, variantConflicts } from './index';
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const UNIT = /^(\d+(?:[.,]\d+)?)(gb|tb|mb|mhz|ghz|mts|hz|w|mm|cm|kg|v|a|ms|pin|x|mah|bit|kb|rpm)$/;
+const UNIT = /^(\d+(?:[.,]\d+)?)(gb|tb|mb|mhz|ghz|mts|hz|w|mm|cm|kg|v|a|ms|pin|mah|bit|kb|rpm)$/;
 const STD = /^(ddr\d|pcie\d*|usb\d*|am\d|lga\d+|gen\d|sata\d*|m2|2280|2242|2230|3200|3600|4800|5200|5600|6000|6400|1080p|1440p|2160p|4k|5k|8k|fhd|qhd|uhd|wqhd|120|140|240|280|360)$/;
 
 const brandOf = (b: string | null, title: string) => fold(b ?? title.split(/\s+/)[0] ?? '').replace(/[^a-z0-9]/g, '');
@@ -16,7 +16,7 @@ export function modelTokens(title: string): Set<string> {
     const t = raw.replace(/["'”″]/g, '').replace(/^[-–]+|[-–]+$/g, '');
     if (t.length < 3 || !/\d/.test(t)) continue;
     const k = t.replace(/[^a-z0-9]/g, '');
-    if (k.length < 3 || UNIT.test(k) || STD.test(k)) continue;
+    if (k.length < 3 || !/[a-z]/.test(k) || UNIT.test(k) || STD.test(k) || /^\d{1,2}x$/.test(k)) continue;
     out.add(k);
   }
   return out;

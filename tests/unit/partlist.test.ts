@@ -12,8 +12,13 @@ const items = [
 const f = (p: Partial<ListFilter> = {}): ListFilter => ({ q: '', brand: '', cat: '', sort: 'price', showBad: false, max: '', ...p });
 
 describe('PartList filter', () => {
-  it('hides incompatible and unpriced parts, cheapest first', () => expect(filterParts(items, f()).map((x) => x.row.id)).toEqual(['c', 'a']));
-  it('shows incompatible on request', () => expect(filterParts(items, f({ showBad: true })).map((x) => x.row.id)).toEqual(['c', 'a', 'b']));
+  it('hides incompatible and unpriced parts, compatible before warnings, then cheapest', () => expect(filterParts(items, f()).map((x) => x.row.id)).toEqual(['a', 'c']));
+  it('shows incompatible on request', () => expect(filterParts(items, f({ showBad: true })).map((x) => x.row.id)).toEqual(['a', 'c', 'b']));
+  it('unverified parts come last and can be hidden', () => {
+    const withUnknown = [...items, { row: row('e', 'Ryzen 3 3100', 100000), cat: 'cpu' as const, status: 'UNKNOWN' as const }];
+    expect(filterParts(withUnknown, f()).map((x) => x.row.id)).toEqual(['a', 'c', 'e']);
+    expect(filterParts(withUnknown, f({ onlyVerified: true })).map((x) => x.row.id)).toEqual(['a', 'c']);
+  });
   it('search ignores diacritics and case; brand and max price', () => {
     expect(filterParts(items, f({ q: 'ryzen 5' })).map((x) => x.row.id)).toEqual(['a']);
     expect(filterParts(items, f({ brand: 'Intel' })).map((x) => x.row.id)).toEqual(['c']);

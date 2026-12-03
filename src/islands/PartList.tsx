@@ -40,9 +40,13 @@ export interface ListFilter {
   cat: CategoryKey | '';
   sort: SortKey;
   showBad: boolean;
+  /** Hide parts whose compatibility cannot be verified (a needed spec is missing). */
+  onlyVerified?: boolean;
   /** Max price in EUR as typed ("" = none). */
   max: string;
 }
+
+const STATUS_ORDER: Record<Status, number> = { COMPATIBLE: 0, WARNING: 1, UNKNOWN: 2, INCOMPATIBLE: 3 };
 
 /** Pure filter + sort used by the list (unit-tested). Rows without a price are never listed. */
 export function filterParts<T extends { row: CatalogRow; cat: CategoryKey; status: Status }>(items: T[], f: ListFilter): T[] {
@@ -50,11 +54,13 @@ export function filterParts<T extends { row: CatalogRow; cat: CategoryKey; statu
   const maxH = /^\d+$/.test(f.max) ? Number(f.max) * 100 : null;
   return items
     .filter((d) => (f.showBad || d.status !== 'INCOMPATIBLE') && d.row.p != null)
+    .filter((d) => !f.onlyVerified || d.status !== 'UNKNOWN')
     .filter((d) => !f.brand || d.row.b === f.brand)
     .filter((d) => !f.cat || d.cat === f.cat)
     .filter((d) => maxH == null || (d.row.p ?? 0) <= maxH)
     .filter((d) => !words.length || words.every((w) => fold(`${d.row.n} ${d.row.b ?? ''}`).includes(w)))
-    .sort((a, b) => (f.sort === 'name' ? a.row.n.localeCompare(b.row.n, 'cs') : f.sort === 'price-desc' ? (b.row.p ?? 0) - (a.row.p ?? 0) : (a.row.p ?? 0) - (b.row.p ?? 0)));
+    // compatible parts first, then warnings, then unverified, then (when shown) incompatible; the chosen sort applies inside each group
+    .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || (f.sort === 'name' ? a.row.n.localeCompare(b.row.n, 'cs') : f.sort === 'price-desc' ? (b.row.p ?? 0) - (a.row.p ?? 0) : (a.row.p ?? 0) - (b.row.p ?? 0)));
 }
 
 const plural = (n: number) => `${n} ${n === 1 ? 'produkt' : n >= 2 && n <= 4 ? 'produkty' : 'produktov'}`;
@@ -62,6 +68,8 @@ const plural = (n: number) => `${n} ${n === 1 ? 'produkt' : n >= 2 && n <= 4 ? '
 export function PartList({ slot, onChoose, statusFor, selected, autoFocus, chooseLabel = 'Vybrať', inline }: PartListProps) {
   const [data, setData] = useState<Array<{ row: CatalogRow; cat: CategoryKey }> | null>(null);
   const [f, setF] = useState<ListFilter>({ q: '', brand: '', cat: '', sort: 'price', showBad: false, max: '' });
+  // null = automatic: unverified parts are hidden while the list also has verified compatible ones; the visitor can override
+  const [verifiedPref, setVerifiedPref] = useState<boolean | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const [adv, setAdvRaw] = useState<FilterState>(emptyFilter());
   const [advOpen, setAdvOpen] = useState(false);
@@ -81,6 +89,7 @@ export function PartList({ slot, onChoose, statusFor, selected, autoFocus, choos
   useEffect(() => {
     setData(null);
     setF({ q: '', brand: '', cat: '', sort: 'price', showBad: false, max: '' });
+    setVerifiedPref(null);
     setAdvRaw(emptyFilter());
     setAdvOpen(false);
     setLimit(PAGE);
@@ -90,15 +99,18 @@ export function PartList({ slot, onChoose, statusFor, selected, autoFocus, choos
   const withStatus = useMemo(() => (data ?? []).map((d) => ({ ...d, ...statusFor(d.row, d.cat) })), [data, statusFor]);
   const brands = useMemo(() => [...new Set(withStatus.map((d) => d.row.b).filter((b): b is string => !!b))].sort((a, b) => a.localeCompare(b, 'cs')), [withStatus]);
   const advOn = !!advCat && (hasActive(adv) || adv.stock !== '' || adv.multiShop);
+  const unknownN = withStatus.filter((d) => d.status === 'UNKNOWN' && d.row.p != null).length;
+  const verifiedN = withStatus.filter((d) => d.status === 'COMPATIBLE' && d.row.p != null).length;
+  const onlyVerified = verifiedPref ?? (unknownN > 0 && verifiedN > 0);
   const list = useMemo(() => {
-    const base = filterParts(withStatus, f);
+    const base = filterParts(withStatus, { ...f, onlyVerified });
     return advOn ? base.filter((d) => d.cat === advCat && passes(d.row, adv, defs)) : base;
-  }, [withStatus, f, adv, advCat]);
+  }, [withStatus, f, adv, advCat, onlyVerified]);
   const advInfo = useMemo(() => {
     if (!advCat || !advOpen) return {};
-    const pool = filterParts(withStatus, f).filter((d) => d.cat === advCat).map((d) => d.row);
+    const pool = filterParts(withStatus, { ...f, onlyVerified }).filter((d) => d.cat === advCat).map((d) => d.row);
     return facetInfo(pool, adv, defs);
-  }, [withStatus, f, adv, advCat, advOpen]);
+  }, [withStatus, f, adv, advCat, advOpen, onlyVerified]);
   const hiddenBad = withStatus.filter((d) => d.status === 'INCOMPATIBLE' && d.row.p != null).length;
 
   return (
@@ -152,6 +164,12 @@ export function PartList({ slot, onChoose, statusFor, selected, autoFocus, choos
             <input type="checkbox" checked={f.showBad} onChange={(e) => set({ showBad: (e.target as HTMLInputElement).checked })} />
             Zobraziť aj nekompatibilné{hiddenBad > 0 && !f.showBad ? ` (skryté ${hiddenBad})` : ''}
           </label>
+          {unknownN > 0 && (
+            <label class="flex items-center gap-2">
+              <input type="checkbox" checked={onlyVerified} onChange={(e) => setVerifiedPref((e.target as HTMLInputElement).checked)} />
+              Skryť neoverené ({unknownN})
+            </label>
+          )}
           <span class="ml-auto text-muted" aria-live="polite">
             {data ? plural(list.length) : 'Načítavam…'}
           </span>

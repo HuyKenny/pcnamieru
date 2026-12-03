@@ -14,6 +14,10 @@ describe('cross-shop merge (no EAN)', () => {
     expect(sameProduct(r('GIGABYTE Z890 AORUS PRE ICE', 32290, { cat: 'motherboard' }), r('GIGABYTE Z890 AORUS ELITE X ICE', 29290, { cat: 'motherboard' }))).toBe(false);
     expect(sameProduct(r('ASUS XG27WCMS monitor 27"', 49890), r('27" ASUS XG27WCMS', 37900))).toBe(false);
   });
+  it('X-suffixed CPU models and capacity wording merge', () => {
+    expect(sameProduct(r('AMD Ryzen 7 5800X', 20490, { cat: 'cpu' }), r('AMD Ryzen 7 5800X', 19590, { cat: 'cpu' }))).toBe(true);
+    expect(sameProduct(r('Verbatim Vi550 S3 2,5" SATA 128GB', 3299, { cat: 'ssd' }), r('Verbatim VI550 S3 2,5" SSD 128 GB', 3290, { cat: 'ssd' }))).toBe(true);
+  });
   it('an ambiguous or doubly claimed base row is never merged', () => {
     const base = [r('HP 727pq monitor 27"', 41890)];
     expect(matchRows(base, [r('27" HP 727pq', 41890), r('27" HP 727pq', 41900)])).toEqual([null, null]);

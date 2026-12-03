@@ -176,7 +176,7 @@ async function readDescriptions(stream: Readable): Promise<Map<string, string>> 
  * extra offer (and lend their photo); every other PC component / monitor becomes its own catalog product with parameters
  * read from Alza's category path and description block (`alzaParams`). Anything not clearly a desktop part is skipped.
  */
-export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; descriptions?: string }, ref: Map<string, RawProduct>, log: (s: string) => void): Promise<{ items: number; kept: RawProduct[] }> {
+export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; descriptions?: string }, ref: Map<string, RawProduct>, log: (s: string) => void, opts: { merge?: boolean } = {}): Promise<{ items: number; kept: RawProduct[] }> {
   const descr = feeds.descriptions ? await readDescriptions(await openStream(m, feeds.descriptions, 15)).catch((e: Error) => (log(`${m.id}: description feed failed (${e.message}) — parameters from the category path and title only`), new Map<string, string>())) : new Map<string, string>();
   log(`${m.id}: ${descr.size} descriptions read`);
   const idx = buildModelIndex(ref);
@@ -219,9 +219,20 @@ export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; 
       shipping: it.shipping,
     });
   });
+  // Alza lists some products twice under one name (box/tray, second item id): keep the cheapest row of each name.
+  const norm = (r: RawProduct) => `${r.cat}|${modelKey(r.brand ?? '')}|${modelKey(r.title)}`;
+  const cheapest = new Map<string, RawProduct>();
+  for (const o of own) {
+    const cur = cheapest.get(norm(o));
+    if (!cur || o.price < cur.price) cheapest.set(norm(o), o);
+  }
+  const dupes = own.length - cheapest.size;
+  own.length = 0;
+  own.push(...cheapest.values());
+  if (dupes) log(`${m.id}: ${dupes} duplicate rows of the same name dropped`);
   // Same product listed by Smarty without a shared EAN: fold the Alza row into the Smarty product as an extra offer.
   const base = [...ref.values()];
-  const link = matchRows(
+  const link = opts.merge === false ? [] : matchRows(
     base.map((r) => ({ title: r.title, brand: r.brand, cat: r.cat, price: r.price, specs: r.specs as Record<string, unknown> })),
     own.map((r) => ({ title: r.title, brand: r.brand, cat: r.cat, price: r.price, specs: r.specs as Record<string, unknown> })),
   );

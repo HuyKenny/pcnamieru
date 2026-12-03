@@ -4,10 +4,10 @@
 //      where every value is glued in front of its label.
 // Both are turned into the Smarty-style parameter names that `extractSpecs` already reads, so classification, plausibility,
 // compatibility and filters work unchanged. Only values literally present in the source are returned; anything unclear is dropped.
-import type { Params } from './params';
+import { normFormFactor, type Params } from './params';
 
 const NBSP = / /g;
-const clean = (s: string) => s.replace(NBSP, ' ').replace(/\s+/g, ' ').trim();
+const clean = (s: string) => s.replace(NBSP, ' ').replace(/\s+/g, ' ').replace(/^[:;,.\-–\s]+/, '').trim();
 const digits = (s: string) => Number(s.replace(/[\s.](?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
 
 export type AlzaClass = { leaf: string; extra: Params };
@@ -69,7 +69,15 @@ interface Label {
   read: Reader;
 }
 
+const ignore: Reader = () => undefined;
 const LABELS: Label[] = [
+  // labels we do not use but that must still end the previous value ("…L2/L3" glued to "148 W" gave a 3148 W TDP)
+  { label: 'Veľkosť cache L2/L3', param: '_cache', read: ignore },
+  { label: 'Veľkosť cache (L2 a L3)', param: '_cache', read: ignore },
+  { label: 'Taktovacia frekvencia', param: '_clock', read: ignore },
+  { label: 'Životnosť disku', param: '_tbw', read: ignore },
+  { label: 'Odozva', param: '_resp', read: ignore },
+  { label: 'Hlučnosť', param: '_noise', read: ignore },
   // storage
   { label: 'Kapacita disku', param: 'kapacita disku', read: capacity },
   { label: 'Kapacita', param: 'kapacita disku', read: capacity },
@@ -106,7 +114,7 @@ const LABELS: Label[] = [
   { label: 'Typ displeja', param: 'typ displeja', read: tail(/\b(IPS|VA|TN|OLED|QD-OLED|Mini ?LED|PLS|Nano ?IPS)\b(?: panel)?\s*$/i) },
   { label: 'Obnovovacia frekvencia', param: 'maximálna obnovovacia frekvencia displeja', read: tail(/(\d{2,3})\s*Hz\s*$/i) },
 ];
-const LABEL_RE = new RegExp(`(${[...LABELS].sort((a, b) => b.label.length - a.label.length).map((l) => l.label.replace(/[+/]/g, '\\$&')).join('|')})`, 'g');
+const LABEL_RE = new RegExp(`(${[...LABELS].sort((a, b) => b.label.length - a.label.length).map((l) => l.label.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')})`, 'g');
 const BY_LABEL = new Map(LABELS.map((l) => [l.label, l]));
 
 /** The last cluster of labels near the end of the intro. Returns label → raw text in front of it. */
@@ -167,8 +175,15 @@ export function alzaParams(path: string, title: string, text: string): Params {
       const sock = seg.slice(3).map((x) => x.match(SOCKET_PATH)?.[1]).find(Boolean);
       set('socket pre procesory', sock ? (vendor && CHIPSET_BRANDS.test(vendor) && !sock.startsWith(vendor) ? `${vendor} ${sock}` : sock) : got.socket);
       const last = seg[seg.length - 1];
-      set('chipset základnej dosky', got['chipset základnej dosky'] ? got['chipset základnej dosky'].replace(/^(AMD|Intel)\s+/i, '') : last && seg.length >= 6 ? last : undefined);
-      set('formát dosky', got.formát);
+      let chip = got['chipset základnej dosky'] ? got['chipset základnej dosky'].replace(/^(AMD|Intel)\s+/i, '') : last && seg.length >= 6 ? last : undefined;
+      // chipsets with a trailing letter (A620A, B650E) are named in the product name; "…M" is the form factor, not part of the chipset
+      const named = title.toUpperCase().match(/\b([A-Z]\d{3}[AE])(?=M?[-\s]|$)/)?.[1];
+      if (named && (!chip || named.startsWith(chip))) chip = named;
+      set('chipset základnej dosky', chip);
+      // the block describes the series; a form factor that contradicts the model suffix (Z890M-… = Micro-ATX, …-I = Mini-ITX) is dropped
+      const expect = /\b[A-Z]\d{3}[A-Z]?M[-\s]/i.test(title) ? 'mATX' : /-I\b|\bITX\b/i.test(title) ? 'ITX' : undefined;
+      const ff = got.formát ? normFormFactor(got.formát) : undefined;
+      set('formát dosky', ff && (!expect || ff === expect) ? got.formát : undefined);
       set('typ pamäte', got['typ pamäte']);
       set('počet slotov pre operačné pamäte', got['počet slotov pre operačné pamäte']);
       break;
@@ -180,7 +195,7 @@ export function alzaParams(path: string, title: string, text: string): Params {
         set('počet jadier', jt[1]);
         set('počet vlákien', jt[2]);
       }
-      set('tdp', got.tdp ? `${got.tdp} W` : undefined);
+      set('tdp', got.tdp && Number(got.tdp) >= 15 && Number(got.tdp) <= 400 ? `${got.tdp} W` : undefined);
       break;
     }
     case 'Operačné pamäte': {
@@ -221,13 +236,17 @@ export function alzaParams(path: string, title: string, text: string): Params {
       set('výkon zdroja', got['výkon zdroja'] ? `${got['výkon zdroja']} W` : undefined);
       set('formát zdroja', got.formát?.match(/^(ATX|SFX(?:-L)?|TFX|Flex ATX)\b/i)?.[1]);
       set('certifikácia účinnosti', got['certifikácia účinnosti']);
-      set('modulárna kabeláž', got['modulárna kabeláž']);
+      const mod = got['modulárna kabeláž'];
+      set('modulárna kabeláž', mod ? (/^pln/i.test(mod) ? 'Plne (Full-modular)' : /^(čiasto|ciasto)/i.test(mod) ? 'Čiastočne (Semi-modular)' : /^nie/i.test(mod) ? 'Nie' : undefined) : undefined);
       break;
     }
     case 'Monitory': {
       set('veľkosť displeja', got['uhlopriečka'] ? `${got['uhlopriečka'].replace('.', ',')}"` : undefined);
-      set('rozlíšenie displeja', got['rozlíšenie displeja']?.replace(/\s*px\s*$/i, '').replace(/\s*×\s*/g, ' x ').replace(/(\d) (\d{3})/g, '$1$2'));
-      set('typ displeja', got['typ displeja']?.toUpperCase().replace('MINI LED', 'Mini LED'));
+      const wh = got['rozlíšenie displeja']?.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*px\s*$/i, '').replace(/\s*[×x]\s*/g, ' x ').replace(/(\d) (\d{3})/g, '$1$2').trim();
+      // same wording as the Smarty feed, so one resolution is one filter value
+      const CLASS: Record<string, string> = { '1280 x 720': 'HD', '1920 x 1080': 'Full HD', '1920 x 1200': 'Full HD+', '2560 x 1440': 'QHD', '3440 x 1440': 'UW-QHD', '3840 x 2160': '4K UHD', '5120 x 1440': 'DQHD', '5120 x 2160': '5K2K' };
+      set('rozlíšenie displeja', wh ? (CLASS[wh] ? `${wh} (${CLASS[wh]})` : wh) : undefined);
+      set('typ displeja', got['typ displeja']?.toUpperCase().replace(/^(QD-OLED|WOLED)$/, 'OLED').replace('MINI LED', 'Mini LED'));
       set('maximálna obnovovacia frekvencia displeja', got['maximálna obnovovacia frekvencia displeja'] ? `${got['maximálna obnovovacia frekvencia displeja']} Hz` : undefined);
       break;
     }
