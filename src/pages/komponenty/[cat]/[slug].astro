@@ -18,7 +18,7 @@ import { CAT } from '@/lib/catalog/categories';
 import type { Facet } from '@/lib/catalog/facets';
 import { NA, specRows } from '@/lib/catalog/specLabels';
 import { describe } from '@/lib/catalog/describe';
-import { imgAt } from '@/lib/catalog/images';
+import { imgAt, isPlaceholderImg } from '@/lib/catalog/images';
 import { alternatives, compatibleWith } from '@/lib/catalog/related';
 import { allFacets, facetsByCat, catalog, facetsOf, historyOf, productUrl, products, shopCount } from '@/lib/data';
 import { formatCzk } from '@/lib/pricing';
@@ -123,7 +123,7 @@ if (props.kind === 'product') {
       ...(mpn ? { mpn } : {}),
       ...(about.length ? { description: about.join(' ') } : {}),
       ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
-      ...(p.img ? { image: [p.img] } : {}),
+      ...(p.img && !isPlaceholderImg(p.img) ? { image: [p.img] } : {}),
       ...(p.eans[0] ? { gtin13: p.eans[0] } : {}),
       category: CAT[p.cat].one,
       ...(offers.length === 1

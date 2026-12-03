@@ -1,5 +1,7 @@
 // Product photos come from the shops' own CDNs (images from the product feeds). Smarty serves fixed size variants.
 const SMARTY = /^(https:\/\/doc\.smarty\.(?:sk|cz)\/pic\/[^?#]+)-600-600\.(jpg|jpeg|png|webp)$/i;
+/** Category illustration used when no partner feed has a photo of the product. */
+export const isPlaceholderImg = (u: string | null | undefined) => !!u && u.startsWith('/images/categories/');
 export type ImgSize = 100 | 200 | 300 | 600;
 
 export function imgAt(url: string | null | undefined, size: ImgSize): string | null {

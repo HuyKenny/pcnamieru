@@ -132,7 +132,8 @@ function main() {
       name: czTitle(plainText(primary.title, 300)),
       brand: primary.brand,
       eans: [...new Set(rows.flatMap((r) => (r.ean ? [r.ean] : [])))],
-      img: primary.img ?? rows.find((r) => r.img)?.img ?? null,
+      // no partner feed has a photo: show the category illustration (never a photo of another product)
+      img: primary.img ?? rows.find((r) => r.img)?.img ?? `/images/categories/${primary.cat}.webp`,
       specs,
       specSrc,
       params: primary.params.map(([k, v]) => [k, skValue(v)] as [string, string]),
