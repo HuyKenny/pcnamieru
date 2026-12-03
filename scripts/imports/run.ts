@@ -5,6 +5,7 @@ import { refreshAllegro } from './allegro';
 import { cjEnv, loadLocalEnv } from './env';
 import { Budget, acquireLock, feedShrank, readLimits } from './guard';
 import { importHeurekaFeed } from './smarty';
+import { importAlzaOffers } from './alza';
 import type { Prebuilt } from '../../src/lib/catalog/prebuilt';
 import { loadState, saveState, today, type ImportRun, type RawProduct } from './state';
 import { CATEGORY_KEYS } from '../../src/lib/catalog/categories';
@@ -28,7 +29,7 @@ async function main() {
 
     // Specs shops (Heureka feeds with parameters) define the catalog.
     const feedShops = MERCHANTS.filter((x) => x.feedKey);
-    for (const m of feedShops) {
+    for (const m of [...feedShops.filter((x) => x.role === 'specs'), ...feedShops.filter((x) => x.role !== 'specs')]) {
       const url = feeds[m.feedKey!];
       if (!url) {
         run.feeds[m.id] = { items: 0, kept: 0, status: 'skipped: feed URL missing (FEEDS_JSON)' };
@@ -40,14 +41,19 @@ async function main() {
         s.prebuilt[m.id] = list;
       };
       try {
-        // Only Heureka feeds of specs shops are supported; other roles/formats are skipped until a merchant needs them.
-        if (m.role !== 'specs' || m.feedFormat !== 'heureka') {
+        let res: { items: number; kept: RawProduct[] };
+        if (m.role === 'offers' && m.feedFormat === 'alza') {
+          const ref = new Map<string, RawProduct>();
+          for (const x of feedShops.filter((y) => y.role === 'specs')) for (const p of s.raw[x.id] ?? []) if (p.ean && !ref.has(p.ean)) ref.set(p.ean, p);
+          res = await importAlzaOffers(m, url, ref, log);
+        } else if (m.role === 'specs' && m.feedFormat === 'heureka') {
+          const h = await importHeurekaFeed(m, url, log);
+          if (m.prebuilt) savePrebuilt(h.prebuilt);
+          res = h;
+        } else {
           run.feeds[m.id] = { items: 0, kept: 0, status: `skipped: unsupported role/format (${m.role}/${m.feedFormat})` };
           continue;
         }
-        const h = await importHeurekaFeed(m, url, log);
-        if (m.prebuilt) savePrebuilt(h.prebuilt);
-        const res: { items: number; kept: RawProduct[] } = h;
         const { items, kept } = res;
         const prev = s.feeds[m.id]?.kept;
         if (feedShrank(prev, kept.length)) {

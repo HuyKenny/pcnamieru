@@ -143,7 +143,7 @@ export interface Merchant {
   shippingNote?: string;
   shippingSrc?: string;
   marketplace?: boolean;
-  feedFormat?: 'heureka' | 'google';
+  feedFormat?: 'heureka' | 'google' | 'alza';
   /** specs = defines catalog products with parameters; offers = only EAN-matched offers to existing products. */
   role?: 'specs' | 'offers' | 'prebuilt';
   /** The shop's feed also lists prebuilt desktop PCs (compared with custom builds, see src/lib/catalog/prebuilt.ts). */

@@ -19,6 +19,19 @@
       "lh": 77,
       "logo_src": 18188,
       "prebuilt": true
+    },
+    {
+      "id": "alza",
+      "name": "Alza.sk",
+      "domain": "alza.sk",
+      "imgDomain": "alza.cz",
+      "network": "ehub",
+      "networkId": "4d8d02fb",
+      "feedKey": "eh_alza",
+      "feedFormat": "alza",
+      "role": "offers",
+      "marketplace": false,
+      "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub."
     }
   ]
 }
