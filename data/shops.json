@@ -29,7 +29,7 @@
       "networkId": "4d8d02fb",
       "feedKey": "eh_alza",
       "feedFormat": "alza",
-      "role": "offers",
+      "role": "specs",
       "marketplace": false,
       "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub."
     }

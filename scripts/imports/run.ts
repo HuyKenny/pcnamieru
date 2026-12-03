@@ -5,7 +5,7 @@ import { refreshAllegro } from './allegro';
 import { cjEnv, loadLocalEnv } from './env';
 import { Budget, acquireLock, feedShrank, readLimits } from './guard';
 import { importHeurekaFeed } from './smarty';
-import { importAlzaOffers } from './alza';
+import { importAlzaCatalog } from './alza';
 import type { Prebuilt } from '../../src/lib/catalog/prebuilt';
 import { loadState, saveState, today, type ImportRun, type RawProduct } from './state';
 import { CATEGORY_KEYS } from '../../src/lib/catalog/categories';
@@ -42,10 +42,10 @@ async function main() {
       };
       try {
         let res: { items: number; kept: RawProduct[] };
-        if (m.role === 'offers' && m.feedFormat === 'alza') {
+        if (m.feedFormat === 'alza') {
           const ref = new Map<string, RawProduct>();
           for (const x of feedShops.filter((y) => y.role === 'specs')) for (const p of s.raw[x.id] ?? []) if (p.ean && !ref.has(p.ean)) ref.set(p.ean, p);
-          res = await importAlzaOffers(m, url, ref, log);
+          res = await importAlzaCatalog(m, { main: url, descriptions: feeds[`${m.feedKey}_dd`] }, ref, log);
         } else if (m.role === 'specs' && m.feedFormat === 'heureka') {
           const h = await importHeurekaFeed(m, url, log);
           if (m.prebuilt) savePrebuilt(h.prebuilt);

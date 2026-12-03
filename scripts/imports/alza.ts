@@ -7,7 +7,10 @@ import { Readable } from 'node:stream';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import sax from 'sax';
 import { affiliateLink } from '../../src/lib/affiliate/links';
-import { safeHttpUrl } from '../../src/lib/affiliate/ehub/feed';
+import { safeHttpUrl, stripHtml } from '../../src/lib/affiliate/ehub/feed';
+import { classify } from '../../src/lib/catalog/classify';
+import { extractSpecs } from '../../src/lib/catalog/params';
+import { alzaClass, alzaParams } from '../../src/lib/catalog/alzaParams';
 import { variantConflicts, priceSane } from '../../src/lib/matching';
 import { plainText } from '../../src/lib/security/text';
 import type { MerchantInfo } from '../../src/lib/merchants';
@@ -85,7 +88,7 @@ async function parseAlza(stream: Readable, domain: string, onItem: (it: AlzaItem
       const price = cents(c.price);
       const pn = (c.part_number ?? '').trim();
       const title = plainText(c.name ?? '', 300);
-      if (!url || !price || !pn || !title) return;
+      if (!url || !price || !title) return;
       const d = Number((c.availability ?? '').trim());
       onItem({
         id: plainText(c.id ?? url, 100),
@@ -115,45 +118,109 @@ async function parseAlza(stream: Readable, domain: string, onItem: (it: AlzaItem
   return items;
 }
 
-export async function importAlzaOffers(m: MerchantInfo, feedUrl: string, ref: Map<string, RawProduct>, log: (s: string) => void): Promise<{ items: number; kept: RawProduct[] }> {
-  let stream: Readable;
-  if (feedUrl.startsWith('file://')) stream = createReadStream(new URL(feedUrl));
-  else {
-    const res = await fetch(feedUrl, { headers: { 'User-Agent': 'PCnamieru-import/1.0 (+https://pcnamieru.sk/zdroje-dat/)' }, signal: AbortSignal.timeout(25 * 60_000) });
-    if (!res.ok || !res.body) throw new Error(`${m.id} feed HTTP ${res.status}`);
-    stream = Readable.fromWeb(res.body as unknown as WebReadableStream);
-  }
+const dId = (u: string) => u.match(/-d(\d+)\.htm/)?.[1] ?? null;
+
+async function openStream(m: MerchantInfo, url: string, minutes: number): Promise<Readable> {
+  if (url.startsWith('file://')) return createReadStream(new URL(url));
+  const res = await fetch(url, { headers: { 'User-Agent': 'PCnamieru-import/1.0 (+https://pcnamieru.sk/zdroje-dat/)' }, signal: AbortSignal.timeout(minutes * 60_000) });
+  if (!res.ok || !res.body) throw new Error(`${m.id} feed HTTP ${res.status}`);
+  return Readable.fromWeb(res.body as unknown as WebReadableStream);
+}
+
+/** datadepo export of the same Alza catalogue: only used for the long description (spec block) per product id, never stored. */
+async function readDescriptions(stream: Readable): Promise<Map<string, string>> {
+  const parser = sax.createStream(true, { trim: false });
+  const out = new Map<string, string>();
+  let cur: Record<string, string> | null = null;
+  let field: string | null = null;
+  let buf = '';
+  parser.on('opentag', (n) => {
+    if (n.name === 'SHOPITEM') cur = {};
+    else if (cur) {
+      field = n.name;
+      buf = '';
+    }
+  });
+  const onText = (t: string) => {
+    if (field) buf += t;
+  };
+  parser.on('text', onText);
+  parser.on('cdata', onText);
+  parser.on('closetag', (n) => {
+    if (!cur) return;
+    if (n === 'SHOPITEM') {
+      const c = cur;
+      cur = null;
+      if (!alzaClass(c.CATEGORY_FULL ?? '')) return;
+      const id = dId(decodeURIComponent((c.URL ?? '').split('desturl=')[1] ?? ''));
+      if (id && c.DESCRIPTION) out.set(id, stripHtml(c.DESCRIPTION).slice(0, 2500));
+      return;
+    }
+    if (field === n) {
+      if (!(n in cur)) (cur as Record<string, string>)[n] = buf;
+      field = null;
+    }
+  });
+  await new Promise<void>((resolve, reject) => {
+    parser.on('end', resolve);
+    parser.on('error', reject);
+    stream.on('error', reject);
+    stream.pipe(parser);
+  });
+  return out;
+}
+
+/**
+ * Alza.sk as a specs shop without EAN: items whose model code identifies exactly one Smarty catalog product are added as an
+ * extra offer (and lend their photo); every other PC component / monitor becomes its own catalog product with parameters
+ * read from Alza's category path and description block (`alzaParams`). Anything not clearly a desktop part is skipped.
+ */
+export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; descriptions?: string }, ref: Map<string, RawProduct>, log: (s: string) => void): Promise<{ items: number; kept: RawProduct[] }> {
+  const descr = feeds.descriptions ? await readDescriptions(await openStream(m, feeds.descriptions, 15)).catch((e: Error) => (log(`${m.id}: description feed failed (${e.message}) — parameters from the category path and title only`), new Map<string, string>())) : new Map<string, string>();
+  log(`${m.id}: ${descr.size} descriptions read`);
   const idx = buildModelIndex(ref);
   const best = new Map<string, RawProduct>();
+  const own: RawProduct[] = [];
   let rejected = 0;
-  const items = await parseAlza(stream, m.domain, (it) => {
+  let unclassified = 0;
+  const items = await parseAlza(await openStream(m, feeds.main, 25), m.domain, (it) => {
     if (it.days == null || it.days > 14) return;
     const key = modelKey(it.pn);
-    const ean = usable(key) ? idx.get(key) : undefined;
-    if (!ean) return;
-    const p = ref.get(ean)!;
-    if (it.brand && p.brand && modelKey(it.brand) !== modelKey(p.brand) && !fold(p.title).includes(fold(it.brand))) return void rejected++;
-    if (variantConflicts(p.title, it.title).length || !priceSane(p.price, it.price)) return void rejected++;
-    const cur = best.get(ean);
-    if (cur && cur.price <= it.price) return;
-    best.set(ean, {
+    const ean = it.pn && usable(key) ? idx.get(key) : undefined;
+    if (ean) {
+      const p = ref.get(ean)!;
+      if (it.brand && p.brand && modelKey(it.brand) !== modelKey(p.brand) && !fold(p.title).includes(fold(it.brand))) return void rejected++;
+      if (variantConflicts(p.title, it.title).length || !priceSane(p.price, it.price)) return void rejected++;
+      const cur = best.get(ean);
+      if (cur && cur.price <= it.price) return;
+      best.set(ean, { shop: m.id, itemId: it.id, title: it.title, url: affiliateLink(m, it.url), img: it.img, price: it.price, ean, mpn: it.pn || null, brand: it.brand, cat: p.cat, params: [], specs: {}, dispatchDays: it.days, shipping: it.shipping });
+      return;
+    }
+    const cls = alzaClass(it.category);
+    if (!cls) return;
+    const params = alzaParams(it.category, it.title, descr.get(dId(it.url) ?? '') ?? '');
+    const cat = classify(cls.leaf, it.title, params);
+    if (!cat) return void unclassified++;
+    own.push({
       shop: m.id,
       itemId: it.id,
       title: it.title,
       url: affiliateLink(m, it.url),
-      img: null,
+      img: it.img,
       price: it.price,
-      ean,
-      mpn: it.pn,
+      ean: null,
+      mpn: it.pn || null,
       brand: it.brand,
-      cat: p.cat,
-      params: [],
-      specs: {},
+      cat,
+      params: Object.entries(params),
+      specs: extractSpecs(cat, params, it.title),
       dispatchDays: it.days,
       shipping: it.shipping,
     });
   });
-  const kept = [...best.values()];
-  log(`${m.id}: ${items} items in feed, ${kept.length} matched to catalog products by model code, ${rejected} rejected (brand/variant/price)`);
+  const kept = [...best.values(), ...own];
+  const byCat: Record<string, number> = {};
+  for (const o of own) byCat[o.cat] = (byCat[o.cat] ?? 0) + 1;
+  log(`${m.id}: ${items} items in feed, ${best.size} offers matched to Smarty products by model code, ${own.length} own products (${Object.entries(byCat).map(([k, v]) => `${k} ${v}`).join(', ')}), ${rejected} rejected, ${unclassified} not a desktop part`);
   return { items, kept };
 }

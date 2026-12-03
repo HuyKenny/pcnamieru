@@ -132,7 +132,7 @@ function main() {
       name: czTitle(plainText(primary.title, 300)),
       brand: primary.brand,
       eans: [...new Set(rows.flatMap((r) => (r.ean ? [r.ean] : [])))],
-      img: primary.img,
+      img: primary.img ?? rows.find((r) => r.img)?.img ?? null,
       specs,
       specSrc,
       params: primary.params.map(([k, v]) => [k, skValue(v)] as [string, string]),

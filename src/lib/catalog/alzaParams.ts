@@ -1,0 +1,239 @@
+// Alza.sk products carry no PARAM fields. Two sources of real values remain:
+//   1. the product category path (socket, chipset, GPU chip, memory generation are branches of Alza's own tree), and
+//   2. the label/value block at the end of the description intro ("27"Uhlopriečka2 560 × 1 440 (Quad HD)RozlíšenieVATyp displeja"),
+//      where every value is glued in front of its label.
+// Both are turned into the Smarty-style parameter names that `extractSpecs` already reads, so classification, plausibility,
+// compatibility and filters work unchanged. Only values literally present in the source are returned; anything unclear is dropped.
+import type { Params } from './params';
+
+const NBSP = / /g;
+const clean = (s: string) => s.replace(NBSP, ' ').replace(/\s+/g, ' ').trim();
+const digits = (s: string) => Number(s.replace(/[\s.](?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
+
+export type AlzaClass = { leaf: string; extra: Params };
+
+/** Alza category path → the Smarty-style leaf the shared classifier knows (+ params implied by the branch). */
+export function alzaClass(path: string): AlzaClass | null {
+  const s = path.split(/\s*\|\s*/).map((x) => x.trim());
+  if (s[0] !== 'Počítače a notebooky') return null;
+  if (s[1] === 'Monitory') return s.length === 2 ? { leaf: 'Monitory', extra: {} } : null;
+  if (s[1] !== 'Komponenty') return null;
+  const [, , a, b, c] = s;
+  if (/Príslušenstvo|Pre server|Pre notebook/.test(s.slice(2).join('|'))) return null;
+  switch (a) {
+    case 'Procesory':
+      return { leaf: 'Procesory', extra: {} };
+    case 'Základné dosky':
+      return { leaf: 'Základné dosky', extra: {} };
+    case 'Grafické karty':
+      return { leaf: 'Grafické karty', extra: {} };
+    case 'Pamäte RAM':
+      return { leaf: 'Operačné pamäte', extra: b && /^DDR\d$/.test(b) ? { 'typ operačnej pamäte': b } : {} };
+    case 'Skrinky a zdroje':
+      if (b === 'Zdroje') return { leaf: 'Zdroje', extra: {} };
+      return null; // cases carry no spec block in Alza's description: nothing reliable to filter by
+
+    case 'Chladenie':
+      if (b === 'Vodné' && c === 'Kompletné sety') return { leaf: 'Chladiče', extra: { 'typ chladiča procesora': 'Vodný' } };
+      if (b === 'Do PC skriniek') return { leaf: 'Ventilátory', extra: {} };
+      return null;
+    case 'Disky a SSD':
+      if (!b) return { leaf: 'SSD disky', extra: { 'typ úložiska': 'SSD' } };
+      if (b === 'Interné' && c === 'HDD') return { leaf: 'Pevné disky', extra: { 'typ úložiska': 'HDD' } };
+      return null;
+    default:
+      return null;
+  }
+}
+
+/** Value readers: take the glued text before a label (already cut to the value's neighbourhood) and return a clean value. */
+type Reader = (raw: string) => string | undefined;
+const tail = (re: RegExp): Reader => (raw) => {
+  const m = clean(raw).match(re);
+  return m ? clean(m[1] ?? m[0]) : undefined;
+};
+const capacity: Reader = (raw) => {
+  const m = clean(raw).match(/(\d+(?: ?\d{3})*(?:[.,]\d+)?)\s*(TB|GB)\s*$/i);
+  if (!m?.[1]) return undefined;
+  const n = digits(m[1]) * (m[2]!.toUpperCase() === 'TB' ? 1000 : 1);
+  return Number.isFinite(n) && n > 0 ? `${Math.round(n)} GB` : undefined;
+};
+const word: Reader = (raw) => {
+  const v = clean(raw);
+  return v && v.length <= 40 && v.split(' ').length <= 5 ? v : undefined;
+};
+
+interface Label {
+  label: string;
+  param: string;
+  read: Reader;
+}
+
+const LABELS: Label[] = [
+  // storage
+  { label: 'Kapacita disku', param: 'kapacita disku', read: capacity },
+  { label: 'Kapacita', param: 'kapacita disku', read: capacity },
+  { label: 'Typ disku', param: 'typ úložiska', read: tail(/\b(SSD|HDD)\s*$/i) },
+  { label: 'Typ úložiska', param: 'typ úložiska', read: tail(/\b(SSD|HDD)\s*$/i) },
+  { label: 'Rozhranie', param: 'rozhranie disku', read: word },
+  { label: 'Formát', param: 'formát', read: word },
+  { label: 'Rýchlosť čítania / zápisu', param: 'rýchlosť čítania disku', read: tail(/(\d[\d ]*)\s*\/\s*\d[\d ]*\s*MB\/s\s*$/i) },
+  { label: 'Rýchlosť čítania/zápisu', param: 'rýchlosť čítania disku', read: tail(/(\d[\d ]*)\s*\/\s*\d[\d ]*\s*MB\/s\s*$/i) },
+  { label: 'Rýchlosť čítania', param: 'rýchlosť čítania disku', read: tail(/(\d[\d ]*)\s*MB\/s\s*$/i) },
+  // motherboard / cpu
+  { label: 'Čipset', param: 'chipset základnej dosky', read: word },
+  { label: 'Socket', param: 'socket', read: word },
+  { label: 'Typ pamäte', param: 'typ pamäte', read: tail(/(DDR\d)\s*$/i) },
+  { label: 'Počet slotov RAM', param: 'počet slotov pre operačné pamäte', read: tail(/(\d+)\s*[×x]\s*$/i) },
+  { label: 'Počet jadier + počet vlákien', param: 'jadra/vlákna', read: tail(/(\d+\s*\/\s*\d+)\s*$/) },
+  { label: 'Tepelný výkon', param: 'tdp', read: tail(/(\d+)\s*W\s*$/i) },
+  // memory modules
+  { label: 'Kapacita pamäte', param: 'konfigurácia pamäte', read: tail(/((?:\d+\s*[×x]\s*)?\d+\s*GB)\s*$/i) },
+  { label: 'Latencia', param: 'časovanie', read: tail(/(CL\d+)\s*$/i) },
+  { label: 'Určenie', param: 'určenie', read: word },
+  // graphics
+  { label: 'Operačná pamäť', param: 'operačná pamäť gpu', read: tail(/(\d+)\s*GB\s*$/i) },
+  { label: 'Rozhranie zbernice', param: 'rozhranie zbernice', read: tail(/(PCIe\s*\d(?:\.\d)?\s*x\s*\d+)\s*$/i) },
+  { label: 'Prídavné napájanie', param: 'napájací konektor', read: word },
+  { label: 'Odporúčaný výkon zdroja', param: 'odporúčaný výkon zdroja', read: tail(/(\d+)\s*W\s*$/i) },
+  // psu
+  { label: 'Výkon', param: 'výkon zdroja', read: tail(/(\d+)\s*W\s*$/i) },
+  { label: 'Certifikácia', param: 'certifikácia účinnosti', read: tail(/(80 ?PLUS(?: \w+)?)\s*$/i) },
+  { label: 'Modularita', param: 'modulárna kabeláž', read: word },
+  // monitor
+  { label: 'Uhlopriečka', param: 'uhlopriečka', read: tail(/(\d{2}(?:[.,]\d)?)\s*(?:"|''|-?palcov)/i) },
+  { label: 'Rozlíšenie', param: 'rozlíšenie displeja', read: tail(/(\d[\d ]{2,5}\s*[×x]\s*\d[\d ]{2,5})(?:\s*px)?(\s*\([^)]*\))?\s*$/i) },
+  { label: 'Typ displeja', param: 'typ displeja', read: tail(/\b(IPS|VA|TN|OLED|QD-OLED|Mini ?LED|PLS|Nano ?IPS)\b(?: panel)?\s*$/i) },
+  { label: 'Obnovovacia frekvencia', param: 'maximálna obnovovacia frekvencia displeja', read: tail(/(\d{2,3})\s*Hz\s*$/i) },
+];
+const LABEL_RE = new RegExp(`(${[...LABELS].sort((a, b) => b.label.length - a.label.length).map((l) => l.label.replace(/[+/]/g, '\\$&')).join('|')})`, 'g');
+const BY_LABEL = new Map(LABELS.map((l) => [l.label, l]));
+
+/** The last cluster of labels near the end of the intro. Returns label → raw text in front of it. */
+export function labelPairs(text: string): Array<[string, string]> {
+  const cut = text.indexOf('Kľúčov');
+  const zone = cut > 0 ? text.slice(0, cut) : text;
+  const hits = [...zone.matchAll(LABEL_RE)].map((m) => ({ label: m[1]!, start: m.index!, end: m.index! + m[1]!.length }));
+  if (!hits.length) return [];
+  // keep the last run in which the values between labels are short (a block, not prose)
+  let from = hits.length - 1;
+  while (from > 0 && hits[from]!.start - hits[from - 1]!.end <= 60) from--;
+  const run = hits.slice(from);
+  // a label in prose (capitalised after a full stop) is not the start of a block when only one hit and long gap before it
+  const out: Array<[string, string]> = [];
+  run.forEach((h, i) => {
+    let raw = zone.slice(i === 0 ? Math.max(0, h.start - 60) : run[i - 1]!.end, h.start);
+    if (i === 0) raw = raw.split(/[.!?]\s+(?=\S)/).pop() ?? raw;
+    out.push([h.label, raw]);
+  });
+  return out;
+}
+
+const SOCKET_PATH = /^Socket\s+(.+)$/i;
+const CHIPSET_BRANDS = /^(?:AMD|Intel)$/;
+
+/** Smarty-style parameters (lower-cased names) for one Alza product. */
+export function alzaParams(path: string, title: string, text: string): Params {
+  const cls = alzaClass(path);
+  if (!cls) return {};
+  const p: Params = { ...cls.extra };
+  const pairs = labelPairs(text);
+  const got: Record<string, string> = {};
+  for (const [label, raw] of pairs) {
+    const l = BY_LABEL.get(label)!;
+    const v = l.read(raw);
+    if (v && !(l.param in got)) got[l.param] = v;
+  }
+  // One Alza description often serves a whole product series: when the block contradicts a figure written in the product name
+  // (capacity, watts, inches) the block describes a sibling variant and is discarded, the name's own figure is used instead.
+  const titleGb = [...title.matchAll(/(\d+(?:[.,]\d+)?)\s*(TB|GB)\b/gi)].map((m) => Math.round(Number(m[1]!.replace(',', '.')) * (m[2]!.toUpperCase() === 'TB' ? 1000 : 1)));
+  const titleW = title.match(/\b(\d{3,4})\s?W\b/i)?.[1];
+  const titleInch = title.match(/^(\d{2}(?:[.,]\d)?)\s*"/)?.[1];
+  const blockGb = got['kapacita disku'] ? Number(got['kapacita disku'].replace(/\D/g, '')) : undefined;
+  const conflict =
+    (blockGb != null && titleGb.length > 0 && !titleGb.includes(blockGb)) ||
+    (got['výkon zdroja'] != null && titleW != null && got['výkon zdroja'] !== titleW) ||
+    (got['uhlopriečka'] != null && titleInch != null && Number(got['uhlopriečka'].replace(',', '.')) !== Number(titleInch.replace(',', '.')));
+  if (conflict) for (const k of Object.keys(got)) delete got[k];
+  if (/SSD disky|Pevné disky/.test(cls.leaf) && !got['kapacita disku'] && titleGb.length === 1) got['kapacita disku'] = `${titleGb[0]} GB`;
+  if (cls.leaf === 'Zdroje' && !got['výkon zdroja'] && titleW) got['výkon zdroja'] = titleW;
+  const seg = path.split(/\s*\|\s*/).map((x) => x.trim());
+  const set = (k: string, v: string | undefined) => {
+    if (v) p[k] = v;
+  };
+  switch (cls.leaf) {
+    case 'Základné dosky': {
+      const vendor = seg[3];
+      const sock = seg.slice(3).map((x) => x.match(SOCKET_PATH)?.[1]).find(Boolean);
+      set('socket pre procesory', sock ? (vendor && CHIPSET_BRANDS.test(vendor) && !sock.startsWith(vendor) ? `${vendor} ${sock}` : sock) : got.socket);
+      const last = seg[seg.length - 1];
+      set('chipset základnej dosky', got['chipset základnej dosky'] ? got['chipset základnej dosky'].replace(/^(AMD|Intel)\s+/i, '') : last && seg.length >= 6 ? last : undefined);
+      set('formát dosky', got.formát);
+      set('typ pamäte', got['typ pamäte']);
+      set('počet slotov pre operačné pamäte', got['počet slotov pre operačné pamäte']);
+      break;
+    }
+    case 'Procesory': {
+      set('socket procesora (pätica)', got.socket);
+      const jt = got['jadra/vlákna']?.match(/^(\d+)\s*\/\s*(\d+)$/);
+      if (jt) {
+        set('počet jadier', jt[1]);
+        set('počet vlákien', jt[2]);
+      }
+      set('tdp', got.tdp ? `${got.tdp} W` : undefined);
+      break;
+    }
+    case 'Operačné pamäte': {
+      set('typ operačnej pamäte', got['typ pamäte'] ?? p['typ operačnej pamäte']);
+      const cfg = got['konfigurácia pamäte']?.replace(/\s*[×x]\s*/, ' x ').replace(/\s*GB/i, 'GB');
+      set('konfigurácia pamäte', cfg && /x/.test(cfg) ? cfg : cfg ? `1 x ${cfg}` : undefined);
+      // 'Frekvencia' in the block is the real clock for some modules and the marketing figure for others: speed comes from the title only
+      const spd = title.match(/\b(\d{4})\s*(?:MHz|MT\/s)\b/i)?.[1];
+      set('priepustnosť', spd && Number(spd) >= 1066 ? `${spd} MT/s` : undefined);
+      set('časovanie', got['časovanie']);
+      if (/pre notebook/i.test(got['určenie'] ?? '')) set('vykonanie pamäte ram', 'SO-DIMM');
+      else if (/pre počítač/i.test(got['určenie'] ?? '')) set('vykonanie pamäte ram', 'DIMM');
+      break;
+    }
+    case 'Grafické karty': {
+      const vendor = seg[3];
+      const leafChip = seg[seg.length - 1] ?? '';
+      if (vendor === 'NVIDIA' && seg.length >= 6 && /RTX|GTX/.test(leafChip)) set('model grafického čipu', `GeForce ${leafChip.replace(/^GF\s+/, '')}`);
+      else if (vendor === 'AMD' && seg.length >= 6 && /^RX\s/.test(leafChip)) set('model grafického čipu', `Radeon ${leafChip}`);
+      if (vendor === 'NVIDIA' || vendor === 'AMD') set('výrobca grafického čipu', vendor);
+      set('kapacita grafickej pamäte', got['operačná pamäť gpu'] ? `${got['operačná pamäť gpu']} GB` : undefined);
+      set('rozhranie zbernice', got['rozhranie zbernice']?.replace(/^PCIe/i, 'PCI Express').replace(/\s*x\s*\d+$/, ''));
+      set('odporúčaný výkon zdroja', got['odporúčaný výkon zdroja'] ? `${got['odporúčaný výkon zdroja']} W` : undefined);
+      const pw = got['napájací konektor']?.match(/(\d)\s*[×x]\s*(\d+)-?\s*pin/i);
+      set('napájací konektor', pw ? `${pw[1]}x ${pw[2]}pin` : undefined);
+      break;
+    }
+    case 'SSD disky':
+    case 'Pevné disky': {
+      set('typ úložiska', got['typ úložiska'] ? got['typ úložiska'].toUpperCase() : p['typ úložiska']);
+      set('kapacita disku', got['kapacita disku']);
+      set('rozhranie disku', got['rozhranie disku']);
+      set('formát disku', got.formát);
+      set('rýchlosť čítania disku', got['rýchlosť čítania disku'] ? `${got['rýchlosť čítania disku'].replace(/\s/g, '')} MB/s` : undefined);
+      break;
+    }
+    case 'Zdroje': {
+      set('výkon zdroja', got['výkon zdroja'] ? `${got['výkon zdroja']} W` : undefined);
+      set('formát zdroja', got.formát?.match(/^(ATX|SFX(?:-L)?|TFX|Flex ATX)\b/i)?.[1]);
+      set('certifikácia účinnosti', got['certifikácia účinnosti']);
+      set('modulárna kabeláž', got['modulárna kabeláž']);
+      break;
+    }
+    case 'Monitory': {
+      set('veľkosť displeja', got['uhlopriečka'] ? `${got['uhlopriečka'].replace('.', ',')}"` : undefined);
+      set('rozlíšenie displeja', got['rozlíšenie displeja']?.replace(/\s*px\s*$/i, '').replace(/\s*×\s*/g, ' x ').replace(/(\d) (\d{3})/g, '$1$2'));
+      set('typ displeja', got['typ displeja']?.toUpperCase().replace('MINI LED', 'Mini LED'));
+      set('maximálna obnovovacia frekvencia displeja', got['maximálna obnovovacia frekvencia displeja'] ? `${got['maximálna obnovovacia frekvencia displeja']} Hz` : undefined);
+      break;
+    }
+    default:
+      break;
+  }
+  void title;
+  return p;
+}
