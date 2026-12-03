@@ -48,6 +48,20 @@ export function safeHttpUrl(u: string | null | undefined, hostSuffix?: string): 
   }
 }
 
+/** Shop's own image host first (main, then every alternative); the feed generator's own host (dotidot) only when there is nothing else. */
+export function pickImage(main: string | undefined, alts: string | undefined, imgDomain?: string): string | null {
+  const all = [main, ...(alts ?? '').split(/\s+/)].filter(Boolean) as string[];
+  for (const u of all) {
+    const ok = safeHttpUrl(u, imgDomain);
+    if (ok) return ok;
+  }
+  for (const u of all) {
+    const ok = safeHttpUrl(u, 'image.dotidot.io');
+    if (ok) return ok;
+  }
+  return null;
+}
+
 /** Shoptet feeds escape the HTML inside DESCRIPTION once more (&lt;p&gt;); sax decodes one level, this the second. */
 const decodeEntities = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
@@ -105,7 +119,7 @@ export async function parseHeurekaFeed(stream: Readable, opts: { shopDomain: str
         title,
         url,
         // Smarty serves the main image from a generator CDN; its first alternative is a resizable file on the shop's own domain.
-        img: safeHttpUrl(c.IMGURL, opts.imgDomain) ?? safeHttpUrl(c.IMGURL_ALTERNATIVE, opts.imgDomain),
+        img: pickImage(c.IMGURL, c.IMGURL_ALTERNATIVE, opts.imgDomain),
         price: p,
         ean: c.EAN?.trim() || null,
         manufacturer: c.MANUFACTURER ? clip(c.MANUFACTURER) : null,
@@ -129,7 +143,8 @@ export async function parseHeurekaFeed(stream: Readable, opts: { shopDomain: str
       if (inParam) {
         if (n === 'PARAM_NAME') pName = clip(v);
         else if (n === 'VAL') pVal = v;
-      } else if (!(n in (cur as Record<string, string>))) (cur as Record<string, string>)[n] = n === 'DESCRIPTION' && !opts.keepDescription ? '' : v; // descriptions are not stored (copyright + size)
+      } else if (n === 'IMGURL_ALTERNATIVE') (cur as Record<string, string>)[n] = `${(cur as Record<string, string>)[n] ?? ''} ${v.trim()}`; // several tags: keep them all
+      else if (!(n in (cur as Record<string, string>))) (cur as Record<string, string>)[n] = n === 'DESCRIPTION' && !opts.keepDescription ? '' : v; // descriptions are not stored (copyright + size)
     }
   });
   await new Promise<void>((resolve, reject) => {
