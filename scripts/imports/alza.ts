@@ -9,8 +9,10 @@ import sax from 'sax';
 import { affiliateLink } from '../../src/lib/affiliate/links';
 import { safeHttpUrl, stripHtml } from '../../src/lib/affiliate/ehub/feed';
 import { classify } from '../../src/lib/catalog/classify';
+import { chipName } from '../../src/lib/catalog/gpuChip';
+import type { Prebuilt } from '../../src/lib/catalog/prebuilt';
 import { extractSpecs } from '../../src/lib/catalog/params';
-import { alzaClass, alzaParams } from '../../src/lib/catalog/alzaParams';
+import { alzaClass, alzaParams, alzaPrebuilt } from '../../src/lib/catalog/alzaParams';
 import { variantConflicts, priceSane } from '../../src/lib/matching';
 import { plainText } from '../../src/lib/security/text';
 import { matchRows } from '../../src/lib/matching/crossShop';
@@ -119,6 +121,7 @@ async function parseAlza(stream: Readable, domain: string, onItem: (it: AlzaItem
   return items;
 }
 
+const ALZAPC = /^Počítače a notebooky\s*\|\s*Počítače\s*\|\s*AlzaPC/;
 const dId = (u: string) => u.match(/-d(\d+)\.htm/)?.[1] ?? null;
 
 async function openStream(m: MerchantInfo, url: string, minutes: number): Promise<Readable> {
@@ -152,7 +155,7 @@ async function readDescriptions(stream: Readable): Promise<Map<string, string>> 
     if (n === 'SHOPITEM') {
       const c = cur;
       cur = null;
-      if (!alzaClass(c.CATEGORY_FULL ?? '')) return;
+      if (!alzaClass(c.CATEGORY_FULL ?? '') && !ALZAPC.test(c.CATEGORY_FULL ?? '')) return;
       const id = dId(decodeURIComponent((c.URL ?? '').split('desturl=')[1] ?? ''));
       if (id && c.DESCRIPTION) out.set(id, stripHtml(c.DESCRIPTION).slice(0, 2500));
       return;
@@ -176,12 +179,13 @@ async function readDescriptions(stream: Readable): Promise<Map<string, string>> 
  * extra offer (and lend their photo); every other PC component / monitor becomes its own catalog product with parameters
  * read from Alza's category path and description block (`alzaParams`). Anything not clearly a desktop part is skipped.
  */
-export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; descriptions?: string }, ref: Map<string, RawProduct>, log: (s: string) => void, opts: { merge?: boolean } = {}): Promise<{ items: number; kept: RawProduct[] }> {
+export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; descriptions?: string }, ref: Map<string, RawProduct>, log: (s: string) => void, opts: { merge?: boolean } = {}): Promise<{ items: number; kept: RawProduct[]; prebuilt: Prebuilt[] }> {
   const descr = feeds.descriptions ? await readDescriptions(await openStream(m, feeds.descriptions, 15)).catch((e: Error) => (log(`${m.id}: description feed failed (${e.message}) — parameters from the category path and title only`), new Map<string, string>())) : new Map<string, string>();
   log(`${m.id}: ${descr.size} descriptions read`);
   const idx = buildModelIndex(ref);
   const best = new Map<string, RawProduct>();
   const own: RawProduct[] = [];
+  const prebuilt: Prebuilt[] = [];
   let rejected = 0;
   let unclassified = 0;
   const items = await parseAlza(await openStream(m, feeds.main, 25), m.domain, (it) => {
@@ -195,6 +199,19 @@ export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; 
       const cur = best.get(ean);
       if (cur && cur.price <= it.price) return;
       best.set(ean, { shop: m.id, itemId: it.id, title: it.title, url: affiliateLink(m, it.url), img: it.img, price: it.price, ean, mpn: it.pn || null, brand: it.brand, cat: p.cat, params: [], specs: {}, dispatchDays: it.days, shipping: it.shipping });
+      return;
+    }
+    // AlzaPC desktop computers: parts list from the long description ("Konfigurácia zostavy: …"), shipped within a week
+    if (ALZAPC.test(it.category)) {
+      const pc = alzaPrebuilt(descr.get(dId(it.url) ?? '') ?? '');
+      // the parts list is shared across a series on some listings: a graphics card named in the title must match the list
+      const gk = (t: string) => t.match(/\b(?:RTX|RX|GTX)\s?(\d{3,4})\s?(Ti Super|Ti|Super|XTX|XT|GRE)?\b/i)?.slice(1).map((x) => (x ?? '').replace(/\s/g, '').toLowerCase()).join('');
+      const titleGpu = gk(it.title);
+      const consistent = !titleGpu || !pc?.gpuRaw || gk(pc.gpuRaw) === titleGpu;
+      if (pc?.cpu && pc.ramGb && it.days <= 7 && consistent) {
+        const gpu = pc.gpuRaw ? chipName(pc.gpuRaw) : null;
+        prebuilt.push({ shop: m.id, id: it.id, name: it.title, price: it.price, url: affiliateLink(m, it.url), img: it.img, cpu: pc.cpu, gpu, gpuRaw: pc.gpuRaw, ramGb: pc.ramGb, storageGb: pc.storageGb, windows: pc.windows, aio: pc.aio, dispatchDays: it.days });
+      }
       return;
     }
     const cls = alzaClass(it.category);
@@ -252,5 +269,6 @@ export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; 
   const byCat: Record<string, number> = {};
   for (const o of own) byCat[o.cat] = (byCat[o.cat] ?? 0) + 1;
   log(`${m.id}: ${items} items in feed, ${best.size} offers matched to Smarty products by model code, ${own.length} own products (${Object.entries(byCat).map(([k, v]) => `${k} ${v}`).join(', ')}), ${rejected} rejected, ${unclassified} not a desktop part`);
-  return { items, kept };
+  log(`${m.id}: ${prebuilt.length} AlzaPC prebuilt computers`);
+  return { items, kept, prebuilt };
 }

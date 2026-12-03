@@ -45,7 +45,9 @@ async function main() {
         if (m.feedFormat === 'alza') {
           const ref = new Map<string, RawProduct>();
           for (const x of feedShops.filter((y) => y.role === 'specs')) for (const p of s.raw[x.id] ?? []) if (p.ean && !ref.has(p.ean)) ref.set(p.ean, p);
-          res = await importAlzaCatalog(m, { main: url, descriptions: feeds[`${m.feedKey}_dd`] }, ref, log);
+          const az = await importAlzaCatalog(m, { main: url, descriptions: feeds[`${m.feedKey}_dd`] }, ref, log);
+          if (m.prebuilt) savePrebuilt(az.prebuilt);
+          res = az;
         } else if (m.role === 'specs' && m.feedFormat === 'heureka') {
           const h = await importHeurekaFeed(m, url, log);
           if (m.prebuilt) savePrebuilt(h.prebuilt);

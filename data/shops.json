@@ -32,7 +32,8 @@
       "role": "specs",
       "marketplace": false,
       "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub.",
-      "partialSpecs": true
+      "partialSpecs": true,
+      "prebuilt": true
     }
   ]
 }

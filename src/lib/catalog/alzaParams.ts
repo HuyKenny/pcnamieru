@@ -256,3 +256,52 @@ export function alzaParams(path: string, title: string, text: string): Params {
   void title;
   return p;
 }
+
+// ---------------------------------------------------------------- AlzaPC prebuilt computers
+// The description of an AlzaPC starts with "Konfigurácia zostavy:" followed by glued "label value" parts
+// ("Základná doska …Procesor …Grafická karta …Operačná pamäť …SSD …"). Only what that list literally says is read.
+const PC_LABELS = ['Základná doska', 'Procesor', 'Grafická karta', 'Operačná pamäť', 'SSD', 'HDD', 'Chladič na procesor', 'Počítačová skriňa', 'Zdroj', 'Operačný systém', 'Vodné chladenie', 'Ventilátor', 'Ventilátory', 'Káble', 'Príslušenstvo', 'Wi-Fi', 'Mechanika'];
+const PC_RE = new RegExp(`(${[...PC_LABELS].sort((a, b) => b.length - a.length).map((l) => l.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&')).join('|')})`, 'g');
+
+export interface AlzaPcSpec {
+  cpu: string | null;
+  gpuRaw: string | null;
+  ramGb: number | null;
+  storageGb: number | null;
+  windows: boolean | null;
+  aio: boolean;
+}
+
+const gbOf = (v: number, unit: string) => Math.round(v * (unit.toUpperCase() === 'TB' ? 1000 : 1));
+
+export function alzaPrebuilt(text: string): AlzaPcSpec | null {
+  const i = text.indexOf('Konfigurácia zostavy:');
+  if (i < 0) return null;
+  const body = text.slice(i + 'Konfigurácia zostavy:'.length, text.indexOf('Kľúčov', i) > 0 ? text.indexOf('Kľúčov', i) : undefined);
+  const hits = [...body.matchAll(PC_RE)].map((m) => ({ label: m[1]!, start: m.index!, end: m.index! + m[1]!.length }));
+  const parts = new Map<string, string[]>();
+  hits.forEach((h, k) => {
+    const v = clean(body.slice(h.end, hits[k + 1]?.start ?? body.length));
+    if (v) (parts.get(h.label) ?? parts.set(h.label, []).get(h.label)!).push(v);
+  });
+  const one = (l: string) => parts.get(l)?.[0] ?? null;
+  const ramTxt = one('Operačná pamäť');
+  const kit = ramTxt?.match(/(\d+)\s?[x×]\s?(\d+)\s?GB/i);
+  const ramGb = ramTxt ? (kit ? Number(kit[1]) * Number(kit[2]) : (() => { const m = ramTxt.match(/(\d+)\s?GB/i); return m ? Number(m[1]) : null; })()) : null;
+  let storage = 0;
+  for (const d of [...(parts.get('SSD') ?? []), ...(parts.get('HDD') ?? [])]) {
+    const m = d.match(/(\d+(?:[.,]\d+)?)\s?(TB|GB)\b/i);
+    if (m) storage += gbOf(Number(m[1]!.replace(',', '.')), m[2]!);
+  }
+  const os = one('Operačný systém');
+  const cpu = one('Procesor');
+  if (!cpu) return null;
+  return {
+    cpu,
+    gpuRaw: one('Grafická karta'),
+    ramGb,
+    storageGb: storage || null,
+    windows: os ? (/windows/i.test(os) ? true : /bez |linux|free ?dos/i.test(os) ? false : null) : null,
+    aio: !!parts.get('Vodné chladenie')?.length || /\baio\b|vodn/i.test(one('Chladič na procesor') ?? ''),
+  };
+}

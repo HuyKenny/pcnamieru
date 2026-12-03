@@ -95,3 +95,12 @@ describe('alzaParams → specs', () => {
     expect(classify(c.leaf, 'Patriot P300 256GB', c.extra)).toBe('ssd');
   });
 });
+
+import { alzaPrebuilt } from '@/lib/catalog/alzaParams';
+describe('alzaPrebuilt', () => {
+  it('reads the parts list of an AlzaPC', () => {
+    const t = 'Počítač AlzaPC Individual – R7/RX7600:Konfigurácia zostavy:Základná doska ASUS TUF GAMING B550-PLUSProcesor AMD Ryzen 7 5800XTGrafická karta SAPPHIRE PULSE AMD Radeon RX 7600 8GOperačná pamäť Kingston FURY 2x8GB DDR4 3200MHzSSD Kingston FURY Renegade G5 1TBSSD WD Blue 500GBChladič na procesor Noctua NH-D15 G2 LBCPočítačová skriňa SilverStone FLP02 RetroZdroj Seasonic 1200W';
+    expect(alzaPrebuilt(t)).toMatchObject({ cpu: 'AMD Ryzen 7 5800XT', gpuRaw: 'SAPPHIRE PULSE AMD Radeon RX 7600 8G', ramGb: 16, storageGb: 1500, aio: false });
+  });
+  it('returns null without a parts list', () => expect(alzaPrebuilt('Herný počítač bez zoznamu')).toBeNull());
+});
