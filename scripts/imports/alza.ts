@@ -13,6 +13,7 @@ import { extractSpecs } from '../../src/lib/catalog/params';
 import { alzaClass, alzaParams } from '../../src/lib/catalog/alzaParams';
 import { variantConflicts, priceSane } from '../../src/lib/matching';
 import { plainText } from '../../src/lib/security/text';
+import { matchRows } from '../../src/lib/matching/crossShop';
 import type { MerchantInfo } from '../../src/lib/merchants';
 import type { RawProduct } from './state';
 
@@ -218,6 +219,24 @@ export async function importAlzaCatalog(m: MerchantInfo, feeds: { main: string; 
       shipping: it.shipping,
     });
   });
+  // Same product listed by Smarty without a shared EAN: fold the Alza row into the Smarty product as an extra offer.
+  const base = [...ref.values()];
+  const link = matchRows(
+    base.map((r) => ({ title: r.title, brand: r.brand, cat: r.cat, price: r.price, specs: r.specs as Record<string, unknown> })),
+    own.map((r) => ({ title: r.title, brand: r.brand, cat: r.cat, price: r.price, specs: r.specs as Record<string, unknown> })),
+  );
+  const standalone: RawProduct[] = [];
+  let folded = 0;
+  own.forEach((o, i) => {
+    const bi = link[i];
+    const target = bi == null ? undefined : base[bi];
+    if (!target?.ean || best.has(target.ean)) return void standalone.push(o);
+    best.set(target.ean, { ...o, ean: target.ean, cat: target.cat, params: [], specs: {} });
+    folded++;
+  });
+  own.length = 0;
+  own.push(...standalone);
+  log(`${m.id}: ${folded} own products merged into Smarty products (same brand + model, no EAN)`);
   const kept = [...best.values(), ...own];
   const byCat: Record<string, number> = {};
   for (const o of own) byCat[o.cat] = (byCat[o.cat] ?? 0) + 1;
