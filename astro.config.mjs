@@ -19,7 +19,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         // every shop whose feed images we show must be listed here (prebuilt PCs: HPmarket, Počítače24 via the Shoptet CDN)
-        "img-src 'self' data: https://doc.smarty.sk https://image.dotidot.io https://image.alza.cz https://*.google-analytics.com https://*.googletagmanager.com",
+        "img-src 'self' data: https://doc.smarty.sk https://image.dotidot.io https://*.storage.dotidot.io https://image.alza.cz https://*.google-analytics.com https://*.googletagmanager.com",
         "font-src 'self' data:",
         "connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "frame-src 'none'",
