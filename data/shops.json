@@ -32,6 +32,9 @@
       "role": "specs",
       "marketplace": false,
       "note": "Údaje z produktového feedu obchodu, partnerský odkaz cez eHub.",
+      "logo": "/images/shops/alza.webp",
+      "lw": 360,
+      "lh": 105,
       "partialSpecs": true,
       "prebuilt": true
     }
