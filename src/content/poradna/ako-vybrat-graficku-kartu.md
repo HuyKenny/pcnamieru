@@ -28,7 +28,7 @@ Grafická karta rozhoduje o výkone v hrách viac než ktorýkoľvek iný diel. 
 
 ## Výkon určuje čip, nie výrobca karty
 
-Karty od ASUSu, MSI, Gigabyte alebo Sapphire s rovnakým čipom (napríklad GeForce RTX 5070 alebo Radeon RX 9070 XT) majú veľmi podobný výkon. Líšia sa chladičom, hlučnosťou, dĺžkou, továrenským pretaktovaním a cenou. Najprv preto vyber **čip** a až potom konkrétnu kartu.
+Karty od ASUSu, MSI, Gigabyte alebo Sapphire s rovnakým čipom (napríklad GeForce RTX 5070 alebo Radeon RX 9070 XT) majú veľmi podobný výkon. Líšia sa chladičom, hlučnosťou, dĺžkou, továrenským pretaktovaním a cenou. Najprv preto vyber **čip** ([čo je GPU](/slovnik/gpu/)) a až potom konkrétnu kartu.
 
 Každý čip má u nás vlastnú stránku so všetkými kartami, cenami, oficiálnym príkonom a [nameranými FPS v hrách](/metodika-fps/). Začať môžeš v kategórii [grafické karty](/komponenty/graficke-karty/).
 

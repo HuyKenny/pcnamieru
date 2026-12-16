@@ -46,7 +46,7 @@ Prvá stavba zaberie popoludnie až večer vrátane inštalácie systému. Najč
 
 ## Koľko ušetríš?
 
-Keď v [konfigurátore](/konfigurator/) poskladáš zostavu, ukážeme vedľa nej **porovnateľný hotový počítač** s podobným procesorom, grafikou a pamäťou z ponuky obchodov a rozdiel v cene. Niekedy vyjde lacnejšie vlastná stavba, inokedy hotová zostava v akcii. Rozhodujú aktuálne ceny, nie všeobecné pravidlo.
+Keď v [konfigurátore](/konfigurator/) poskladáš zostavu, ukážeme vedľa nej **porovnateľný hotový počítač** s podobným procesorom, grafikou a pamäťou z ponuky obchodov a rozdiel v cene. Niekedy vyjde lacnejšie vlastná stavba, inokedy hotová zostava v akcii. Ako zostavu v konfigurátore poskladať od prvého dielu, ukazuje [sprievodca konfigurátorom](/poradna/ako-zostavit-pc-v-konfiguratori/). Rozhodujú aktuálne ceny, nie všeobecné pravidlo.
 
 Herné zostavy podľa rozpočtu nájdeš na stránke [Herné PC](/herne-pc/).
 

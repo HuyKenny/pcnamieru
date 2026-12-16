@@ -20,7 +20,7 @@ sources:
 related: [ddr4-vs-ddr5, ako-vybrat-zdroj, kolko-ram-potrebujem]
 ---
 
-Počítač sa skladá z dielov, ktoré na seba nadväzujú. Najviac práce ušetríš, keď postupuješ od procesora a dosky, pretože tie určujú, aké pamäte, chladiče a skrine môžeš použiť. V [konfigurátore](/konfigurator/) môžeš začať ľubovoľným komponentom — kontrola kompatibility beží priebežne.
+Počítač sa skladá z dielov, ktoré na seba nadväzujú. Postup v nástroji krok za krokom opisuje [návod na zostavenie PC v konfigurátore](/poradna/ako-zostavit-pc-v-konfiguratori/). Najviac práce ušetríš, keď postupuješ od procesora a dosky, pretože tie určujú, aké pamäte, chladiče a skrine môžeš použiť. V [konfigurátore](/konfigurator/) môžeš začať ľubovoľným komponentom — kontrola kompatibility beží priebežne.
 
 ## 1. Procesor a pätica
 

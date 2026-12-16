@@ -33,7 +33,7 @@ Obraz na monitor môže vykresľovať grafika **integrovaná v procesore**, aleb
 
 ## Dedikovaná grafická karta
 
-- Má vlastný grafický čip a vlastnú pamäť (dnes 8 – 16 GB aj viac), výrazne vyšší výkon.
+- Má vlastný [grafický čip (GPU)](/slovnik/gpu/) a vlastnú pamäť (dnes 8 – 16 GB aj viac), výrazne vyšší výkon.
 - **Potrebuješ ju** na moderné hry, strih videa s efektmi, 3D, lokálne AI modely alebo viac monitorov s vysokým rozlíšením.
 - Potrebuje miesto v skrini, napájanie zo zdroja a zvyšuje spotrebu aj cenu zostavy.
 - Monitor sa pripája do výstupov na **karte**, nie na doske.

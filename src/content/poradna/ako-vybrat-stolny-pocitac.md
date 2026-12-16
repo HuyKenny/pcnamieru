@@ -30,7 +30,7 @@ Na dokumenty, prehliadač, videohovory a filmy stačí grafika v procesore, samo
 
 ## Koľko jadier
 
-Na kanceláriu stačia 4–6 jadier. Keď robíš s veľkými tabuľkami, fotkami alebo programuješ, siahni po 6–8 jadrách.
+Na kanceláriu stačia 4–6 jadier. Keď robíš s veľkými tabuľkami, fotkami alebo programuješ, siahni po 6–8 jadrách. Ak nechceš skladať, porovnaj [lacné hotové PC do 800 eur](/hotove-pc/do-800-eur/).
 
 ## RAM: 16 GB
 

@@ -32,7 +32,7 @@ Poskladal si počítač a naštartovali Windows. Super, ale kým začneš hrať,
 
 ## 1. Skontroluj, že BIOS vidí všetko
 
-V BIOSe over procesor, celkovú kapacitu RAM a disky. Zapni profil **XMP/EXPO**, inak pamäte pobežia na základnej rýchlosti. Vo Windows potom skontroluj v Správcovi úloh (Výkon), že RAM beží na deklarovanej rýchlosti.
+V BIOSe over procesor, celkovú kapacitu RAM a disky. Zapni profil **XMP/EXPO** ([čo tie profily robia](/slovnik/xmp-expo/)), inak pamäte pobežia na základnej rýchlosti. Vo Windows potom skontroluj v Správcovi úloh (Výkon), že RAM beží na deklarovanej rýchlosti.
 
 ## 2. Test pamäte RAM
 

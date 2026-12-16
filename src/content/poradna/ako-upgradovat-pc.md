@@ -34,7 +34,7 @@ Kde to „drhne“, spoznáš podľa toho, čo ti vadí, a podľa vyťaženia v 
 
 - **Pomalé spustenie a vypínanie, dlhé načítavanie programov:** systém beží na klasickom pevnom disku. Pomôže SSD, pozri [SSD vs. HDD](/poradna/ssd-vs-hdd/).
 - **Počítač spomalí alebo sa seká pri viacerých otvorených programoch:** na karte Výkon v Správcovi úloh je pamäť takmer plná. Viac RAM pomôže, koľko jej potrebuješ, nájdeš v článku [Koľko RAM potrebujem](/poradna/kolko-ram-potrebujem/).
-- **Hra sa seká a grafika ide na plný výkon, procesor nie:** brzdí grafická karta. Postup výmeny je v článku [Ako vymeniť grafickú kartu](/poradna/ako-vymenit-graficku-kartu/).
+- **Hra sa seká a grafika ide na plný výkon, procesor nie:** brzdí grafická karta. Postup výmeny je v článku [Ako vymeniť grafickú kartu](/poradna/ako-vymenit-graficku-kartu/), pri notebooku prichádza do úvahy len [eGPU cez Thunderbolt alebo OCuLink](/poradna/externa-graficka-karta-egpu/).
 - **Procesor je pri hraní alebo práci stále na hranici vyťaženia, grafika nie:** brzdí procesor. Toto je najnáročnejší upgrade, pretože sa často mení aj doska a pamäte.
 
 Pravidlo je jednoduché: kupuj to, čo je pri tvojej práci najviac vyťažené. Žiadne univerzálne poradie neexistuje.
@@ -72,7 +72,7 @@ BIOS je program na doske, ktorý po zapnutí spúšťa hardvér. Aktualizácia p
 
 Nový výkonný diel zaťaží aj zvyšok zostavy:
 
-- **Zdroj:** skontroluj výkon a konektory, najmä pri výkonnejšej grafike. Orientáciu dá [kalkulačka zdroja](/nastroje/kalkulacka-zdroja/) a článok [Ako vybrať zdroj](/poradna/ako-vybrat-zdroj/).
+- **[Zdroj](/slovnik/zdroj/):** skontroluj výkon a konektory, najmä pri výkonnejšej grafike. Orientáciu dá [kalkulačka zdroja](/nastroje/kalkulacka-zdroja/) a článok [Ako vybrať zdroj](/poradna/ako-vybrat-zdroj/).
 - **Chladenie:** novému procesoru niekedy nevyhovie starý chladič. Pri výmene procesora nezabudni na novú pastu, pozri [Teplovodivá pasta a chladenie](/poradna/teplovodiva-pasta-a-chladenie/).
 - **Skriňa:** pri dlhej grafike over dĺžku, pri veľkom chladiči jeho výšku.
 

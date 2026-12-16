@@ -20,7 +20,7 @@ sources:
 related: [ddr4-vs-ddr5, ako-zostavit-pocitac]
 ---
 
-Operačná pamäť (RAM) drží dáta programov, ktoré práve bežia. Keď dôjde, systém odkladá dáta na disk a počítač sa spomalí.
+Operačná pamäť (RAM) drží dáta programov, ktoré práve bežia. Aby bežala na deklarovanej rýchlosti, zapni v BIOSe [profil XMP alebo EXPO](/slovnik/xmp-expo/). Keď dôjde, systém odkladá dáta na disk a počítač sa spomalí.
 
 ## Minimum a prax
 

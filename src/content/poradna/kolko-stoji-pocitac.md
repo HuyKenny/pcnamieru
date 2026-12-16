@@ -27,9 +27,9 @@ Na otázku „koľko stojí počítač“ neexistuje jedno číslo. Záleží, n
 
 ## Čo cenu počítača ovplyvňuje najviac
 
-- **Grafická karta.** Pri hernom PC je to najväčšia položka, často tretina až polovica ceny. Na kanceláriu ju nepotrebuješ vôbec, ak má procesor integrovanú grafiku.
-- **Procesor a platforma.** Novšia platforma (AM5, LGA1851) znamená aj drahšiu dosku a pamäte DDR5. Staršia AM4 s DDR4 vyjde lacnejšie.
-- **Pamäť a disk.** 16 GB RAM a 500 GB SSD stačí do kancelárie, herné a pracovné zostavy chcú 32 GB a 1–2 TB.
+- **Grafická karta.** Pri hernom PC je to najväčšia položka, často tretina až polovica ceny. Na kanceláriu ju nepotrebuješ vôbec, ak má procesor integrovanú grafiku. Hotové stroje na prácu nájdeš v sekcii [kancelárske počítače](/hotove-pc/kancelarske/).
+- **Procesor a platforma.** Novšia platforma (AM5, LGA1851) znamená aj drahšiu dosku a pamäte DDR5. Staršia AM4 s DDR4 vyjde lacnejšie. Keď nechceš skladať, pozri [hotové PC do 800 €](/hotove-pc/do-800-eur/).
+- **Pamäť a disk.** 16 GB RAM a 500 GB SSD stačí do kancelárie (rozdiel diskov vysvetľuje [SSD vs. HDD](/poradna/ssd-vs-hdd/)), herné a pracovné zostavy chcú 32 GB a 1–2 TB.
 - **Zdroj a skriňa.** Zdroj musí utiahnuť grafiku; dobrá skriňa s ventilátormi je tichšia. Tu sa neoplatí šetriť najviac.
 
 ## Kde ušetríš

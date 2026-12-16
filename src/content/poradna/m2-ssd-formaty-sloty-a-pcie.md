@@ -42,14 +42,14 @@ Do stolného PC sa najčastejšie kupuje **2280**. Základná doska má pri slot
 Konektor M.2 vie prenášať až **štyri linky PCI Express** a tiež jeden port SATA 3.0 (6 Gbit/s). Aké rozhranie disk skutočne používa, ukazuje výrez v konektore, takzvaný **kľúč**:
 
 - **M.2 SATA** má obvykle kľúč **B**. Beží cez ten istý protokol ako 2,5" SATA disky, takže rýchlosť nejde nad hranicu SATA.
-- **M.2 NVMe** má obvykle kľúč **M** a komunikuje cez PCIe a protokol NVMe, ktorý je navrhnutý priamo pre SSD a zvláda veľa príkazov naraz.
+- **M.2 NVMe** má obvykle kľúč **M** a komunikuje cez PCIe a [protokol NVMe](/slovnik/nvme/), ktorý je navrhnutý priamo pre SSD a zvláda veľa príkazov naraz.
 - Niektoré disky majú kľúč **B+M** a zasunú sa do oboch typov slotov.
 
 Pozor: SATA disk a NVMe disk vyzerajú skoro rovnako a oba majú označenie M.2. Slot v doske ale nemusí vedieť oba typy. Údaj „podporuje NVMe“ alebo „podporuje SATA“ nájdeš pri slote v manuáli základnej dosky. Viac o rozdiele v rýchlosti a o tom, koľko terabajtov potrebuješ, nájdeš v článku [SSD disk: NVMe, alebo SATA?](/poradna/ssd-nvme-alebo-sata/).
 
 ## PCIe 3.0, 4.0 a 5.0
 
-NVMe disk beží na zbernici PCI Express a jej **generácia** určuje strop rýchlosti. Každá generácia približne zdvojnásobuje rýchlosť jednej linky: PCIe 3.0 dáva asi 985 MB/s na linku, PCIe 4.0 zhruba dvojnásobok a PCIe 5.0 opäť dvojnásobok (32 GT/s). Disk používa obvykle štyri linky.
+NVMe disk beží na zbernici [PCI Express](/slovnik/pcie/) a jej **generácia** určuje strop rýchlosti. Každá generácia približne zdvojnásobuje rýchlosť jednej linky: PCIe 3.0 dáva asi 985 MB/s na linku, PCIe 4.0 zhruba dvojnásobok a PCIe 5.0 opäť dvojnásobok (32 GT/s). Disk používa obvykle štyri linky.
 
 Čo z toho plynie pre nákup:
 

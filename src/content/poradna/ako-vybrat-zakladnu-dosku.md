@@ -34,7 +34,7 @@ Doska a procesor musia mať **rovnakú päticu** (AM4, AM5, LGA1700, LGA1851). P
 
 Čipová sada (chipset) určuje výbavu dosky:
 
-- **AMD AM5:** A620 (základná, bez pretaktovania procesora), B650 a B850 (stredná trieda), X670 a X870 (viac liniek PCIe a USB).
+- **AMD AM5:** A620 (základná, bez pretaktovania procesora), B650 a B850 (stredná trieda), X670 a X870 (viac [liniek PCIe](/slovnik/pcie/) a USB).
 - **Intel LGA1851:** H810, B860, Z890. Pretaktovať procesor s písmenom K ide len na čipsete rady Z.
 - **Intel LGA1700:** H610, B660/B760, Z690/Z790.
 

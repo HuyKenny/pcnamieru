@@ -26,7 +26,7 @@ Výmena grafiky je najčastejší upgrade a zvládneš ju za pol hodiny. Väčš
 
 1. **Zdroj:** výkon a konektory. Výrobca čipu uvádza odporúčaný zdroj; nové karty často chcú 16pin 12V-2x6 alebo viac 8pin konektorov. Viac v článku [Ako vybrať zdroj](/poradna/ako-vybrat-zdroj/).
 2. **Miesto v skrini:** zmeraj voľné miesto od zadného plechu po predné ventilátory a porovnaj s dĺžkou karty. Sleduj aj šírku (počet slotov).
-3. **Doska:** slot PCIe x16; novšie karty fungujú aj v staršej generácii PCIe, len s menšou priepustnosťou.
+3. **Doska:** slot PCIe x16; novšie karty fungujú aj v staršej generácii PCIe, len s menšou priepustnosťou. Notebook ani mini PC slot nemajú, tam zostáva [externá grafická karta (eGPU)](/poradna/externa-graficka-karta-egpu/).
 
 Čo máš v počítači teraz, zistíš podľa článku [Ako zistiť komponenty v PC](/poradna/ako-zistit-komponenty-v-pc/).
 
