@@ -64,7 +64,8 @@ for (const [url, links] of sitemap) {
 // reciprocity within this site's data: every pair of the shared map must exist here and point to its cs counterpart
 const map = JSON.parse(readFileSync('src/data/hreflang-map.json', 'utf8'));
 let pairsHere = 0;
-for (const [cs, sk] of map.pages) {
+// staging/fixture builds are noindex, so pages carry no hreflang and data-driven pages may be missing: pairs are checked on production builds
+for (const [cs, sk] of PROD ? map.pages : []) {
   const h = head.get(sk);
   if (!h) { hard.push(`map pair ${cs} <-> ${sk}: page ${sk} does not exist in this build`); continue; }
   if (PROD && h.noindex) { hard.push(`map pair ${cs} <-> ${sk}: ${sk} is noindex`); continue; }
