@@ -50,8 +50,8 @@ for (const p of pages) {
     if (/\.(svg|png|ico|webp|woff2|xml|json|txt|webmanifest|css|js)$/.test(href) || href.startsWith('/_astro/') || href.startsWith('/data/')) continue;
     if (existing.has(href.endsWith('/') ? href : `${href}/`)) continue;
     // Fixture data has only a handful of products, so data-driven pages (facets, product pages) that editorial content
-    // links to legitimately do not exist there. Real builds stay strict.
-    if (FIXTURES && /^\/komponenty\/[^/]+\/[^/]+\/?$/.test(href)) soft.push(`${url}: link to data-driven page missing in fixtures ${href}`);
+    // links to legitimately do not exist there (also ready-made PC and build pages, like slozpc). Real builds stay strict.
+    if (FIXTURES && (/^\/komponenty\/[^/]+\/[^/]+\/?$/.test(href) || /^\/(hotove-pc|zostavy)\/[^/]+\/?$/.test(href))) soft.push(`${url}: link to data-driven page missing in fixtures ${href}`);
     else hard.push(`${url}: broken internal link ${href}`);
   }
   if (noindex) continue;
