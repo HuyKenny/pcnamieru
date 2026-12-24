@@ -95,3 +95,5 @@ Karta musí do skrine a zdroj ju musí utiahnuť. Postup montáže popisuje čl�
 ## Práva spotrebiteľa pri bazáre
 
 Spotrebiteľské práva (14 dní na odstúpenie pri nákupe na diaľku a záruka) sa vzťahujú na nákup od predajcu, ktorý je podnikateľ. Pri kúpe od súkromnej osoby ich nemáš, preto spoliehaj na písomnú dohodu a dôkladnú kontrolu pred kúpou. Pri podnikateľovi a spore sa môžeš obrátiť na SOI.
+
+Rovnaké pravidlá platia aj pri inej elektronike z druhej ruky. Pri telefónoch je bezpečnejšou strednou cestou zánovný kus od obchodu, ktorý dá záruku a uvedie stav batérie. Ak ti nevadí nákup v českom obchode, ponuky iPhonov porovnáva prehľad [zánovné iPhony s cenami a zárukou](https://repasovanyiphone.cz/zanovni-iphone/) na Repasovanyiphone.cz.
