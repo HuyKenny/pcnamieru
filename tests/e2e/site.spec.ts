@@ -55,7 +55,7 @@ test('expert configurator: build survives reload and opens from a share link', a
 
 test('category page lists products and filters on the client', async ({ page }) => {
   await page.goto('/komponenty/procesory/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Procesory');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Procesory\b/); // SEO h1: "Procesory AMD Ryzen a Intel Core: porovnanie cien"
   await expect(page.getByRole('link', { name: 'Ukážkový procesor X6 (AM5)' })).toBeVisible();
   await expect(page.locator('#ssr-list')).toBeHidden(); // replaced by the island once data loaded
   await page.getByPlaceholder('Hľadať model').first().fill('Y14');
